@@ -10,14 +10,14 @@ window.PEACE_CONFIG = {
 
   // Archivos multimedia opcionales (colócalos en la carpeta /assets/)
   media: {
-   ./assets/peace-monitor-ui.png
+  heroImage: "./assets/peace-monitor-ui.png"
     dryAudio: "",  // Ej: "./assets/dry-loop.mp3"
     wetAudio: ""   // Ej: "./assets/wet-loop.mp3"
   },
 
   // Textos en ESPAÑOL (edítalos libremente) y traducciones al INGLÉS
   i18n: {
-    es: {
+
       navTag: "INGENIERÍA DE AUDIO Y DSP",
       navPlugins: "Plugins",
       navAb: "Prueba A/B",
