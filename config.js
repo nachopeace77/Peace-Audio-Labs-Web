@@ -26,7 +26,7 @@ window.PEACE_CONFIG = {
 
       heroBadge: "ANALIZADOR DE MASTERING Y MEZCLA · POR NACHO PEACE (+18 AÑOS / +800 CANCIONES)",
       heroTitle: "Lecturas transparentes y precisión crítica para mezcla y mastering.",
-      heroSubtitle: "Peace Monitor ofrece correlación de fase de 4 bandas, medición precisa de loudness (LUFS y RMS), True Peak, balance tonal y margen dinámico sin distracciones. Creado por Nacho Peace, ingeniero de mastering con más de 18 años de experiencia y más de 800 canciones trabajadas.",
+      heroSubtitle: "Peace Monitor ofrece correlación de fase de 4 bandas ajustables, medición precisa de loudness (LUFS y RMS), True Peak, balance tonal y margen dinámico sin distracciones. Creado por Nacho Peace, ingeniero de mezcla y masterización con más de 800 canciones trrabajadas y 18 años de experiencia en el audio profesional.",
       btnDownloadWin: "Descargar Windows",
       btnDownloadMac: "Descargar macOS",
       btnTryAb: "Escuchar Comparador A/B",
