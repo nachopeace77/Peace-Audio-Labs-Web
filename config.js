@@ -10,7 +10,7 @@ window.PEACE_CONFIG = {
 
   // Archivos multimedia opcionales (colócalos en la carpeta /assets/)
   media: {
-    heroImage: "", // Ej: "./assets/peace-monitor-ui.png"
+   ./assets/peace-monitor-ui.png
     dryAudio: "",  // Ej: "./assets/dry-loop.mp3"
     wetAudio: ""   // Ej: "./assets/wet-loop.mp3"
   },
