@@ -74,6 +74,7 @@
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
         <a href="#plugins" data-i18n="nav.plugins" data-editable="true" class="hover:text-gold transition">Plugins</a>
         <a href="#ab-demo" data-i18n="nav.ab" data-editable="true" class="hover:text-gold transition">Prueba A/B</a>
+        <a href="#features" data-i18n="nav.features" data-editable="true" class="hover:text-gold transition">Características</a>
         <a href="#faq" data-i18n="nav.faq" data-editable="true" class="hover:text-gold transition">Soporte y FAQ</a>
         <a id="nav-github-link" href="https://github.com/nachopeace77/Peace-Audio-Labs-Web" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition text-xs font-medium">
           <span data-i18n="nav.github" data-editable="true">Ver en GitHub</span> ↗
@@ -87,16 +88,17 @@
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Contenido principal -->
   <main id="plugins" class="flex-1">
+
+    <!-- Hero -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        <!-- Columna izquierda -->
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-semibold tracking-wider uppercase">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
-            <span data-i18n="hero.badge" data-editable="true">ANALIZADOR DE MASTERING Y MEZCLA · POR NACHO PEACE (+18 AÑOS / +800 CANCIONES)</span>
+            <span data-i18n="hero.badge" data-editable="true">ANALIZADOR DE MEZCLA Y MASTERIZACIÓN · POR NACHO PEACE (18 AÑOS / +800 CANCIONES)</span>
           </div>
 
           <h1 data-i18n="hero.title" data-editable="true" class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08] tracking-tight text-white">
@@ -104,7 +106,7 @@
           </h1>
 
           <p data-i18n="hero.desc" data-editable="true" class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Peace Monitor ofrece correlación de fase de 4 bandas, medición precisa de loudness (LUFS y RMS), True Peak, balance tonal y margen dinámico sin distracciones. Creado por Nacho Peace, ingeniero de mastering con más de 18 años de experiencia y más de 800 canciones trabajadas.
+            Peace Monitor ofrece correlación de fase de 4 bandas ajustables, medición precisa de loudness (LUFS y RMS), True Peak, balance tonal y margen dinámico sin distracciones. Creado por Nacho Peace, ingeniero de mezcla y masterización con 800 canciones trabajadas y 18 años de experiencia en el audio profesional.
           </p>
 
           <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
@@ -131,7 +133,7 @@
           </div>
         </div>
 
-        <!-- Columna derecha: Captura del plugin -->
+        <!-- Columna derecha: Captura interactiva del plugin -->
         <div class="lg:col-span-6">
           <div class="rounded-2xl bg-surface border border-gold/25 p-4 sm:p-5 shadow-2xl">
             <div class="flex items-center justify-between text-xs text-zinc-400 pb-3 mb-3 border-b border-white/10">
@@ -147,7 +149,9 @@
                 id="hero-gui-img"
                 src="./assets/peace-monitor-ui.png"
                 alt="Peace Monitor Plugin Interface"
-                class="w-full h-auto object-contain block"
+                onclick="openImageModal()"
+                title="Haz clic para ampliar la interfaz de Peace Monitor"
+                class="w-full h-auto object-contain block cursor-zoom-in transition hover:opacity-95"
               />
               <div id="hero-gui-placeholder" class="hidden p-8 text-center space-y-3">
                 <div class="w-12 h-12 mx-auto rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold">PA</div>
@@ -156,6 +160,11 @@
                   Coloca tu captura de interfaz en ./assets/peace-monitor-ui.png y configúrala en config.js
                 </p>
               </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-zinc-400">
+              <span data-i18n="gui.caption" data-editable="true">Peace Monitor · Haz clic para ampliar</span>
+              <button type="button" onclick="openImageModal()" class="text-gold hover:underline font-medium">Ampliar ↗</button>
             </div>
           </div>
         </div>
@@ -182,10 +191,90 @@
         </div>
       </div>
     </section>
+
+    <!-- Características -->
+    <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10">
+      <div class="max-w-2xl mb-10 space-y-2">
+        <h2 data-i18n="features.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white">
+          Precisión diseñada para decisiones reales en el estudio
+        </h2>
+        <p data-i18n="features.subtitle" data-editable="true" class="text-zinc-400 text-sm sm:text-base">
+          Todo lo necesario para revisar fase, sonoridad, picos y balance espectral antes de exportar o enviar a mastering.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
+          <div class="text-gold font-display font-bold text-sm uppercase tracking-wider">01 · Fase de 4 Bandas</div>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            Correlación de fase ajustable en 4 rangos para detectar cancelaciones en graves o aperturas excesivas en agudos y medios.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
+          <div class="text-gold font-display font-bold text-sm uppercase tracking-wider">02 · LUFS, RMS y True Peak</div>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            Lectura clara de sonoridad integrada, momentánea y de corto plazo junto con True Peak para evitar distorsión inter-muestral.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
+          <div class="text-gold font-display font-bold text-sm uppercase tracking-wider">03 · Balance Tonal y Dinámica</div>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            Referencias visuales rápidas de balance espectral y margen dinámico para mantener consistencia en sistemas de reproducción.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10">
+      <h2 data-i18n="faq.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white mb-8">
+        Preguntas frecuentes y soporte
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
+          <h3 data-i18n="faq.q1" data-editable="true" class="font-semibold text-white">¿En qué formatos y sistemas funciona Peace Monitor?</h3>
+          <p data-i18n="faq.a1" data-editable="true" class="text-sm text-zinc-300 leading-relaxed">
+            Disponible en formatos VST3 y AU (64-bit DSP) para Windows 10/11 y macOS (Apple Silicon e Intel) a 44.1, 48 y 96 kHz.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
+          <h3 data-i18n="faq.q2" data-editable="true" class="font-semibold text-white">¿Cómo puedo editar los textos o enlaces de esta página?</h3>
+          <p data-i18n="faq.a2" data-editable="true" class="text-sm text-zinc-300 leading-relaxed">
+            Pulsa el botón Editar Web en la esquina inferior derecha, modifica directamente los textos marcados en la página, haz clic en Guardar config.js y sube el archivo generado a tu repositorio.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-surface/60 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <div>© <span id="year"></span> Peace Audio Labs · Nacho Peace · Maracaibo, Venezuela</div>
+      <div class="flex items-center gap-5">
+        <a href="#plugins" class="hover:text-gold transition">Plugins</a>
+        <a href="#ab-demo" class="hover:text-gold transition">Prueba A/B</a>
+        <a href="#faq" class="hover:text-gold transition">Soporte y FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para ampliar la imagen del plugin al hacer clic -->
+  <div id="image-modal" onclick="closeImageModal(event)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="relative max-w-5xl w-full rounded-2xl bg-surface border border-gold/30 p-3 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+        <span class="text-xs sm:text-sm font-semibold text-gold tracking-wider uppercase">PEACE MONITOR · VISTA AMPLIADA</span>
+        <button type="button" onclick="closeImageModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
+          Cerrar ✕
+        </button>
+      </div>
+      <img id="modal-hero-img" src="./assets/peace-monitor-ui.png" alt="Peace Monitor Full View" class="w-full max-h-[80vh] object-contain rounded-xl bg-charcoal mx-auto" />
+    </div>
+  </div>
+
   <!-- Barra flotante de edición visual -->
-  <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2">
+  <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
     <button id="export-config-btn" onclick="exportConfigFile()" class="hidden rounded-xl bg-gold px-3.5 py-2 text-xs font-bold text-charcoal hover:brightness-105 transition shadow-lg">
       Guardar config.js
     </button>
@@ -203,6 +292,8 @@
       media: { heroImage: "./assets/peace-monitor-ui.png" },
       i18n: { es: {}, en: {} }
     };
+
+    document.getElementById('year').textContent = new Date().getFullYear();
 
     let currentLang = 'es';
     let isEditing = false;
@@ -228,7 +319,10 @@
 
       const heroSrc = (cfg.media && cfg.media.heroImage) || './assets/peace-monitor-ui.png';
       const img = document.getElementById('hero-gui-img');
+      const modalImg = document.getElementById('modal-hero-img');
       const placeholder = document.getElementById('hero-gui-placeholder');
+
+      if (modalImg) modalImg.src = heroSrc;
       if (img) {
         img.onerror = function () {
           img.classList.add('hidden');
@@ -239,6 +333,27 @@
           if (placeholder) placeholder.classList.add('hidden');
         };
         img.src = heroSrc;
+      }
+    }
+
+    function openImageModal() {
+      if (isEditing) return;
+      const modal = document.getElementById('image-modal');
+      const modalImg = document.getElementById('modal-hero-img');
+      const img = document.getElementById('hero-gui-img');
+      if (modal && modalImg && img) {
+        modalImg.src = img.src || './assets/peace-monitor-ui.png';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeImageModal(event) {
+      const modal = document.getElementById('image-modal');
+      if (!modal) return;
+      if (!event || event.target === modal || event.target.closest('button')) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       }
     }
 
