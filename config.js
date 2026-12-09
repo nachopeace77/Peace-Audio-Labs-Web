@@ -1,120 +1,120 @@
 window.PEACE_CONFIG = {
-  brand: {
-    name: "Peace Audio Labs",
-    tagline: "INGENIERÍA DE AUDIO Y DSP",
-    creator: "Nacho Peace",
-    website: "https://www.nachopeace.com",
-    experience: "18 AÑOS / +800 CANCIONES"
+  "brand": {
+    "name": "Peace Audio Labs",
+    "tagline": "INGENIERÍA DE AUDIO Y DSP",
+    "creator": "Nacho Peace",
+    "website": "https://www.nachopeace.com",
+    "experience": "18 AÑOS / +800 CANCIONES"
   },
-  github: {
-    owner: "nachopeace77",
-    repo: "Peace-Audio-Labs-Web",
-    branch: "main",
-    configPath: "config.js"
+  "github": {
+    "owner": "nachopeace77",
+    "repo": "Peace-Audio-Labs-Web",
+    "branch": "main",
+    "configPath": "config.js"
   },
-  githubRepoUrl: "https://github.com/nachopeace77/Peace-Audio-Labs-Web",
-  downloads: {
-    windows: "https://github.com/nachopeace77/Peace-Audio-Labs-Web/releases",
-    macos: "https://github.com/nachopeace77/Peace-Audio-Labs-Web/releases"
+  "githubRepoUrl": "https://github.com/nachopeace77/Peace-Audio-Labs-Web",
+  "downloads": {
+    "windows": "https://github.com/nachopeace77/Peace-Audio-Labs-Web/releases",
+    "macos": "https://github.com/nachopeace77/Peace-Audio-Labs-Web/releases"
   },
-  media: {
-    heroImage: "./assets/peace-monitor-ui.png",
-    logoBanner: "./assets/peace-monitor-logo.png",
-    promoPoster: "./assets/promo-nacho-peace.png",
-    designedByBadge: "./assets/designed-by-nacho-peace.png",
-    manualFull: "./assets/manual-parametros.jpg"
+  "media": {
+    "heroImage": "./assets/peace-monitor-ui.png",
+    "logoBanner": "./assets/peace-monitor-logo.png",
+    "promoPoster": "./assets/promo-nacho-peace.png",
+    "designedByBadge": "./assets/designed-by-nacho-peace.png",
+    "manualFull": "./assets/manual-parametros.jpg"
   },
-  pillars: [
+  "pillars": [
     {
-      num: "01",
-      titleEs: "Mastering quirúrgico",
-      titleEn: "Surgical Mastering",
-      descEs: "Lecturas limpias y sin latencia visual para tomar decisiones críticas de nivel, espectro y dinámica.",
-      descEn: "Clean, zero-clutter visual readouts for critical level, spectrum, and dynamics decisions."
+      "num": "01",
+      "titleEs": "Mastering quirúrgico",
+      "titleEn": "Surgical Mastering",
+      "descEs": "Lecturas limpias y sin latencia visual para tomar decisiones críticas de nivel, espectro y dinámica.",
+      "descEn": "Clean, zero-clutter visual readouts for critical level, spectrum, and dynamics decisions."
     },
     {
-      num: "02",
-      titleEs: "Correlación de fase · 4 Bandas ajustables",
-      titleEn: "Phase Correlation · 4 Adjustable Bands",
-      descEs: "Control independiente por rango de frecuencias (Low, Low Mid, High Mid, High) más lecturas Mid/Side en dBFS.",
-      descEn: "Independent phase tracking across Low, Low Mid, High Mid, and High bands plus Mid/Side dBFS readouts."
+      "num": "02",
+      "titleEs": "Correlación de fase · 4 Bandas ajustables",
+      "titleEn": "Phase Correlation · 4 Adjustable Bands",
+      "descEs": "Control independiente por rango de frecuencias (Low, Low Mid, High Mid, High) más lecturas Mid/Side en dBFS.",
+      "descEn": "Independent phase tracking across Low, Low Mid, High Mid, and High bands plus Mid/Side dBFS readouts."
     },
     {
-      num: "03",
-      titleEs: "Medidor de ultra precisión · LUFS / RMS / True Peak / Balance Tonal",
-      titleEn: "Ultra-Precision Metering · LUFS / RMS / True Peak / Tonal Balance",
-      descEs: "Cumplimiento con estándares ITU-R BS.1770-4 y EBU R128, sobremuestreo 4x en True Peak y curvas objetivo por género.",
-      descEn: "Compliant with ITU-R BS.1770-4 and EBU R128 standards, 4x oversampled True Peak, and genre target curves."
+      "num": "03",
+      "titleEs": "Medidor de ultra precisión · LUFS / RMS / True Peak / Balance Tonal",
+      "titleEn": "Ultra-Precision Metering · LUFS / RMS / True Peak / Tonal Balance",
+      "descEs": "Cumplimiento con estándares ITU-R BS.1770-4 y EBU R128, sobremuestreo 4x en True Peak y curvas objetivo por género.",
+      "descEn": "Compliant with ITU-R BS.1770-4 and EBU R128 standards, 4x oversampled True Peak, and genre target curves."
     }
   ],
-  modules: [
+  "modules": [
     {
-      code: "01",
-      titleEs: "Medidores LUFS, RMS y True Peak",
-      titleEn: "LUFS, RMS & True Peak Meters",
-      descEs: "Medición simultánea de LUFS Integrado, Corto Plazo y Momentáneo con rango dinámico LRA, Δ Objetivo y PLR; RMS Estéreo en dBFS (DIN y canales L/R) y True Peak máximo en dBTP con límite y sobremuestreo 4x.",
-      descEn: "Simultaneous Integrated, Short-Term, and Momentary LUFS with LRA, Δ Target, and PLR; Stereo RMS in dBFS (DIN & L/R) and max True Peak in dBTP with 4x oversampling.",
-      image: "./assets/1.png"
+      "code": "01",
+      "titleEs": "Medidores LUFS, RMS y True Peak",
+      "titleEn": "LUFS, RMS & True Peak Meters",
+      "descEs": "Medición simultánea de LUFS Integrado, Corto Plazo y Momentáneo con rango dinámico LRA, Δ Objetivo y PLR; RMS Estéreo en dBFS (DIN y canales L/R) y True Peak máximo en dBTP con límite y sobremuestreo 4x.",
+      "descEn": "Simultaneous Integrated, Short-Term, and Momentary LUFS with LRA, Δ Target, and PLR; Stereo RMS in dBFS (DIN & L/R) and max True Peak in dBTP with 4x oversampling.",
+      "image": "./assets/1.png"
     },
     {
-      code: "02",
-      titleEs: "Vectorscopio Estéreo",
-      titleEn: "Stereo Vectorscope",
-      descEs: "Visualización polar L/R con ejes M (Mid) y -S/+S (Side), medidor de Balance L/R en dB, apertura (Ancho %) y Correlación de fase general.",
-      descEn: "Polar L/R display with M (Mid) and -S/+S (Side) axes, L/R Balance in dB, stereo Width %, and overall phase Correlation.",
-      image: "./assets/2.png"
+      "code": "02",
+      "titleEs": "Vectorscopio Estéreo",
+      "titleEn": "Stereo Vectorscope",
+      "descEs": "Visualización polar L/R con ejes M (Mid) y -S/+S (Side), medidor de Balance L/R en dB, apertura (Ancho %) y Correlación de fase general.",
+      "descEn": "Polar L/R display with M (Mid) and -S/+S (Side) axes, L/R Balance in dB, stereo Width %, and overall phase Correlation.",
+      "image": "./assets/2.png"
     },
     {
-      code: "03",
-      titleEs: "Correlación de 4 Bandas Ajustables",
-      titleEn: "Adjustable 4-Band Correlation",
-      descEs: "Fase independiente para Low (20–120 Hz), Low Mid (120–500 Hz), High Mid (500 Hz–2 kHz) y High (2–20 kHz), con niveles Mid y Side en dBFS.",
-      descEn: "Independent phase correlation for Low (20–120 Hz), Low Mid (120–500 Hz), High Mid (500 Hz–2 kHz), and High (2–20 kHz), plus Mid and Side dBFS levels.",
-      image: "./assets/3.png"
+      "code": "03",
+      "titleEs": "Correlación de 4 Bandas Ajustables",
+      "titleEn": "Adjustable 4-Band Correlation",
+      "descEs": "Fase independiente para Low (20–120 Hz), Low Mid (120–500 Hz), High Mid (500 Hz–2 kHz) y High (2–20 kHz), con niveles Mid y Side en dBFS.",
+      "descEn": "Independent phase correlation for Low (20–120 Hz), Low Mid (120–500 Hz), High Mid (500 Hz–2 kHz), and High (2–20 kHz), plus Mid and Side dBFS levels.",
+      "image": "./assets/3.png"
     },
     {
-      code: "04",
-      titleEs: "Analizador de Espectro (20 Hz – 20 kHz)",
-      titleEn: "Spectrum Analyzer (20 Hz – 20 kHz)",
-      descEs: "Respuesta de frecuencia en tiempo real de 20 Hz a 20 kHz con pendiente configurable (4.5 dB/oct) y trazas diferenciadas para los canales L y R.",
-      descEn: "Real-time frequency response from 20 Hz to 20 kHz with adjustable slope (4.5 dB/oct) and separate L and R channel traces.",
-      image: "./assets/4.png"
+      "code": "04",
+      "titleEs": "Analizador de Espectro (20 Hz – 20 kHz)",
+      "titleEn": "Spectrum Analyzer (20 Hz – 20 kHz)",
+      "descEs": "Respuesta de frecuencia en tiempo real de 20 Hz a 20 kHz con pendiente configurable (4.5 dB/oct) y trazas diferenciadas para los canales L y R.",
+      "descEn": "Real-time frequency response from 20 Hz to 20 kHz with adjustable slope (4.5 dB/oct) and separate L and R channel traces.",
+      "image": "./assets/4.png"
     },
     {
-      code: "05",
-      titleEs: "Balance Tonal y Perfiles de Referencia",
-      titleEn: "Tonal Balance & Reference Curves",
-      descEs: "Compara tu curva espectral en Graves, Med-Baj, Med-Alt y Agudos contra perfiles de referencia (Pop, Reggaeton / Latin y más).",
-      descEn: "Compares your spectral curve across Lows, Low-Mid, High-Mid, and Highs against reference profiles (Pop, Reggaeton / Latin, and more).",
-      image: "./assets/5.png"
+      "code": "05",
+      "titleEs": "Balance Tonal y Perfiles de Referencia",
+      "titleEn": "Tonal Balance & Reference Curves",
+      "descEs": "Compara tu curva espectral en Graves, Med-Baj, Med-Alt y Agudos contra perfiles de referencia (Pop, Reggaeton / Latin y más).",
+      "descEn": "Compares your spectral curve across Lows, Low-Mid, High-Mid, and Highs against reference profiles (Pop, Reggaeton / Latin, and more).",
+      "image": "./assets/5.png"
     },
     {
-      code: "06",
-      titleEs: "Historial de Loudness y Picos / Clips",
-      titleEn: "Loudness History & Peaks / Clips",
-      descEs: "Registro temporal de Corto Plazo y Momentáneo frente al objetivo (-14 LUFS), conteo de excesos de True Peak, clips digitales, pico máximo y tiempo analizado.",
-      descEn: "Time-based Short-Term and Momentary loudness graph vs. target (-14 LUFS), True Peak excess counter, digital clips, max peak, and elapsed time.",
-      image: "./assets/6.png"
+      "code": "06",
+      "titleEs": "Historial de Loudness y Picos / Clips",
+      "titleEn": "Loudness History & Peaks / Clips",
+      "descEs": "Registro temporal de Corto Plazo y Momentáneo frente al objetivo (-14 LUFS), conteo de excesos de True Peak, clips digitales, pico máximo y tiempo analizado.",
+      "descEn": "Time-based Short-Term and Momentary loudness graph vs. target (-14 LUFS), True Peak excess counter, digital clips, max peak, and elapsed time.",
+      "image": "./assets/6.png"
     },
     {
-      code: "07",
-      titleEs: "Pegada, Dinámica y Balance Tonal",
-      titleEn: "Punch, Dynamics & Tonal Balance",
-      descEs: "Mide PSR (Pico / Corto Plazo), PLR de toda la canción, Dinámica L/R en dB y Rango de Loudness en LU para conservar pegada sin sobrecomprimir.",
-      descEn: "Tracks PSR (Peak-to-Short-Term), full-track PLR, L/R Dynamics in dB, and Loudness Range in LU to keep punch without over-compression.",
-      image: "./assets/7.png"
+      "code": "07",
+      "titleEs": "Pegada, Dinámica y Balance Tonal",
+      "titleEn": "Punch, Dynamics & Tonal Balance",
+      "descEs": "Mide PSR (Pico / Corto Plazo), PLR de toda la canción, Dinámica L/R en dB y Rango de Loudness en LU para conservar pegada sin sobrecomprimir.",
+      "descEn": "Tracks PSR (Peak-to-Short-Term), full-track PLR, L/R Dynamics in dB, and Loudness Range in LU to keep punch without over-compression.",
+      "image": "./assets/7.png"
     },
     {
-      code: "08",
-      titleEs: "Control de Monitoreo y Referencia",
-      titleEn: "Monitor Control & Reference",
-      descEs: "Selecciona plataforma destino (Spotify), objetivo LUFS (-14.0 LUFS), límite True Peak (-1.0 dBTP), objetivo RMS aproximado y botón de reinicio de análisis.",
-      descEn: "Sets target platform (Spotify), LUFS target (-14.0 LUFS), True Peak ceiling (-1.0 dBTP), approximate RMS target, and instant analysis reset.",
-      image: "./assets/8.png"
+      "code": "08",
+      "titleEs": "Control de Monitoreo y Referencia",
+      "titleEn": "Monitor Control & Reference",
+      "descEs": "Selecciona plataforma destino (Spotify), objetivo LUFS (-14.0 LUFS), límite True Peak (-1.0 dBTP), objetivo RMS aproximado y botón de reinicio de análisis.",
+      "descEn": "Sets target platform (Spotify), LUFS target (-14.0 LUFS), True Peak ceiling (-1.0 dBTP), approximate RMS target, and instant analysis reset.",
+      "image": "./assets/8.png"
     }
   ],
-  i18n: {
-    es: {
+  "i18n": {
+    "es": {
       "nav.plugins": "Plugins",
       "nav.ab": "Prueba A/B",
       "nav.features": "Módulos y Manual",
@@ -146,7 +146,7 @@ window.PEACE_CONFIG = {
       "faq.q2": "¿Cómo edito y guardo los textos directamente desde la web?",
       "faq.a2": "Haz clic en Editar Web abajo a la derecha, modifica cualquier texto resaltado en la página y pulsa Publicar directo en GitHub (con tu token) o Guardar config.js."
     },
-    en: {
+    "en": {
       "nav.plugins": "Plugins",
       "nav.ab": "A/B Test",
       "nav.features": "Modules & Manual",
