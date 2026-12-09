@@ -353,13 +353,18 @@
       if (cfg.downloads?.windows) document.getElementById('dl-win-btn').href = cfg.downloads.windows;
       if (cfg.downloads?.macos) document.getElementById('dl-mac-btn').href = cfg.downloads.macos;
 
-      if (cfg.media?.heroImage) {
-        const img = document.getElementById('hero-gui-img');
-        const placeholder = document.getElementById('hero-gui-placeholder');
-        img.src = cfg.media.heroImage;
-        img.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-      }
+      const heroSrc = (cfg && cfg.media && cfg.media.heroImage) || './assets/peace-monitor-ui.png';
+const img = document.getElementById('hero-gui-img');
+const placeholder = document.getElementById('hero-gui-placeholder');
+if (img) {
+  img.onerror = function () {
+    if (placeholder) placeholder.classList.remove('hidden');
+    img.classList.add('hidden');
+  };
+  img.src = heroSrc;
+  img.classList.remove('hidden');
+}
+if (placeholder) placeholder.classList.add('hidden');
     }
 
     function setLanguage(lang) {
@@ -515,7 +520,8 @@
         if (key) {
           cfg.i18n.es[key] = el.textContent.trim();
         }
-      });
+      });cfg.media = cfg.media || {};
+cfg.media.heroImage = cfg.media.heroImage || './assets/peace-monitor-ui.png';
       const fileContent = `window.PEACE_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`;
       const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
       const url = URL.createObjectURL(blob);
