@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peace Audio Labs — Studio Plugins & DSP</title>
+  <title>Peace Audio Labs — Peace Monitor · Designed by Nacho Peace</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,7 +64,7 @@
   <header class="sticky top-0 z-40 border-b border-white/10 bg-charcoal/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#plugins" class="flex items-center gap-3 shrink-0">
-        <span class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold text-sm">PA</span>
+        <span class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold text-sm">NP</span>
         <div>
           <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Peace Audio Labs</div>
           <div class="text-[10px] uppercase tracking-widest text-zinc-400">INGENIERÍA DE AUDIO Y DSP</div>
@@ -74,7 +74,8 @@
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
         <a href="#plugins" data-i18n="nav.plugins" data-editable="true" class="hover:text-gold transition">Plugins</a>
         <a href="#ab-demo" data-i18n="nav.ab" data-editable="true" class="hover:text-gold transition">Prueba A/B</a>
-        <a href="#features" data-i18n="nav.features" data-editable="true" class="hover:text-gold transition">Características</a>
+        <a href="#features" data-i18n="nav.features" data-editable="true" class="hover:text-gold transition">Módulos y Manual</a>
+        <a href="#creator" data-i18n="nav.creator" data-editable="true" class="hover:text-gold transition">Autor</a>
         <a href="#faq" data-i18n="nav.faq" data-editable="true" class="hover:text-gold transition">Soporte y FAQ</a>
         <a id="nav-github-link" href="https://github.com/nachopeace77/Peace-Audio-Labs-Web" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition text-xs font-medium">
           <span data-i18n="nav.github" data-editable="true">Ver en GitHub</span> ↗
@@ -98,7 +99,7 @@
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-semibold tracking-wider uppercase">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
-            <span data-i18n="hero.badge" data-editable="true">ANALIZADOR DE MEZCLA Y MASTERIZACIÓN · POR NACHO PEACE (18 AÑOS / +800 CANCIONES)</span>
+            <span data-i18n="hero.badge" data-editable="true">PROFESSIONAL MASTERING ANALYZER · POR NACHO PEACE (18 AÑOS / +800 CANCIONES)</span>
           </div>
 
           <h1 data-i18n="hero.title" data-editable="true" class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08] tracking-tight text-white">
@@ -114,8 +115,7 @@
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">AU</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-gold/30 text-gold font-medium">64-Bit DSP</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">44.1 / 48 / 96 kHz</span>
-            <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">macOS Silicon / Intel</span>
-            <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">Windows 10 / 11</span>
+            <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">ITU-R BS.1770-4 / EBU R128</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -133,7 +133,7 @@
           </div>
         </div>
 
-        <!-- Columna derecha: Captura interactiva del plugin -->
+        <!-- Columna derecha: Captura interactiva del plugin + firma Designed by Nacho Peace -->
         <div class="lg:col-span-6">
           <div class="rounded-2xl bg-surface border border-gold/25 p-4 sm:p-5 shadow-2xl">
             <div class="flex items-center justify-between text-xs text-zinc-400 pb-3 mb-3 border-b border-white/10">
@@ -141,7 +141,12 @@
                 <span class="w-2 h-2 rounded-full bg-gold"></span>
                 <span class="font-semibold tracking-wider uppercase text-gold">PEACE MONITOR · 64-BIT DSP</span>
               </div>
-              <span>VST3 & AU · 44.1 / 48 / 96 kHz</span>
+              <img
+                id="hero-designed-badge"
+                src="./assets/designed-by-nacho-peace.png"
+                alt="Designed by Nacho Peace"
+                class="h-7 sm:h-8 w-auto object-contain rounded"
+              />
             </div>
 
             <div class="relative rounded-xl overflow-hidden bg-charcoal border border-white/10 min-h-[260px] flex items-center justify-center">
@@ -149,13 +154,13 @@
                 id="hero-gui-img"
                 src="./assets/peace-monitor-ui.png"
                 alt="Peace Monitor Plugin Interface"
-                onclick="openImageModal()"
+                onclick="openModalWithSrc(this.src, 'PEACE MONITOR · INTERFAZ COMPLETA')"
                 title="Haz clic para ampliar la interfaz de Peace Monitor"
                 class="w-full h-auto object-contain block cursor-zoom-in transition hover:opacity-95"
               />
               <div id="hero-gui-placeholder" class="hidden p-8 text-center space-y-3">
-                <div class="w-12 h-12 mx-auto rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold">PA</div>
-                <div data-i18n="gui.caption" data-editable="true" class="font-display font-semibold text-white">Peace Monitor</div>
+                <div class="w-12 h-12 mx-auto rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold">NP</div>
+                <div data-i18n="gui.caption" data-editable="true" class="font-display font-semibold text-white">Peace Monitor · Haz clic en la interfaz para ampliar</div>
                 <p data-i18n="gui.placeholder" data-editable="true" class="text-xs text-zinc-400 max-w-sm mx-auto">
                   Coloca tu captura de interfaz en ./assets/peace-monitor-ui.png y configúrala en config.js
                 </p>
@@ -163,13 +168,16 @@
             </div>
 
             <div class="mt-3 flex items-center justify-between text-xs text-zinc-400">
-              <span data-i18n="gui.caption" data-editable="true">Peace Monitor · Haz clic para ampliar</span>
-              <button type="button" onclick="openImageModal()" class="text-gold hover:underline font-medium">Ampliar ↗</button>
+              <span data-i18n="gui.caption" data-editable="true">Peace Monitor · Haz clic en la interfaz para ampliar</span>
+              <button type="button" onclick="openModalWithSrc(document.getElementById('hero-gui-img')?.src || './assets/peace-monitor-ui.png', 'PEACE MONITOR · INTERFAZ COMPLETA')" class="text-gold hover:underline font-medium">Ampliar ↗</button>
             </div>
           </div>
         </div>
 
       </div>
+
+      <!-- 3 Pilares del póster promocional -->
+      <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12"></div>
     </section>
 
     <!-- Comparador A/B -->
@@ -192,35 +200,83 @@
       </div>
     </section>
 
-    <!-- Características -->
+    <!-- Módulos y Manual de Parámetros -->
     <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10">
-      <div class="max-w-2xl mb-10 space-y-2">
-        <h2 data-i18n="features.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white">
-          Precisión diseñada para decisiones reales en el estudio
-        </h2>
-        <p data-i18n="features.subtitle" data-editable="true" class="text-zinc-400 text-sm sm:text-base">
-          Todo lo necesario para revisar fase, sonoridad, picos y balance espectral antes de exportar o enviar a mastering.
-        </p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl space-y-3">
+          <img
+            id="peace-logo-banner"
+            src="./assets/peace-monitor-logo.png"
+            alt="Peace Monitor"
+            class="h-12 sm:h-16 w-auto object-contain"
+          />
+          <h2 data-i18n="features.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Arquitectura interna y manual de parámetros
+          </h2>
+          <p data-i18n="features.subtitle" data-editable="true" class="text-zinc-400 text-sm sm:text-base">
+            Cada módulo de Peace Monitor está calibrado bajo estándares ITU-R BS.1770-4 y EBU R128 con chequeo en MONO y PEAK HOLD. Haz clic sobre cualquier captura para inspeccionarla en detalle.
+          </p>
+        </div>
+        <button
+          id="open-manual-btn"
+          type="button"
+          onclick="openModalWithSrc(cfg.media?.manualFull || './assets/manual-parametros.jpg', 'PEACE MONITOR · MANUAL DE PARÁMETROS')"
+          class="px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceElev border border-gold/40 text-gold text-xs font-semibold transition shrink-0"
+        >
+          <span data-i18n="features.manualBtn" data-editable="true">Ver Manual Completo de Parámetros ↗</span>
+        </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
-          <div class="text-gold font-display font-bold text-sm uppercase tracking-wider">01 · Fase de 4 Bandas</div>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Correlación de fase ajustable en 4 rangos para detectar cancelaciones en graves o aperturas excesivas en agudos y medios.
-          </p>
+      <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Sección Promocional con Foto del Autor y Firma -->
+    <section id="creator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10">
+      <div class="rounded-2xl bg-surface border border-gold/25 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-xl overflow-hidden bg-charcoal border border-gold/20 shadow-xl">
+            <img
+              id="promo-poster-img"
+              src="./assets/promo-nacho-peace.png"
+              alt="Peace Monitor by Nacho Peace"
+              onclick="openModalWithSrc(this.src, 'PEACE MONITOR · BY NACHO PEACE')"
+              class="w-full h-auto object-contain cursor-zoom-in hover:opacity-95 transition"
+            />
+          </div>
         </div>
-        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
-          <div class="text-gold font-display font-bold text-sm uppercase tracking-wider">02 · LUFS, RMS y True Peak</div>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Lectura clara de sonoridad integrada, momentánea y de corto plazo junto con True Peak para evitar distorsión inter-muestral.
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-4">
+            <img
+              id="creator-designed-badge"
+              src="./assets/designed-by-nacho-peace.png"
+              alt="Designed by Nacho Peace"
+              class="h-12 sm:h-14 w-auto object-contain rounded-lg border border-gold/25 bg-black px-2 py-1"
+            />
+            <span data-i18n="promo.badge" data-editable="true" class="text-xs font-semibold uppercase tracking-widest text-gold">
+              PEACE AUDIO LABS · WWW.NACHOPEACE.COM
+            </span>
+          </div>
+
+          <h2 data-i18n="promo.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white">
+            Diseñado por Nacho Peace para decisiones reales de mezcla y mastering
+          </h2>
+
+          <p data-i18n="promo.desc" data-editable="true" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+            Con 18 años de trayectoria en el audio profesional y más de 800 canciones trabajadas, Nacho Peace desarrolló Peace Monitor como una herramienta directa, legible y quirúrgica para controlar fase, sonoridad, picos reales y balance tonal en cada sesión.
           </p>
-        </div>
-        <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
-          <div class="text-gold font-display font-bold text-sm uppercase tracking-wider">03 · Balance Tonal y Dinámica</div>
-          <p class="text-sm text-zinc-300 leading-relaxed">
-            Referencias visuales rápidas de balance espectral y margen dinámico para mantener consistencia en sistemas de reproducción.
-          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <a id="creator-site-link" href="https://www.nachopeace.com" target="_blank" rel="noopener" class="gold-btn px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm inline-flex items-center gap-2">
+              <span data-i18n="promo.ctaSite" data-editable="true">Visitar nachopeace.com ↗</span>
+            </a>
+            <button
+              type="button"
+              onclick="openModalWithSrc(cfg.media?.promoPoster || './assets/promo-nacho-peace.png', 'PEACE MONITOR · BY NACHO PEACE')"
+              class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-surfaceElev border border-white/15 text-xs font-semibold text-zinc-200 transition"
+            >
+              Ampliar póster oficial ↗
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -238,9 +294,9 @@
           </p>
         </div>
         <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
-          <h3 data-i18n="faq.q2" data-editable="true" class="font-semibold text-white">¿Cómo puedo editar los textos o enlaces de esta página?</h3>
+          <h3 data-i18n="faq.q2" data-editable="true" class="font-semibold text-white">¿Cómo edito y guardo los textos directamente desde la web?</h3>
           <p data-i18n="faq.a2" data-editable="true" class="text-sm text-zinc-300 leading-relaxed">
-            Pulsa el botón Editar Web en la esquina inferior derecha, modifica directamente los textos marcados en la página, haz clic en Guardar config.js y sube el archivo generado a tu repositorio.
+            Haz clic en Editar Web abajo a la derecha, modifica cualquier texto resaltado en la página y pulsa Publicar directo en GitHub (con tu token) o Guardar config.js.
           </p>
         </div>
       </div>
@@ -251,20 +307,30 @@
   <!-- Footer -->
   <footer class="border-t border-white/10 bg-surface/60 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-      <div>© <span id="year"></span> Peace Audio Labs · Nacho Peace · Maracaibo, Venezuela</div>
+      <div class="flex items-center gap-3">
+        <img
+          id="footer-designed-badge"
+          src="./assets/designed-by-nacho-peace.png"
+          alt="Designed by Nacho Peace"
+          class="h-7 w-auto object-contain rounded"
+        />
+        <span>© <span id="year"></span> Peace Audio Labs · <a href="https://www.nachopeace.com" target="_blank" rel="noopener" class="text-gold hover:underline">www.nachopeace.com</a></span>
+      </div>
       <div class="flex items-center gap-5">
         <a href="#plugins" class="hover:text-gold transition">Plugins</a>
         <a href="#ab-demo" class="hover:text-gold transition">Prueba A/B</a>
+        <a href="#features" class="hover:text-gold transition">Módulos</a>
+        <a href="#creator" class="hover:text-gold transition">Autor</a>
         <a href="#faq" class="hover:text-gold transition">Soporte y FAQ</a>
       </div>
     </div>
   </footer>
 
-  <!-- Modal para ampliar la imagen del plugin al hacer clic -->
+  <!-- Modal para ampliar imágenes al hacer clic -->
   <div id="image-modal" onclick="closeImageModal(event)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
     <div class="relative max-w-5xl w-full rounded-2xl bg-surface border border-gold/30 p-3 sm:p-5 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-        <span class="text-xs sm:text-sm font-semibold text-gold tracking-wider uppercase">PEACE MONITOR · VISTA AMPLIADA</span>
+        <span id="modal-title" class="text-xs sm:text-sm font-semibold text-gold tracking-wider uppercase">PEACE MONITOR · VISTA AMPLIADA</span>
         <button type="button" onclick="closeImageModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
           Cerrar ✕
         </button>
@@ -273,11 +339,30 @@
     </div>
   </div>
 
-  <!-- Barra flotante de edición visual -->
-  <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
-    <button id="export-config-btn" onclick="exportConfigFile()" class="hidden rounded-xl bg-gold px-3.5 py-2 text-xs font-bold text-charcoal hover:brightness-105 transition shadow-lg">
-      Guardar config.js
-    </button>
+  <!-- Barra flotante de edición visual y publicación directa en GitHub -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+    <div id="edit-toolbar-panel" class="hidden rounded-2xl bg-surfaceElev border border-gold/40 p-3.5 shadow-2xl w-80 space-y-2.5 text-xs">
+      <div class="font-semibold text-gold">Edición visual activa</div>
+      <p class="text-[11px] text-zinc-300 leading-relaxed">
+        Haz clic sobre cualquier texto con borde dorado para editarlo. Para guardar directo en tu repositorio sin descargar archivos, pega tu Token de GitHub (Contents: Read &amp; Write):
+      </p>
+      <input
+        id="github-token-input"
+        type="password"
+        placeholder="github_pat_... (opcional para guardar directo)"
+        class="w-full rounded-lg bg-charcoal border border-white/15 px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold"
+      />
+      <div id="publish-status" class="hidden text-[11px] text-emerald-400"></div>
+      <div class="flex items-center gap-2 pt-1">
+        <button id="publish-github-btn" type="button" onclick="publishConfigToGitHub()" class="flex-1 rounded-lg bg-gold px-3 py-2 text-xs font-bold text-charcoal hover:brightness-105 transition">
+          Publicar en GitHub
+        </button>
+        <button id="export-config-btn" type="button" onclick="exportConfigFile()" class="rounded-lg bg-charcoal border border-white/15 px-3 py-2 text-xs font-semibold text-zinc-200 hover:text-white transition">
+          Descargar .js
+        </button>
+      </div>
+    </div>
+
     <button id="toggle-edit-btn" onclick="toggleEditMode()" class="rounded-xl bg-surfaceElev border border-gold/40 px-4 py-2 text-xs font-bold text-gold hover:bg-gold/10 transition shadow-lg">
       ✎ Editar Web
     </button>
@@ -286,10 +371,19 @@
   <script src="./config.js"></script>
   <script>
     const cfg = window.PEACE_CONFIG || {
-      brand: { name: "Peace Audio Labs" },
+      brand: { name: "Peace Audio Labs", website: "https://www.nachopeace.com" },
+      github: { owner: "nachopeace77", repo: "Peace-Audio-Labs-Web", branch: "main", configPath: "config.js" },
       githubRepoUrl: "https://github.com/nachopeace77/Peace-Audio-Labs-Web",
       downloads: { windows: "#", macos: "#" },
-      media: { heroImage: "./assets/peace-monitor-ui.png" },
+      media: {
+        heroImage: "./assets/peace-monitor-ui.png",
+        logoBanner: "./assets/peace-monitor-logo.png",
+        promoPoster: "./assets/promo-nacho-peace.png",
+        designedByBadge: "./assets/designed-by-nacho-peace.png",
+        manualFull: "./assets/manual-parametros.jpg"
+      },
+      pillars: [],
+      modules: [],
       i18n: { es: {}, en: {} }
     };
 
@@ -304,8 +398,69 @@
     let wetGain = null;
     let loopTimer = null;
 
+    function renderPillars() {
+      const grid = document.getElementById('pillars-grid');
+      if (!grid) return;
+      const list = Array.isArray(cfg.pillars) ? cfg.pillars : [];
+      grid.innerHTML = list.map(item => {
+        const title = currentLang === 'en' ? (item.titleEn || item.titleEs) : (item.titleEs || item.titleEn);
+        const desc = currentLang === 'en' ? (item.descEn || item.descEs) : (item.descEs || item.descEn);
+        return `
+          <div class="rounded-2xl bg-surface border border-white/10 p-5 space-y-2">
+            <div class="text-gold font-display font-bold text-xs uppercase tracking-wider">${item.num || ''} · ${title}</div>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderModules() {
+      const grid = document.getElementById('modules-grid');
+      if (!grid) return;
+      const list = Array.isArray(cfg.modules) ? cfg.modules : [];
+      grid.innerHTML = list.map((mod, idx) => {
+        const title = currentLang === 'en' ? (mod.titleEn || mod.titleEs) : (mod.titleEs || mod.titleEn);
+        const desc = currentLang === 'en' ? (mod.descEn || mod.descEs) : (mod.descEs || mod.descEn);
+        const imgSrc = mod.image || `./assets/${idx + 1}.png`;
+        return `
+          <article class="rounded-2xl bg-surface border border-white/10 hover:border-gold/35 p-4 flex flex-col justify-between gap-4 transition">
+            <div class="space-y-3">
+              <div class="relative rounded-xl overflow-hidden bg-charcoal border border-white/10 aspect-[16/10] flex items-center justify-center">
+                <img
+                  src="${imgSrc}"
+                  alt="${title}"
+                  onclick="openModalWithSrc(this.src, '${mod.code || ''} · ${title.replace(/'/g, '')}')"
+                  onerror="this.parentElement.classList.add('hidden')"
+                  class="w-full h-full object-cover cursor-zoom-in hover:scale-[1.02] transition"
+                />
+              </div>
+              <div class="text-gold font-display font-bold text-xs uppercase tracking-wider">
+                ${mod.code || ''} · ${title}
+              </div>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                ${desc}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function bindImageWithFallback(imgId, src, hideContainerOnFail) {
+      const el = document.getElementById(imgId);
+      if (!el || !src) return;
+      el.onerror = function () {
+        if (hideContainerOnFail && el.parentElement) {
+          el.parentElement.classList.add('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      };
+      el.src = src;
+    }
+
     function applyLinksAndMedia() {
-      const repoUrl = cfg.githubRepoUrl || 'https://github.com';
+      const repoUrl = cfg.githubRepoUrl || 'https://github.com/nachopeace77/Peace-Audio-Labs-Web';
       const navGithub = document.getElementById('nav-github-link');
       if (navGithub) navGithub.href = repoUrl;
       if (cfg.downloads?.windows) {
@@ -315,6 +470,10 @@
       if (cfg.downloads?.macos) {
         const macBtn = document.getElementById('dl-mac-btn');
         if (macBtn) macBtn.href = cfg.downloads.macos;
+      }
+      if (cfg.brand?.website) {
+        const siteLink = document.getElementById('creator-site-link');
+        if (siteLink) siteLink.href = cfg.brand.website;
       }
 
       const heroSrc = (cfg.media && cfg.media.heroImage) || './assets/peace-monitor-ui.png';
@@ -334,15 +493,25 @@
         };
         img.src = heroSrc;
       }
+
+      bindImageWithFallback('peace-logo-banner', cfg.media?.logoBanner, false);
+      bindImageWithFallback('hero-designed-badge', cfg.media?.designedByBadge, false);
+      bindImageWithFallback('creator-designed-badge', cfg.media?.designedByBadge, false);
+      bindImageWithFallback('footer-designed-badge', cfg.media?.designedByBadge, false);
+      bindImageWithFallback('promo-poster-img', cfg.media?.promoPoster, true);
+
+      renderPillars();
+      renderModules();
     }
 
-    function openImageModal() {
+    function openModalWithSrc(src, titleText) {
       if (isEditing) return;
       const modal = document.getElementById('image-modal');
       const modalImg = document.getElementById('modal-hero-img');
-      const img = document.getElementById('hero-gui-img');
-      if (modal && modalImg && img) {
-        modalImg.src = img.src || './assets/peace-monitor-ui.png';
+      const modalTitle = document.getElementById('modal-title');
+      if (modal && modalImg && src) {
+        modalImg.src = src;
+        if (modalTitle && titleText) modalTitle.textContent = titleText;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
@@ -378,6 +547,8 @@
         btnEn.className = 'px-2.5 py-1 rounded-md bg-gold text-charcoal';
         btnEs.className = 'px-2.5 py-1 rounded-md text-zinc-400 hover:text-white';
       }
+      renderPillars();
+      renderModules();
       updatePlayUI();
       updateBypassUI();
     }
@@ -477,13 +648,32 @@
       }
     }
 
+    function buildConfigFileContent() {
+      cfg.i18n = cfg.i18n || { es: {}, en: {} };
+      cfg.i18n[currentLang] = cfg.i18n[currentLang] || {};
+
+      document.querySelectorAll('[data-editable="true"]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key) {
+          cfg.i18n[currentLang][key] = el.textContent.trim();
+        }
+      });
+
+      cfg.media = cfg.media || {};
+      cfg.media.heroImage = cfg.media.heroImage || './assets/peace-monitor-ui.png';
+
+      return 'window.PEACE_CONFIG = ' + JSON.stringify(cfg, null, 2) + ';\n';
+    }
+
     function toggleEditMode() {
-      if (currentLang !== 'es') {
-        setLanguage('es');
-      }
       isEditing = !isEditing;
       const editBtn = document.getElementById('toggle-edit-btn');
-      const exportBtn = document.getElementById('export-config-btn');
+      const panel = document.getElementById('edit-toolbar-panel');
+      const tokenInput = document.getElementById('github-token-input');
+
+      if (tokenInput && !tokenInput.value) {
+        tokenInput.value = sessionStorage.getItem('peace_gh_pat') || '';
+      }
 
       document.querySelectorAll('[data-editable="true"]').forEach(el => {
         el.contentEditable = isEditing ? 'true' : 'false';
@@ -492,27 +682,15 @@
 
       if (isEditing) {
         editBtn.textContent = '✓ Terminar Edición';
-        exportBtn.classList.remove('hidden');
+        panel.classList.remove('hidden');
       } else {
         editBtn.textContent = '✎ Editar Web';
+        panel.classList.add('hidden');
       }
     }
 
     function exportConfigFile() {
-      cfg.i18n = cfg.i18n || { es: {}, en: {} };
-      cfg.i18n.es = cfg.i18n.es || {};
-
-      document.querySelectorAll('[data-editable="true"]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (key) {
-          cfg.i18n.es[key] = el.textContent.trim();
-        }
-      });
-
-      cfg.media = cfg.media || {};
-      cfg.media.heroImage = cfg.media.heroImage || './assets/peace-monitor-ui.png';
-
-      const fileContent = 'window.PEACE_CONFIG = ' + JSON.stringify(cfg, null, 2) + ';\n';
+      const fileContent = buildConfigFileContent();
       const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -520,6 +698,73 @@
       a.download = 'config.js';
       a.click();
       URL.revokeObjectURL(url);
+    }
+
+    async function publishConfigToGitHub() {
+      const statusEl = document.getElementById('publish-status');
+      const tokenInput = document.getElementById('github-token-input');
+      const token = (tokenInput && tokenInput.value.trim()) || sessionStorage.getItem('peace_gh_pat') || '';
+
+      if (!token) {
+        statusEl.className = 'text-[11px] text-amber-400';
+        statusEl.textContent = 'Pega tu token de GitHub arriba o usa "Descargar .js".';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      sessionStorage.setItem('peace_gh_pat', token);
+      const owner = cfg.github?.owner || 'nachopeace77';
+      const repo = cfg.github?.repo || 'Peace-Audio-Labs-Web';
+      const branch = cfg.github?.branch || 'main';
+      const path = cfg.github?.configPath || 'config.js';
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+
+      statusEl.className = 'text-[11px] text-zinc-300';
+      statusEl.textContent = 'Publicando en GitHub...';
+      statusEl.classList.remove('hidden');
+
+      try {
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${branch}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (getRes.ok) {
+          const data = await getRes.json();
+          sha = data.sha;
+        }
+
+        const contentStr = buildConfigFileContent();
+        const encoded = btoa(unescape(encodeURIComponent(contentStr)));
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Update config.js via Peace Audio Labs Web Editor',
+            content: encoded,
+            branch: branch,
+            ...(sha ? { sha } : {})
+          })
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `Error HTTP ${putRes.status}`);
+        }
+
+        statusEl.className = 'text-[11px] text-emerald-400';
+        statusEl.textContent = '¡Guardado en GitHub! Espera ~1 min y recarga con Ctrl+F5.';
+      } catch (err) {
+        statusEl.className = 'text-[11px] text-rose-400';
+        statusEl.textContent = `No se pudo publicar: ${err.message}`;
+      }
     }
 
     applyLinksAndMedia();
