@@ -99,7 +99,7 @@
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-semibold tracking-wider uppercase">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
-            <span data-i18n="hero.badge" data-editable="true">PROFESSIONAL MASTERING ANALYZER · POR NACHO PEACE (18 AÑOS / +800 CANCIONES)</span>
+            <span data-i18n="hero.badge" data-editable="true">PROFESSIONAL ANALYZER FOR MIXING & MASTERING</span>
           </div>
 
           <h1 data-i18n="hero.title" data-editable="true" class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08] tracking-tight text-white">
@@ -114,21 +114,17 @@
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">VST3</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">AU</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-gold/30 text-gold font-medium">64-Bit DSP</span>
-            <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">44.1 / 48 / 96 kHz</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">ITU-R BS.1770-4 / EBU R128</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a id="dl-win-btn" href="https://github.com/nachopeace77/Peace-Audio-Labs-Web/releases" target="_blank" rel="noopener" class="gold-btn px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+            <a id="dl-win-btn" href="https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-Windows-Installer.exe" target="_blank" rel="noopener" class="gold-btn px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
               <span>↓</span>
               <span data-i18n="hero.ctaWin" data-editable="true">Descargar Windows</span>
             </a>
-            <a id="dl-mac-btn" href="https://github.com/nachopeace77/Peace-Audio-Labs-Web/releases" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-surface hover:bg-surfaceElev border border-white/15 text-white font-semibold text-sm transition inline-flex items-center gap-2">
+            <a id="dl-mac-btn" href="https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-macOS-Installer.pkg" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-surface hover:bg-surfaceElev border border-white/15 text-white font-semibold text-sm transition inline-flex items-center gap-2">
               <span>↓</span>
               <span data-i18n="hero.ctaMac" data-editable="true">Descargar macOS</span>
-            </a>
-            <a href="#ab-demo" class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/5 border border-white/10 text-zinc-200 font-medium text-sm transition">
-              <span data-i18n="hero.ctaAb" data-editable="true">Escuchar Comparador A/B</span>
             </a>
           </div>
         </div>
@@ -176,28 +172,8 @@
 
       </div>
 
-      <!-- 3 Pilares del póster promocional -->
+      <!-- 3 Pilares: en el 01 va el botón Comparador A/B y el reproductor -->
       <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12"></div>
-    </section>
-
-    <!-- Comparador A/B -->
-    <section id="ab-demo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div class="rounded-2xl bg-surface border border-white/10 p-6 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <button id="ab-play-btn" onclick="togglePlayback()" class="gold-btn px-4 py-2.5 rounded-xl font-semibold text-xs inline-flex items-center gap-2">
-            <span id="ab-play-icon">▶</span>
-            <span id="ab-play-label" data-i18n="ab.play">Reproducir</span>
-          </button>
-          <button id="btn-bypass" onclick="setBypassMode(true)" class="rounded-lg bg-white/15 px-4 py-2.5 text-xs font-bold text-white transition">BYPASS</button>
-          <button id="btn-active" onclick="setBypassMode(false)" class="rounded-lg bg-gold px-4 py-2.5 text-xs font-bold text-charcoal transition">ACTIVE</button>
-        </div>
-        <div class="flex-1 min-w-[200px] max-w-md space-y-1.5">
-          <div id="ab-status-badge" class="text-xs font-semibold text-gold tracking-wider">ACTIVE · PROCESADO</div>
-          <div class="w-full h-2 rounded-full bg-charcoal overflow-hidden">
-            <div id="ab-meter-bar" class="h-full bg-gold transition-all duration-300" style="width: 78%;"></div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Módulos y Manual de Parámetros -->
@@ -237,9 +213,9 @@
           <div class="rounded-xl overflow-hidden bg-charcoal border border-gold/20 shadow-xl">
             <img
               id="promo-poster-img"
-              src="./assets/promo-nacho-peace.png"
+              src="./assets/nacho-peace-banner.png"
               alt="Peace Monitor by Nacho Peace"
-              onclick="openModalWithSrc(this.src, 'PEACE MONITOR · BY NACHO PEACE')"
+              onclick="openModalWithSrc(this.src, 'PEACE AUDIO LABS · NACHO PEACE')"
               class="w-full h-auto object-contain cursor-zoom-in hover:opacity-95 transition"
             />
           </div>
@@ -253,7 +229,7 @@
               class="h-12 sm:h-14 w-auto object-contain rounded-lg border border-gold/25 bg-black px-2 py-1"
             />
             <span data-i18n="promo.badge" data-editable="true" class="text-xs font-semibold uppercase tracking-widest text-gold">
-              PEACE AUDIO LABS · WWW.NACHOPEACE.COM
+              PEACE AUDIO LABS
             </span>
           </div>
 
@@ -271,7 +247,7 @@
             </a>
             <button
               type="button"
-              onclick="openModalWithSrc(cfg.media?.promoPoster || './assets/promo-nacho-peace.png', 'PEACE MONITOR · BY NACHO PEACE')"
+              onclick="openModalWithSrc(cfg.media?.promoPoster || './assets/nacho-peace-banner.png', 'PEACE AUDIO LABS · NACHO PEACE')"
               class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-surfaceElev border border-white/15 text-xs font-semibold text-zinc-200 transition"
             >
               Ampliar póster oficial ↗
@@ -290,13 +266,13 @@
         <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
           <h3 data-i18n="faq.q1" data-editable="true" class="font-semibold text-white">¿En qué formatos y sistemas funciona Peace Monitor?</h3>
           <p data-i18n="faq.a1" data-editable="true" class="text-sm text-zinc-300 leading-relaxed">
-            Disponible en formatos VST3 y AU (64-bit DSP) para Windows 10/11 y macOS (Apple Silicon e Intel) a 44.1, 48 y 96 kHz.
+            Disponible en formatos VST3, AU y AAX (Próximamente) (64-bit DSP) para Windows 10/11 y macOS (Apple Silicon e Intel).
           </p>
         </div>
         <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
           <h3 data-i18n="faq.q2" data-editable="true" class="font-semibold text-white">¿Cómo edito y guardo los textos directamente desde la web?</h3>
           <p data-i18n="faq.a2" data-editable="true" class="text-sm text-zinc-300 leading-relaxed">
-            Haz clic en Editar Web abajo a la derecha, modifica cualquier texto resaltado en la página y pulsa Publicar directo en GitHub (con tu token) o Guardar config.js.
+            Haz clic en Editar Web abajo a la derecha, modifica cualquier texto resaltado en la página y pulsa Publicar en GitHub (con tu token) o Descargar .js.
           </p>
         </div>
       </div>
@@ -330,12 +306,12 @@
   <div id="image-modal" onclick="closeImageModal(event)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
     <div class="relative max-w-5xl w-full rounded-2xl bg-surface border border-gold/30 p-3 sm:p-5 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-        <span id="modal-title" class="text-xs sm:text-sm font-semibold text-gold tracking-wider uppercase">PEACE MONITOR · VISTA AMPLIADA</span>
+        <span id="modal-title" class="text-xs sm:text-sm font-semibold text-gold tracking-wider uppercase">PEACE AUDIO LABS · VISTA AMPLIADA</span>
         <button type="button" onclick="closeImageModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
           Cerrar ✕
         </button>
       </div>
-      <img id="modal-hero-img" src="./assets/peace-monitor-ui.png" alt="Peace Monitor Full View" class="w-full max-h-[80vh] object-contain rounded-xl bg-charcoal mx-auto" />
+      <img id="modal-hero-img" src="./assets/peace-monitor-ui.png" alt="Vista Ampliada Peace Audio Labs" class="w-full max-h-[80vh] object-contain rounded-xl bg-charcoal mx-auto" />
     </div>
   </div>
 
@@ -374,11 +350,14 @@
       brand: { name: "Peace Audio Labs", website: "https://www.nachopeace.com" },
       github: { owner: "nachopeace77", repo: "Peace-Audio-Labs-Web", branch: "main", configPath: "config.js" },
       githubRepoUrl: "https://github.com/nachopeace77/Peace-Audio-Labs-Web",
-      downloads: { windows: "#", macos: "#" },
+      downloads: {
+        windows: "https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-Windows-Installer.exe",
+        macos: "https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-macOS-Installer.pkg"
+      },
       media: {
         heroImage: "./assets/peace-monitor-ui.png",
         logoBanner: "./assets/peace-monitor-logo.png",
-        promoPoster: "./assets/promo-nacho-peace.png",
+        promoPoster: "./assets/nacho-peace-banner.png",
         designedByBadge: "./assets/designed-by-nacho-peace.png",
         manualFull: "./assets/manual-parametros.jpg"
       },
@@ -402,13 +381,43 @@
       const grid = document.getElementById('pillars-grid');
       if (!grid) return;
       const list = Array.isArray(cfg.pillars) ? cfg.pillars : [];
-      grid.innerHTML = list.map(item => {
+      const dict = (cfg.i18n && cfg.i18n[currentLang]) || {};
+
+      grid.innerHTML = list.map((item, index) => {
         const title = currentLang === 'en' ? (item.titleEn || item.titleEs) : (item.titleEs || item.titleEn);
         const desc = currentLang === 'en' ? (item.descEn || item.descEs) : (item.descEs || item.descEn);
+
+        const abBlockHtml = index === 0 ? `
+          <div id="ab-demo" class="pt-3 mt-3 border-t border-white/10 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="ab-play-btn" type="button" onclick="togglePlayback()" class="gold-btn px-3 py-1.5 rounded-lg font-semibold text-xs inline-flex items-center gap-1.5">
+                <span id="ab-play-icon">${isPlaying ? '❚❚' : '▶'}</span>
+                <span id="ab-play-label">${isPlaying ? (dict['ab.pause'] || 'Pausar') : (dict['ab.play'] || 'Reproducir')}</span>
+              </button>
+              <button id="btn-bypass" type="button" onclick="setBypassMode(true)" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${isBypass ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'}">BYPASS</button>
+              <button id="btn-active" type="button" onclick="setBypassMode(false)" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${!isBypass ? 'bg-gold text-charcoal' : 'text-zinc-400 hover:text-white'}">ACTIVE</button>
+            </div>
+            <div class="space-y-1">
+              <div id="ab-status-badge" class="text-[11px] font-semibold text-gold tracking-wider">
+                ${isBypass ? (dict['ab.bypassClean'] || 'BYPASS · SEÑAL LIMPIA') : (dict['ab.activeProcessed'] || 'ACTIVE · PROCESADO')}
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-charcoal overflow-hidden">
+                <div id="ab-meter-bar" class="h-full bg-gold transition-all duration-300" style="width: ${isBypass ? '28%' : '78%'};"></div>
+              </div>
+            </div>
+            <button type="button" onclick="togglePlayback()" class="w-full px-3.5 py-2 rounded-xl bg-charcoal hover:bg-surfaceElev border border-gold/35 text-gold text-xs font-semibold transition">
+              <span data-i18n="hero.ctaAb">${dict['hero.ctaAb'] || 'Escuchar Comparador A/B'}</span>
+            </button>
+          </div>
+        ` : '';
+
         return `
-          <div class="rounded-2xl bg-surface border border-white/10 p-5 space-y-2">
-            <div class="text-gold font-display font-bold text-xs uppercase tracking-wider">${item.num || ''} · ${title}</div>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${desc}</p>
+          <div class="rounded-2xl bg-surface border border-white/10 p-5 flex flex-col justify-between space-y-2">
+            <div class="space-y-2">
+              <div class="text-gold font-display font-bold text-xs uppercase tracking-wider">${item.num || ''} · ${title}</div>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${desc}</p>
+            </div>
+            ${abBlockHtml}
           </div>
         `;
       }).join('');
@@ -511,6 +520,7 @@
       const modalTitle = document.getElementById('modal-title');
       if (modal && modalImg && src) {
         modalImg.src = src;
+        modalImg.alt = titleText || 'Vista Ampliada Peace Audio Labs';
         if (modalTitle && titleText) modalTitle.textContent = titleText;
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -635,16 +645,22 @@
       const bar = document.getElementById('ab-meter-bar');
       const dict = (cfg.i18n && cfg.i18n[currentLang]) || {};
 
-      if (isBypass) {
-        btnBypass.className = 'rounded-lg bg-white/15 px-4 py-2.5 text-xs font-bold text-white transition';
-        btnActive.className = 'rounded-lg px-4 py-2.5 text-xs font-bold text-zinc-400 hover:text-white transition';
-        badge.textContent = dict['ab.bypassClean'] || 'BYPASS · SEÑAL LIMPIA';
-        bar.style.width = '28%';
-      } else {
-        btnActive.className = 'rounded-lg bg-gold px-4 py-2.5 text-xs font-bold text-charcoal transition';
-        btnBypass.className = 'rounded-lg px-4 py-2.5 text-xs font-bold text-zinc-400 hover:text-white transition';
-        badge.textContent = dict['ab.activeProcessed'] || 'ACTIVE · PROCESADO';
-        bar.style.width = '78%';
+      if (btnBypass && btnActive) {
+        if (isBypass) {
+          btnBypass.className = 'rounded-lg bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white transition';
+          btnActive.className = 'rounded-lg px-3 py-1.5 text-[11px] font-bold text-zinc-400 hover:text-white transition';
+        } else {
+          btnActive.className = 'rounded-lg bg-gold px-3 py-1.5 text-[11px] font-bold text-charcoal transition';
+          btnBypass.className = 'rounded-lg px-3 py-1.5 text-[11px] font-bold text-zinc-400 hover:text-white transition';
+        }
+      }
+      if (badge) {
+        badge.textContent = isBypass
+          ? (dict['ab.bypassClean'] || 'BYPASS · SEÑAL LIMPIA')
+          : (dict['ab.activeProcessed'] || 'ACTIVE · PROCESADO');
+      }
+      if (bar) {
+        bar.style.width = isBypass ? '28%' : '78%';
       }
     }
 
