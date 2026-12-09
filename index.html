@@ -113,6 +113,7 @@
           <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-300">
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">VST3</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">AU</span>
+            <span class="px-2.5 py-1 rounded bg-surface border border-gold/30 text-gold font-medium">AAX (Próximamente)</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-gold/30 text-gold font-medium">64-Bit DSP</span>
             <span class="px-2.5 py-1 rounded bg-surface border border-white/10 font-medium">ITU-R BS.1770-4 / EBU R128</span>
           </div>
@@ -172,8 +173,29 @@
 
       </div>
 
-      <!-- 3 Pilares: en el 01 va el botón Comparador A/B y el reproductor -->
+      <!-- 3 Pilares limpios -->
       <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12"></div>
+
+      <!-- Comparador A/B y reproductor debajo de los pilares -->
+      <div id="ab-demo" class="mt-6 rounded-2xl bg-surface border border-white/10 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="togglePlayback()" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-surfaceElev border border-gold/35 text-gold text-xs font-semibold transition">
+            <span data-i18n="hero.ctaAb" data-editable="true">Escuchar Comparador A/B</span>
+          </button>
+          <button id="ab-play-btn" type="button" onclick="togglePlayback()" class="gold-btn px-4 py-2.5 rounded-xl font-semibold text-xs inline-flex items-center gap-2">
+            <span id="ab-play-icon">▶</span>
+            <span id="ab-play-label" data-i18n="ab.play">Reproducir</span>
+          </button>
+          <button id="btn-bypass" type="button" onclick="setBypassMode(true)" class="rounded-lg px-3.5 py-2 text-xs font-bold text-zinc-400 hover:text-white transition">BYPASS</button>
+          <button id="btn-active" type="button" onclick="setBypassMode(false)" class="rounded-lg bg-gold px-3.5 py-2 text-xs font-bold text-charcoal transition">ACTIVE</button>
+        </div>
+        <div class="flex-1 min-w-[200px] max-w-md space-y-1.5">
+          <div id="ab-status-badge" class="text-xs font-semibold text-gold tracking-wider">ACTIVE · PROCESADO</div>
+          <div class="w-full h-2 rounded-full bg-charcoal overflow-hidden">
+            <div id="ab-meter-bar" class="h-full bg-gold transition-all duration-300" style="width: 78%;"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Módulos y Manual de Parámetros -->
@@ -381,43 +403,14 @@
       const grid = document.getElementById('pillars-grid');
       if (!grid) return;
       const list = Array.isArray(cfg.pillars) ? cfg.pillars : [];
-      const dict = (cfg.i18n && cfg.i18n[currentLang]) || {};
 
-      grid.innerHTML = list.map((item, index) => {
+      grid.innerHTML = list.map(item => {
         const title = currentLang === 'en' ? (item.titleEn || item.titleEs) : (item.titleEs || item.titleEn);
         const desc = currentLang === 'en' ? (item.descEn || item.descEs) : (item.descEs || item.descEn);
-
-        const abBlockHtml = index === 0 ? `
-          <div id="ab-demo" class="pt-3 mt-3 border-t border-white/10 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="ab-play-btn" type="button" onclick="togglePlayback()" class="gold-btn px-3 py-1.5 rounded-lg font-semibold text-xs inline-flex items-center gap-1.5">
-                <span id="ab-play-icon">${isPlaying ? '❚❚' : '▶'}</span>
-                <span id="ab-play-label">${isPlaying ? (dict['ab.pause'] || 'Pausar') : (dict['ab.play'] || 'Reproducir')}</span>
-              </button>
-              <button id="btn-bypass" type="button" onclick="setBypassMode(true)" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${isBypass ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'}">BYPASS</button>
-              <button id="btn-active" type="button" onclick="setBypassMode(false)" class="rounded-lg px-3 py-1.5 text-[11px] font-bold transition ${!isBypass ? 'bg-gold text-charcoal' : 'text-zinc-400 hover:text-white'}">ACTIVE</button>
-            </div>
-            <div class="space-y-1">
-              <div id="ab-status-badge" class="text-[11px] font-semibold text-gold tracking-wider">
-                ${isBypass ? (dict['ab.bypassClean'] || 'BYPASS · SEÑAL LIMPIA') : (dict['ab.activeProcessed'] || 'ACTIVE · PROCESADO')}
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-charcoal overflow-hidden">
-                <div id="ab-meter-bar" class="h-full bg-gold transition-all duration-300" style="width: ${isBypass ? '28%' : '78%'};"></div>
-              </div>
-            </div>
-            <button type="button" onclick="togglePlayback()" class="w-full px-3.5 py-2 rounded-xl bg-charcoal hover:bg-surfaceElev border border-gold/35 text-gold text-xs font-semibold transition">
-              <span data-i18n="hero.ctaAb">${dict['hero.ctaAb'] || 'Escuchar Comparador A/B'}</span>
-            </button>
-          </div>
-        ` : '';
-
         return `
-          <div class="rounded-2xl bg-surface border border-white/10 p-5 flex flex-col justify-between space-y-2">
-            <div class="space-y-2">
-              <div class="text-gold font-display font-bold text-xs uppercase tracking-wider">${item.num || ''} · ${title}</div>
-              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${desc}</p>
-            </div>
-            ${abBlockHtml}
+          <div class="rounded-2xl bg-surface border border-white/10 p-5 space-y-2">
+            <div class="text-gold font-display font-bold text-xs uppercase tracking-wider">${item.num || ''} · ${title}</div>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${desc}</p>
           </div>
         `;
       }).join('');
@@ -647,11 +640,11 @@
 
       if (btnBypass && btnActive) {
         if (isBypass) {
-          btnBypass.className = 'rounded-lg bg-white/15 px-3 py-1.5 text-[11px] font-bold text-white transition';
-          btnActive.className = 'rounded-lg px-3 py-1.5 text-[11px] font-bold text-zinc-400 hover:text-white transition';
+          btnBypass.className = 'rounded-lg bg-white/15 px-3.5 py-2 text-xs font-bold text-white transition';
+          btnActive.className = 'rounded-lg px-3.5 py-2 text-xs font-bold text-zinc-400 hover:text-white transition';
         } else {
-          btnActive.className = 'rounded-lg bg-gold px-3 py-1.5 text-[11px] font-bold text-charcoal transition';
-          btnBypass.className = 'rounded-lg px-3 py-1.5 text-[11px] font-bold text-zinc-400 hover:text-white transition';
+          btnActive.className = 'rounded-lg bg-gold px-3.5 py-2 text-xs font-bold text-charcoal transition';
+          btnBypass.className = 'rounded-lg px-3.5 py-2 text-xs font-bold text-zinc-400 hover:text-white transition';
         }
       }
       if (badge) {
