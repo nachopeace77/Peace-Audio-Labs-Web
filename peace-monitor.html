@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peace Audio Labs — Peace Monitor · Designed by Nacho Peace</title>
+  <title>Peace Monitor — Professional Mastering Analyzer · Peace Audio Labs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,18 +69,17 @@
 
         <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
 
-        <!-- Marca limpia sin el loguito NP, con Audio Labs en dorado -->
+        <!-- Marca del plugin: Peace Monitor + PROFESSIONAL MASTERING ANALYZER -->
         <a href="#plugins" class="flex flex-col leading-tight">
           <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white">
-            Peace <span class="gold-gradient-text">Audio Labs</span>
+            Peace <span class="gold-gradient-text">Monitor</span>
           </div>
-          <div class="text-[10px] uppercase tracking-widest text-zinc-400">INGENIERÍA DE AUDIO Y DSP</div>
+          <div class="text-[10px] uppercase tracking-widest text-zinc-400">PROFESSIONAL MASTERING ANALYZER</div>
         </a>
       </div>
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
         <a href="#plugins" data-i18n="nav.plugins" class="hover:text-gold transition">Plugins</a>
-        <a href="#ab-demo" data-i18n="nav.ab" class="hover:text-gold transition">Prueba A/B</a>
         <a href="#features" data-i18n="nav.features" class="hover:text-gold transition">Módulos y Manual</a>
         <a href="#creator" data-i18n="nav.creator" class="hover:text-gold transition">Autor</a>
         <a href="#faq" data-i18n="nav.faq" class="hover:text-gold transition">Soporte y FAQ</a>
@@ -160,7 +159,7 @@
                 class="w-full h-auto object-contain block cursor-zoom-in transition hover:opacity-95"
               />
               <div id="hero-gui-placeholder" class="hidden p-8 text-center space-y-3">
-                <div class="w-12 h-12 mx-auto rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold">NP</div>
+                <div class="w-12 h-12 mx-auto rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold">PM</div>
                 <div data-i18n="gui.caption" class="font-display font-semibold text-white">Peace Monitor · Haz clic en la interfaz para ampliar</div>
                 <p data-i18n="gui.placeholder" class="text-xs text-zinc-400 max-w-sm mx-auto">
                   Coloca tu captura de interfaz en ./assets/peace-monitor-ui.png y configúrala en config.js
@@ -179,54 +178,23 @@
 
       <!-- 3 Pilares limpios -->
       <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12"></div>
-
-      <!-- Comparador A/B y reproductor debajo de los pilares -->
-      <div id="ab-demo" class="mt-6 rounded-2xl bg-surface border border-white/10 p-5 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button" onclick="togglePlayback()" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-surfaceElev border border-gold/35 text-gold text-xs font-semibold transition">
-            <span data-i18n="hero.ctaAb">Escuchar Comparador A/B</span>
-          </button>
-          <button id="ab-play-btn" type="button" onclick="togglePlayback()" class="gold-btn px-4 py-2.5 rounded-xl font-semibold text-xs inline-flex items-center gap-2">
-            <span id="ab-play-icon">▶</span>
-            <span id="ab-play-label" data-i18n="ab.play">Reproducir</span>
-          </button>
-          <button id="btn-bypass" type="button" onclick="setBypassMode(true)" class="rounded-lg px-3.5 py-2 text-xs font-bold text-zinc-400 hover:text-white transition">BYPASS</button>
-          <button id="btn-active" type="button" onclick="setBypassMode(false)" class="rounded-lg bg-gold px-3.5 py-2 text-xs font-bold text-charcoal transition">ACTIVE</button>
-        </div>
-        <div class="flex-1 min-w-[200px] max-w-md space-y-1.5">
-          <div id="ab-status-badge" class="text-xs font-semibold text-gold tracking-wider">ACTIVE · PROCESADO</div>
-          <div class="w-full h-2 rounded-full bg-charcoal overflow-hidden">
-            <div id="ab-meter-bar" class="h-full bg-gold transition-all duration-300" style="width: 78%;"></div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Módulos y Manual de Parámetros -->
     <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div class="max-w-3xl space-y-3">
-          <img
-            id="peace-logo-banner"
-            src="./assets/peace-monitor-logo.png"
-            alt="Peace Monitor"
-            class="h-12 sm:h-16 w-auto object-contain"
-          />
-          <h2 data-i18n="features.title" class="font-display text-2xl sm:text-3xl font-bold text-white">
-            Arquitectura interna y manual de parámetros
-          </h2>
-          <p data-i18n="features.subtitle" class="text-zinc-400 text-sm sm:text-base">
-            Cada módulo de Peace Monitor está calibrado bajo estándares ITU-R BS.1770-4 y EBU R128 con chequeo en MONO y PEAK HOLD. Haz clic sobre cualquier captura para inspeccionarla en detalle.
-          </p>
-        </div>
-        <button
-          id="open-manual-btn"
-          type="button"
-          onclick="openModalWithSrc(cfg.media?.manualFull || './assets/manual-parametros.jpg', 'PEACE MONITOR · MANUAL DE PARÁMETROS')"
-          class="px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceElev border border-gold/40 text-gold text-xs font-semibold transition shrink-0"
-        >
-          <span data-i18n="features.manualBtn">Ver Manual Completo de Parámetros ↗</span>
-        </button>
+      <div class="max-w-3xl space-y-3 mb-10">
+        <img
+          id="peace-logo-banner"
+          src="./assets/peace-monitor-logo.png"
+          alt="Peace Monitor"
+          class="h-12 sm:h-16 w-auto object-contain"
+        />
+        <h2 data-i18n="features.title" class="font-display text-2xl sm:text-3xl font-bold text-white">
+          Arquitectura interna y manual de parámetros
+        </h2>
+        <p data-i18n="features.subtitle" class="text-zinc-400 text-sm sm:text-base">
+          Cada módulo de Peace Monitor está calibrado bajo estándares ITU-R BS.1770-4 y EBU R128 con chequeo en MONO y PEAK HOLD. Haz clic sobre cualquier captura para inspeccionarla en detalle.
+        </p>
       </div>
 
       <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
@@ -254,8 +222,8 @@
               alt="Designed by Nacho Peace"
               class="h-12 sm:h-14 w-auto object-contain rounded-lg border border-gold/25 bg-black px-2 py-1"
             />
-            <span data-i18n="promo.badge" class="text-xs font-semibold uppercase tracking-widest text-gold">
-              PEACE AUDIO LABS
+            <span class="text-xs font-semibold uppercase tracking-widest text-gold">
+              Peace Monitor
             </span>
           </div>
 
@@ -320,7 +288,6 @@
       </div>
       <div class="flex items-center gap-5">
         <a href="#plugins" class="hover:text-gold transition">Plugins</a>
-        <a href="#ab-demo" class="hover:text-gold transition">Prueba A/B</a>
         <a href="#features" class="hover:text-gold transition">Módulos</a>
         <a href="#creator" class="hover:text-gold transition">Autor</a>
         <a href="#faq" class="hover:text-gold transition">Soporte y FAQ</a>
@@ -445,8 +412,7 @@
         heroImage: "./assets/peace-monitor-ui.png",
         logoBanner: "./assets/peace-monitor-logo.png",
         promoPoster: "./assets/nacho-peace-banner.png",
-        designedByBadge: "./assets/designed-by-nacho-peace.png",
-        manualFull: "./assets/manual-parametros.jpg"
+        designedByBadge: "./assets/designed-by-nacho-peace.png"
       },
       pillars: (Array.isArray(rawCfg.pillars) && rawCfg.pillars.length > 0) ? rawCfg.pillars : defaultPillars,
       modules: (Array.isArray(rawCfg.modules) && rawCfg.modules.length > 0) ? rawCfg.modules : defaultModules,
@@ -456,12 +422,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     let currentLang = 'es';
-    let isBypass = false;
-    let isPlaying = false;
-    let audioCtx = null;
-    let dryGain = null;
-    let wetGain = null;
-    let loopTimer = null;
 
     function renderPillars() {
       const grid = document.getElementById('pillars-grid');
@@ -612,109 +572,6 @@
       }
       renderPillars();
       renderModules();
-      updatePlayUI();
-      updateBypassUI();
-    }
-
-    function initDemoSynth() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      audioCtx = new AudioContextClass();
-      dryGain = audioCtx.createGain();
-      wetGain = audioCtx.createGain();
-      dryGain.gain.value = isBypass ? 0.35 : 0.0;
-      wetGain.gain.value = isBypass ? 0.0 : 0.35;
-
-      const oscDry = audioCtx.createOscillator();
-      const oscWet = audioCtx.createOscillator();
-      oscDry.type = 'triangle';
-      oscWet.type = 'sawtooth';
-      oscDry.frequency.value = 110;
-      oscWet.frequency.value = 110;
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 950;
-
-      oscDry.connect(dryGain);
-      oscWet.connect(filter);
-      filter.connect(wetGain);
-      dryGain.connect(audioCtx.destination);
-      wetGain.connect(audioCtx.destination);
-
-      oscDry.start();
-      oscWet.start();
-
-      const notes = [110, 130.81, 146.83, 164.81];
-      let step = 0;
-      loopTimer = setInterval(() => {
-        if (!audioCtx || audioCtx.state !== 'running') return;
-        const freq = notes[step % notes.length];
-        const now = audioCtx.currentTime;
-        oscDry.frequency.setTargetAtTime(freq, now, 0.02);
-        oscWet.frequency.setTargetAtTime(freq, now, 0.02);
-        step++;
-      }, 360);
-    }
-
-    function togglePlayback() {
-      if (!isPlaying) {
-        if (!audioCtx) initDemoSynth();
-        else if (audioCtx.state === 'suspended') audioCtx.resume();
-        isPlaying = true;
-      } else {
-        if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
-        isPlaying = false;
-      }
-      updatePlayUI();
-    }
-
-    function updatePlayUI() {
-      const dict = (cfg.i18n && cfg.i18n[currentLang]) || {};
-      const icon = document.getElementById('ab-play-icon');
-      const label = document.getElementById('ab-play-label');
-      if (icon) icon.textContent = isPlaying ? '❚❚' : '▶';
-      if (label) {
-        label.textContent = isPlaying
-          ? (dict['ab.pause'] || 'Pausar')
-          : (dict['ab.play'] || 'Reproducir');
-      }
-    }
-
-    function setBypassMode(bypass) {
-      isBypass = bypass;
-      if (dryGain && wetGain && audioCtx) {
-        const now = audioCtx.currentTime;
-        dryGain.gain.setTargetAtTime(isBypass ? 0.35 : 0.0, now, 0.02);
-        wetGain.gain.setTargetAtTime(isBypass ? 0.0 : 0.35, now, 0.02);
-      }
-      updateBypassUI();
-    }
-
-    function updateBypassUI() {
-      const btnBypass = document.getElementById('btn-bypass');
-      const btnActive = document.getElementById('btn-active');
-      const badge = document.getElementById('ab-status-badge');
-      const bar = document.getElementById('ab-meter-bar');
-      const dict = (cfg.i18n && cfg.i18n[currentLang]) || {};
-
-      if (btnBypass && btnActive) {
-        if (isBypass) {
-          btnBypass.className = 'rounded-lg bg-white/15 px-3.5 py-2 text-xs font-bold text-white transition';
-          btnActive.className = 'rounded-lg px-3.5 py-2 text-xs font-bold text-zinc-400 hover:text-white transition';
-        } else {
-          btnActive.className = 'rounded-lg bg-gold px-3.5 py-2 text-xs font-bold text-charcoal transition';
-          btnBypass.className = 'rounded-lg px-3.5 py-2 text-xs font-bold text-zinc-400 hover:text-white transition';
-        }
-      }
-      if (badge) {
-        badge.textContent = isBypass
-          ? (dict['ab.bypassClean'] || 'BYPASS · SEÑAL LIMPIA')
-          : (dict['ab.activeProcessed'] || 'ACTIVE · PROCESADO');
-      }
-      if (bar) {
-        bar.style.width = isBypass ? '28%' : '78%';
-      }
     }
 
     applyLinksAndMedia();
