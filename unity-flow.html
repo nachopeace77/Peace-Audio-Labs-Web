@@ -109,7 +109,6 @@
                 <a href="#top" class="flex items-center gap-3">
                     <img src="UnityFlow-Logo-Horizontal-ParaFondoOscuro.png" alt="Unity Flow Logo" class="h-9 sm:h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <div class="hidden items-center gap-2.5">
-                        <!-- Símbolo oficial de onda de Unity Flow cargado desde el repositorio -->
                         <img src="UnityFlow-Simbolo-Onda.png" alt="Unity Flow Wave Symbol" class="w-8 h-7 object-contain">
                         <div class="flex flex-col leading-none">
                             <span class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white">UNITY<span class="text-unity-gradient">FLOW</span></span>
@@ -123,8 +122,8 @@
                 <a href="#caracteristicas" data-i18n="nav_features" class="text-sm font-medium text-neutral-300 hover:text-cyanflow-light transition-colors">Tecnología</a>
                 <a href="#ab-player" data-i18n="nav_ab" class="text-sm font-medium text-neutral-300 hover:text-cyanflow-light transition-colors">Antes / Después</a>
                 <a href="#simulador" data-i18n="nav_demo" class="text-sm font-medium text-neutral-300 hover:text-cyanflow-light transition-colors">Simulador Unity</a>
+                <a href="#autor" data-i18n="nav_creator" class="text-sm font-medium text-neutral-300 hover:text-cyanflow-light transition-colors">Autor</a>
                 <a href="#especificaciones" data-i18n="nav_specs" class="text-sm font-medium text-neutral-300 hover:text-cyanflow-light transition-colors">Especificaciones</a>
-                <a href="#descarga" data-i18n="nav_download" class="text-sm font-medium text-neutral-300 hover:text-cyanflow-light transition-colors">Descargar</a>
             </nav>
 
             <div class="flex items-center gap-3">
@@ -405,6 +404,52 @@
             </div>
         </section>
 
+        <!-- Sección del Autor / Póster Oficial Nacho Peace -->
+        <section id="autor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/10">
+            <div class="unity-card rounded-3xl p-6 sm:p-8 border-cyanflow/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden bg-abyss border border-cyanflow/25 shadow-2xl">
+                        <img
+                            id="unity-poster-img"
+                            src="Unity Flow diseñado por nacho peace.png"
+                            alt="Unity Flow diseñado por Nacho Peace"
+                            onclick="openPosterModal(this.src)"
+                            class="w-full h-auto object-cover block cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
+                        />
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2">
+                        <span class="font-tech text-xs font-bold uppercase tracking-[0.25em] text-cyanflow">
+                            UNITY FLOW
+                        </span>
+                    </div>
+
+                    <h2 data-i18n="creator_title" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-[2rem] text-white leading-tight">
+                        Diseñado por Nacho Peace para decisiones reales de mezcla y mastering
+                    </h2>
+
+                    <p data-i18n="creator_desc" class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+                        Con 18 años de trayectoria en el audio profesional y más de 800 canciones trabajadas, Nacho Peace desarrolló Unity Flow como una herramienta directa, transparente y quirúrgica para estabilizar el gain staging en cada sesión.
+                    </p>
+
+                    <div class="pt-1 flex flex-wrap items-center gap-3">
+                        <a href="https://www.nachopeace.com" target="_blank" rel="noopener noreferrer" class="btn-unity-primary px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm inline-flex items-center gap-2">
+                            <span data-i18n="creator_cta_site">Visitar nachopeace.com ↗</span>
+                        </a>
+                        <button
+                            type="button"
+                            onclick="openPosterModal(document.getElementById('unity-poster-img').src)"
+                            class="px-5 py-3 rounded-xl bg-abyss/90 hover:bg-white/[0.06] border border-white/15 hover:border-cyanflow/40 text-xs sm:text-sm font-semibold text-neutral-200 transition-all cursor-pointer"
+                        >
+                            <span data-i18n="creator_cta_poster">Ampliar póster oficial ↗</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="especificaciones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 <div class="lg:col-span-7 unity-card rounded-3xl p-6 sm:p-8">
@@ -479,6 +524,19 @@
         </div>
     </footer>
 
+    <!-- Modal para ampliar el póster oficial -->
+    <div id="poster-modal" onclick="closePosterModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+        <div class="unity-card max-w-5xl w-full rounded-2xl p-4 sm:p-5 border-cyanflow/40 relative">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                <span class="font-tech text-xs sm:text-sm font-bold tracking-widest uppercase text-cyanflow-light">PEACE AUDIO LABS · UNITY FLOW — NACHO PEACE</span>
+                <button type="button" onclick="closePosterModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition cursor-pointer">
+                    Cerrar ✕
+                </button>
+            </div>
+            <img id="poster-modal-img" src="Unity Flow diseñado por nacho peace.png" alt="Unity Flow diseñado por Nacho Peace" class="w-full max-h-[80vh] object-contain rounded-xl bg-abyss mx-auto" />
+        </div>
+    </div>
+
     <div id="download-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="unity-card max-w-md w-full rounded-2xl p-6 border-cyanflow/50 text-center">
             <div class="w-12 h-12 rounded-full bg-mintflow/20 border border-mintflow/50 text-mintflow flex items-center justify-center mx-auto mb-4">
@@ -505,8 +563,8 @@
                 nav_features: 'Tecnología',
                 nav_ab: 'Antes / Después',
                 nav_demo: 'Simulador Unity',
+                nav_creator: 'Autor',
                 nav_specs: 'Especificaciones',
-                nav_download: 'Descargar',
                 cta_get: 'Obtener v2.0.6',
                 hero_badge: 'Professional Auto Gain Staging',
                 hero_title_1: 'La base invisible',
@@ -543,6 +601,10 @@
                 sim_in_hint: 'Mueve el deslizador para simular una señal muy fuerte o muy débil entrando al canal.',
                 sim_gain_label: 'Ganancia Aplicada',
                 sim_out_label: 'Salida Estabilizada',
+                creator_title: 'Diseñado por Nacho Peace para decisiones reales de mezcla y mastering',
+                creator_desc: 'Con 18 años de trayectoria en el audio profesional y más de 800 canciones trabajadas, Nacho Peace desarrolló Unity Flow como una herramienta directa, transparente y quirúrgica para estabilizar el gain staging en cada sesión.',
+                creator_cta_site: 'Visitar nachopeace.com ↗',
+                creator_cta_poster: 'Ampliar póster oficial ↗',
                 specs_title: 'Especificaciones Técnicas',
                 spec_formats: 'Formatos de Plugin',
                 spec_aax_soon: '• AAX (Próximamente)',
@@ -560,8 +622,8 @@
                 nav_features: 'Technology',
                 nav_ab: 'Before / After',
                 nav_demo: 'Unity Simulator',
+                nav_creator: 'Creator',
                 nav_specs: 'Specifications',
-                nav_download: 'Download',
                 cta_get: 'Get v2.0.6',
                 hero_badge: 'Professional Auto Gain Staging',
                 hero_title_1: 'The invisible foundation',
@@ -598,6 +660,10 @@
                 sim_in_hint: 'Move the slider to simulate a hot or quiet signal entering the channel.',
                 sim_gain_label: 'Applied Gain',
                 sim_out_label: 'Stabilized Output',
+                creator_title: 'Designed by Nacho Peace for real-world mixing and mastering decisions',
+                creator_desc: 'With 18 years in professional audio and over 800 songs worked on, Nacho Peace developed Unity Flow as a direct, transparent, and surgical tool to stabilize gain staging in every session.',
+                creator_cta_site: 'Visit nachopeace.com ↗',
+                creator_cta_poster: 'Expand official poster ↗',
                 specs_title: 'Technical Specifications',
                 spec_formats: 'Plugin Formats',
                 spec_aax_soon: '• AAX (Coming Soon)',
@@ -634,6 +700,25 @@
             });
             updateGainSimulator();
             updateABStatusText();
+        }
+
+        function openPosterModal(src) {
+            const modal = document.getElementById('poster-modal');
+            const img = document.getElementById('poster-modal-img');
+            if (modal && img && src) {
+                img.src = src;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closePosterModal(event) {
+            const modal = document.getElementById('poster-modal');
+            if (!modal) return;
+            if (!event || event.target === modal || event.target.closest('button')) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
         let audioCtx = null;
