@@ -109,6 +109,7 @@
                 <a href="#top" class="flex items-center gap-3">
                     <img src="UnityFlow-Logo-Horizontal-ParaFondoOscuro.png" alt="Unity Flow Logo" class="h-9 sm:h-10 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <div class="hidden items-center gap-2.5">
+                        <!-- Símbolo oficial de onda de Unity Flow cargado desde el repositorio -->
                         <img src="UnityFlow-Simbolo-Onda.png" alt="Unity Flow Wave Symbol" class="w-8 h-7 object-contain">
                         <div class="flex flex-col leading-none">
                             <span class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white">UNITY<span class="text-unity-gradient">FLOW</span></span>
@@ -427,7 +428,7 @@
                     </div>
 
                     <h2 data-i18n="creator_title" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-[2rem] text-white leading-tight">
-                        Diseñado por Nacho Peace para decisiones reales de mezcla y mastering
+                        Diseñado por Nacho Peace para mantener un gain staging uniforme sin compresión, limitación ni coloración armónica.
                     </h2>
 
                     <p data-i18n="creator_desc" class="text-neutral-300 text-sm sm:text-base leading-relaxed">
@@ -450,24 +451,32 @@
             </div>
         </section>
 
-        <section id="especificaciones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Sección de Especificaciones Técnicas y Descarga Oficial -->
+        <section id="especificaciones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <div class="lg:col-span-7 unity-card rounded-3xl p-6 sm:p-8">
-                    <h3 data-i18n="specs_title" class="font-display font-extrabold text-xl sm:text-2xl text-white mb-6">
-                        Especificaciones Técnicas
-                    </h3>
-                    <div class="divide-y divide-white/10 text-sm">
-                        <div class="py-3.5 flex items-center justify-between gap-4">
-                            <span data-i18n="spec_formats" class="text-neutral-400">Formatos de Plugin</span>
-                            <span class="font-mono text-white font-semibold text-right">VST3, AU (Audio Units) <span data-i18n="spec_aax_soon" class="text-amber-400 text-xs">• AAX (Próximamente)</span></span>
-                        </div>
-                        <div class="py-3.5 flex items-center justify-between gap-4">
-                            <span data-i18n="spec_os" class="text-neutral-400">Sistemas Operativos</span>
-                            <span class="font-mono text-white font-semibold text-right">Windows 10/11 (64-bit) • macOS 11+</span>
-                        </div>
-                        <div class="py-3.5 flex items-center justify-between gap-4">
-                            <span data-i18n="spec_latency" class="text-neutral-400">Latencia de Procesamiento</span>
-                            <span data-i18n="spec_latency_val" class="font-mono text-mintflow font-semibold text-right">Cero Latencia (Tiempo Real)</span>
+                <div class="lg:col-span-7 unity-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span data-i18n="specs_kicker" class="font-tech text-xs font-bold uppercase tracking-[0.25em] text-cyanflow">Compatibilidad & Arquitectura</span>
+                        <h3 data-i18n="specs_title" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1 mb-6">
+                            Especificaciones Técnicas
+                        </h3>
+                        <div class="divide-y divide-white/10 text-sm">
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span data-i18n="spec_formats" class="text-neutral-400">Formatos de Plugin</span>
+                                <span class="font-mono text-white font-semibold text-right">VST3, AU (Audio Units) <span data-i18n="spec_aax_soon" class="text-amber-400 text-xs">• AAX (Próximamente)</span></span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span data-i18n="spec_os" class="text-neutral-400">Sistemas Operativos</span>
+                                <span class="font-mono text-white font-semibold text-right">Windows 10/11 (64-bit) • macOS 11+ (Intel & Apple Silicon)</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span data-i18n="spec_engine" class="text-neutral-400">Motor de Audio</span>
+                                <span data-i18n="spec_engine_val" class="font-mono text-cyanflow-light font-semibold text-right">64-Bit Floating Point • Sin Coloración</span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span data-i18n="spec_latency" class="text-neutral-400">Latencia de Procesamiento</span>
+                                <span data-i18n="spec_latency_val" class="font-mono text-mintflow font-semibold text-right">Cero Latencia (Tiempo Real)</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -597,18 +606,17 @@
                 ab_meters_title: 'Telemetría de Nivel en Vivo',
                 sim_badge: 'Prueba Interactiva DSP',
                 sim_title: 'Simulador de Auto Gain Staging',
-                sim_in_label: 'Nivel de Entrada (DAW)',
-                sim_in_hint: 'Mueve el deslizador para simular una señal muy fuerte o muy débil entrando al canal.',
-                sim_gain_label: 'Ganancia Aplicada',
-                sim_out_label: 'Salida Estabilizada',
                 creator_title: 'Diseñado por Nacho Peace para decisiones reales de mezcla y mastering',
                 creator_desc: 'Con 18 años de trayectoria en el audio profesional y más de 800 canciones trabajadas, Nacho Peace desarrolló Unity Flow como una herramienta directa, transparente y quirúrgica para estabilizar el gain staging en cada sesión.',
                 creator_cta_site: 'Visitar nachopeace.com ↗',
                 creator_cta_poster: 'Ampliar póster oficial ↗',
+                specs_kicker: 'Compatibilidad & Arquitectura',
                 specs_title: 'Especificaciones Técnicas',
                 spec_formats: 'Formatos de Plugin',
                 spec_aax_soon: '• AAX (Próximamente)',
                 spec_os: 'Sistemas Operativos',
+                spec_engine: 'Motor de Audio',
+                spec_engine_val: '64-Bit Floating Point • Sin Coloración',
                 spec_latency: 'Latencia de Procesamiento',
                 spec_latency_val: 'Cero Latencia (Tiempo Real)',
                 dl_desc: 'Incluye instaladores completos para Windows y macOS, manual de usuario en español e inglés y presets calibrados de fábrica.',
@@ -656,18 +664,17 @@
                 ab_meters_title: 'Live Level Telemetry',
                 sim_badge: 'Interactive DSP Test',
                 sim_title: 'Auto Gain Staging Simulator',
-                sim_in_label: 'Input Level (DAW)',
-                sim_in_hint: 'Move the slider to simulate a hot or quiet signal entering the channel.',
-                sim_gain_label: 'Applied Gain',
-                sim_out_label: 'Stabilized Output',
                 creator_title: 'Designed by Nacho Peace for real-world mixing and mastering decisions',
                 creator_desc: 'With 18 years in professional audio and over 800 songs worked on, Nacho Peace developed Unity Flow as a direct, transparent, and surgical tool to stabilize gain staging in every session.',
                 creator_cta_site: 'Visit nachopeace.com ↗',
                 creator_cta_poster: 'Expand official poster ↗',
+                specs_kicker: 'Compatibility & Architecture',
                 specs_title: 'Technical Specifications',
                 spec_formats: 'Plugin Formats',
                 spec_aax_soon: '• AAX (Coming Soon)',
                 spec_os: 'Operating Systems',
+                spec_engine: 'Audio Engine',
+                spec_engine_val: '64-Bit Floating Point • Zero Coloration',
                 spec_latency: 'Processing Latency',
                 spec_latency_val: 'Zero Latency (Real-Time)',
                 dl_desc: 'Includes full installers for Windows and macOS, English & Spanish user manual, and factory-calibrated instrument presets.',
