@@ -50,12 +50,6 @@
       box-shadow: 0 12px 34px -6px rgba(212, 175, 55, 0.5);
       filter: brightness(1.05);
     }
-    [data-editable="true"].is-editing-active {
-      outline: 1px dashed rgba(212, 175, 55, 0.85);
-      outline-offset: 4px;
-      border-radius: 6px;
-      cursor: text;
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-gold selection:text-charcoal">
@@ -63,23 +57,33 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-charcoal/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#plugins" class="flex items-center gap-3 shrink-0">
-        <span class="w-9 h-9 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold text-sm">NP</span>
-        <div>
-          <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Peace Audio Labs</div>
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <!-- Botón de regreso al portal principal igual al de Unity Flow -->
+        <a href="index.html" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-gold/15 border border-white/10 hover:border-gold/40 text-xs font-display font-bold tracking-wider text-zinc-300 hover:text-goldLight transition">
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span class="hidden sm:inline">PEACE AUDIO LABS</span>
+          <span class="sm:hidden">PAL</span>
+        </a>
+
+        <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+
+        <!-- Marca limpia sin el loguito NP, con Audio Labs en dorado -->
+        <a href="#plugins" class="flex flex-col leading-tight">
+          <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white">
+            Peace <span class="gold-gradient-text">Audio Labs</span>
+          </div>
           <div class="text-[10px] uppercase tracking-widest text-zinc-400">INGENIERÍA DE AUDIO Y DSP</div>
-        </div>
-      </a>
+        </a>
+      </div>
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
-        <a href="#plugins" data-i18n="nav.plugins" data-editable="true" class="hover:text-gold transition">Plugins</a>
-        <a href="#ab-demo" data-i18n="nav.ab" data-editable="true" class="hover:text-gold transition">Prueba A/B</a>
-        <a href="#features" data-i18n="nav.features" data-editable="true" class="hover:text-gold transition">Módulos y Manual</a>
-        <a href="#creator" data-i18n="nav.creator" data-editable="true" class="hover:text-gold transition">Autor</a>
-        <a href="#faq" data-i18n="nav.faq" data-editable="true" class="hover:text-gold transition">Soporte y FAQ</a>
-        <a id="nav-github-link" href="https://github.com/nachopeace77/Peace-Audio-Labs-Web" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition text-xs font-medium">
-          <span data-i18n="nav.github" data-editable="true">Ver en GitHub</span> ↗
-        </a>
+        <a href="#plugins" data-i18n="nav.plugins" class="hover:text-gold transition">Plugins</a>
+        <a href="#ab-demo" data-i18n="nav.ab" class="hover:text-gold transition">Prueba A/B</a>
+        <a href="#features" data-i18n="nav.features" class="hover:text-gold transition">Módulos y Manual</a>
+        <a href="#creator" data-i18n="nav.creator" class="hover:text-gold transition">Autor</a>
+        <a href="#faq" data-i18n="nav.faq" class="hover:text-gold transition">Soporte y FAQ</a>
       </nav>
 
       <div class="flex items-center gap-1.5 bg-surface border border-white/10 rounded-lg p-1 text-xs font-semibold">
@@ -99,14 +103,14 @@
         <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-[11px] font-semibold tracking-wider uppercase">
             <span class="w-2 h-2 rounded-full bg-gold"></span>
-            <span data-i18n="hero.badge" data-editable="true">PROFESSIONAL ANALYZER FOR MIXING & MASTERING</span>
+            <span data-i18n="hero.badge">PROFESSIONAL ANALYZER FOR MIXING & MASTERING</span>
           </div>
 
-          <h1 data-i18n="hero.title" data-editable="true" class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08] tracking-tight text-white">
+          <h1 data-i18n="hero.title" class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.08] tracking-tight text-white">
             Lecturas transparentes y precisión crítica para mezcla y mastering.
           </h1>
 
-          <p data-i18n="hero.desc" data-editable="true" class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p data-i18n="hero.desc" class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
             Peace Monitor ofrece correlación de fase de 4 bandas ajustables, medición precisa de loudness (LUFS y RMS), True Peak, balance tonal y margen dinámico sin distracciones. Creado por Nacho Peace, ingeniero de mezcla y masterización con 800 canciones trabajadas y 18 años de experiencia en el audio profesional.
           </p>
 
@@ -121,11 +125,11 @@
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <a id="dl-win-btn" href="https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-Windows-Installer.exe" target="_blank" rel="noopener" class="gold-btn px-5 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
               <span>↓</span>
-              <span data-i18n="hero.ctaWin" data-editable="true">Descargar Windows</span>
+              <span data-i18n="hero.ctaWin">Descargar Windows</span>
             </a>
             <a id="dl-mac-btn" href="https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-macOS-Installer.pkg" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-surface hover:bg-surfaceElev border border-white/15 text-white font-semibold text-sm transition inline-flex items-center gap-2">
               <span>↓</span>
-              <span data-i18n="hero.ctaMac" data-editable="true">Descargar macOS</span>
+              <span data-i18n="hero.ctaMac">Descargar macOS</span>
             </a>
           </div>
         </div>
@@ -157,15 +161,15 @@
               />
               <div id="hero-gui-placeholder" class="hidden p-8 text-center space-y-3">
                 <div class="w-12 h-12 mx-auto rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center font-display font-bold text-gold">NP</div>
-                <div data-i18n="gui.caption" data-editable="true" class="font-display font-semibold text-white">Peace Monitor · Haz clic en la interfaz para ampliar</div>
-                <p data-i18n="gui.placeholder" data-editable="true" class="text-xs text-zinc-400 max-w-sm mx-auto">
+                <div data-i18n="gui.caption" class="font-display font-semibold text-white">Peace Monitor · Haz clic en la interfaz para ampliar</div>
+                <p data-i18n="gui.placeholder" class="text-xs text-zinc-400 max-w-sm mx-auto">
                   Coloca tu captura de interfaz en ./assets/peace-monitor-ui.png y configúrala en config.js
                 </p>
               </div>
             </div>
 
             <div class="mt-3 flex items-center justify-between text-xs text-zinc-400">
-              <span data-i18n="gui.caption" data-editable="true">Peace Monitor · Haz clic en la interfaz para ampliar</span>
+              <span data-i18n="gui.caption">Peace Monitor · Haz clic en la interfaz para ampliar</span>
               <button type="button" onclick="openModalWithSrc(document.getElementById('hero-gui-img')?.src || './assets/peace-monitor-ui.png', 'PEACE MONITOR · INTERFAZ COMPLETA')" class="text-gold hover:underline font-medium">Ampliar ↗</button>
             </div>
           </div>
@@ -180,7 +184,7 @@
       <div id="ab-demo" class="mt-6 rounded-2xl bg-surface border border-white/10 p-5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-3">
           <button type="button" onclick="togglePlayback()" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-surfaceElev border border-gold/35 text-gold text-xs font-semibold transition">
-            <span data-i18n="hero.ctaAb" data-editable="true">Escuchar Comparador A/B</span>
+            <span data-i18n="hero.ctaAb">Escuchar Comparador A/B</span>
           </button>
           <button id="ab-play-btn" type="button" onclick="togglePlayback()" class="gold-btn px-4 py-2.5 rounded-xl font-semibold text-xs inline-flex items-center gap-2">
             <span id="ab-play-icon">▶</span>
@@ -208,10 +212,10 @@
             alt="Peace Monitor"
             class="h-12 sm:h-16 w-auto object-contain"
           />
-          <h2 data-i18n="features.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white">
+          <h2 data-i18n="features.title" class="font-display text-2xl sm:text-3xl font-bold text-white">
             Arquitectura interna y manual de parámetros
           </h2>
-          <p data-i18n="features.subtitle" data-editable="true" class="text-zinc-400 text-sm sm:text-base">
+          <p data-i18n="features.subtitle" class="text-zinc-400 text-sm sm:text-base">
             Cada módulo de Peace Monitor está calibrado bajo estándares ITU-R BS.1770-4 y EBU R128 con chequeo en MONO y PEAK HOLD. Haz clic sobre cualquier captura para inspeccionarla en detalle.
           </p>
         </div>
@@ -221,7 +225,7 @@
           onclick="openModalWithSrc(cfg.media?.manualFull || './assets/manual-parametros.jpg', 'PEACE MONITOR · MANUAL DE PARÁMETROS')"
           class="px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceElev border border-gold/40 text-gold text-xs font-semibold transition shrink-0"
         >
-          <span data-i18n="features.manualBtn" data-editable="true">Ver Manual Completo de Parámetros ↗</span>
+          <span data-i18n="features.manualBtn">Ver Manual Completo de Parámetros ↗</span>
         </button>
       </div>
 
@@ -250,22 +254,22 @@
               alt="Designed by Nacho Peace"
               class="h-12 sm:h-14 w-auto object-contain rounded-lg border border-gold/25 bg-black px-2 py-1"
             />
-            <span data-i18n="promo.badge" data-editable="true" class="text-xs font-semibold uppercase tracking-widest text-gold">
+            <span data-i18n="promo.badge" class="text-xs font-semibold uppercase tracking-widest text-gold">
               PEACE AUDIO LABS
             </span>
           </div>
 
-          <h2 data-i18n="promo.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white">
+          <h2 data-i18n="promo.title" class="font-display text-2xl sm:text-3xl font-bold text-white">
             Diseñado por Nacho Peace para decisiones reales de mezcla y mastering
           </h2>
 
-          <p data-i18n="promo.desc" data-editable="true" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+          <p data-i18n="promo.desc" class="text-zinc-300 text-sm sm:text-base leading-relaxed">
             Con 18 años de trayectoria en el audio profesional y más de 800 canciones trabajadas, Nacho Peace desarrolló Peace Monitor como una herramienta directa, legible y quirúrgica para controlar fase, sonoridad, picos reales y balance tonal en cada sesión.
           </p>
 
           <div class="pt-1 flex flex-wrap items-center gap-3">
             <a id="creator-site-link" href="https://www.nachopeace.com" target="_blank" rel="noopener" class="gold-btn px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm inline-flex items-center gap-2">
-              <span data-i18n="promo.ctaSite" data-editable="true">Visitar nachopeace.com ↗</span>
+              <span data-i18n="promo.ctaSite">Visitar nachopeace.com ↗</span>
             </a>
             <button
               type="button"
@@ -281,20 +285,20 @@
 
     <!-- Preguntas frecuentes -->
     <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-white/10">
-      <h2 data-i18n="faq.title" data-editable="true" class="font-display text-2xl sm:text-3xl font-bold text-white mb-8">
+      <h2 data-i18n="faq.title" class="font-display text-2xl sm:text-3xl font-bold text-white mb-8">
         Preguntas frecuentes y soporte
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
-          <h3 data-i18n="faq.q1" data-editable="true" class="font-semibold text-white">¿En qué formatos y sistemas funciona Peace Monitor?</h3>
-          <p data-i18n="faq.a1" data-editable="true" class="text-sm text-zinc-300 leading-relaxed">
+          <h3 data-i18n="faq.q1" class="font-semibold text-white">¿En qué formatos y sistemas funciona Peace Monitor?</h3>
+          <p data-i18n="faq.a1" class="text-sm text-zinc-300 leading-relaxed">
             Disponible en formatos VST3, AU y AAX (Próximamente) (64-bit DSP) para Windows 10/11 y macOS (Apple Silicon e Intel).
           </p>
         </div>
         <div class="rounded-2xl bg-surface border border-white/10 p-6 space-y-2">
-          <h3 data-i18n="faq.q2" data-editable="true" class="font-semibold text-white">¿Cómo edito y guardo los textos directamente desde la web?</h3>
-          <p data-i18n="faq.a2" data-editable="true" class="text-sm text-zinc-300 leading-relaxed">
-            Haz clic en Editar Web abajo a la derecha, modifica cualquier texto resaltado en la página y pulsa Publicar en GitHub (con tu token) o Descargar .js.
+          <h3 data-i18n="faq.q2" class="font-semibold text-white">¿Cómo instalo y activo Peace Monitor en mi DAW?</h3>
+          <p data-i18n="faq.a2" class="text-sm text-zinc-300 leading-relaxed">
+            Descarga el instalador correspondiente para Windows o macOS desde los botones superiores, ejecuta el asistente y vuelve a escanear tus plugins en tu DAW favorito.
           </p>
         </div>
       </div>
@@ -337,61 +341,121 @@
     </div>
   </div>
 
-  <!-- Barra flotante de edición visual y publicación directa en GitHub -->
-  <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
-    <div id="edit-toolbar-panel" class="hidden rounded-2xl bg-surfaceElev border border-gold/40 p-3.5 shadow-2xl w-80 space-y-2.5 text-xs">
-      <div class="font-semibold text-gold">Edición visual activa</div>
-      <p class="text-[11px] text-zinc-300 leading-relaxed">
-        Haz clic sobre cualquier texto con borde dorado para editarlo. Para guardar directo en tu repositorio sin descargar archivos, pega tu Token de GitHub (Contents: Read &amp; Write):
-      </p>
-      <input
-        id="github-token-input"
-        type="password"
-        placeholder="github_pat_... (opcional para guardar directo)"
-        class="w-full rounded-lg bg-charcoal border border-white/15 px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold"
-      />
-      <div id="publish-status" class="hidden text-[11px] text-emerald-400"></div>
-      <div class="flex items-center gap-2 pt-1">
-        <button id="publish-github-btn" type="button" onclick="publishConfigToGitHub()" class="flex-1 rounded-lg bg-gold px-3 py-2 text-xs font-bold text-charcoal hover:brightness-105 transition">
-          Publicar en GitHub
-        </button>
-        <button id="export-config-btn" type="button" onclick="exportConfigFile()" class="rounded-lg bg-charcoal border border-white/15 px-3 py-2 text-xs font-semibold text-zinc-200 hover:text-white transition">
-          Descargar .js
-        </button>
-      </div>
-    </div>
-
-    <button id="toggle-edit-btn" onclick="toggleEditMode()" class="rounded-xl bg-surfaceElev border border-gold/40 px-4 py-2 text-xs font-bold text-gold hover:bg-gold/10 transition shadow-lg">
-      ✎ Editar Web
-    </button>
-  </div>
-
   <script src="./config.js"></script>
   <script>
-    const cfg = window.PEACE_CONFIG || {
-      brand: { name: "Peace Audio Labs", website: "https://www.nachopeace.com" },
-      github: { owner: "nachopeace77", repo: "Peace-Audio-Labs-Web", branch: "main", configPath: "config.js" },
-      githubRepoUrl: "https://github.com/nachopeace77/Peace-Audio-Labs-Web",
-      downloads: {
+    const defaultPillars = [
+      {
+        num: "01",
+        titleEs: "Mastering quirúrgico",
+        titleEn: "Surgical Mastering",
+        descEs: "Lecturas limpias y sin latencia visual para tomar decisiones críticas de nivel, espectro y dinámica.",
+        descEn: "Clean, zero-visual-latency readouts to make critical level, spectrum, and dynamics decisions."
+      },
+      {
+        num: "02",
+        titleEs: "Correlación de fase · 4 Bandas ajustables",
+        titleEn: "Phase Correlation · 4 Adjustable Bands",
+        descEs: "Control independiente por rango de frecuencias (Low, Low Mid, High Mid, High) más lecturas Mid/Side en dBFS.",
+        descEn: "Independent frequency range control (Low, Low Mid, High Mid, High) plus Mid/Side dBFS readouts."
+      },
+      {
+        num: "03",
+        titleEs: "Medidor de ultra precisión · LUFS / RMS / True Peak / Balance Tonal",
+        titleEn: "Ultra-Precision Meter · LUFS / RMS / True Peak / Tonal Balance",
+        descEs: "Cumplimiento con estándares ITU-R BS.1770-4 y EBU R128, sobremuestreo 4x en True Peak y curvas objetivo por género.",
+        descEn: "Compliant with ITU-R BS.1770-4 and EBU R128 standards, 4x oversampled True Peak, and genre target curves."
+      }
+    ];
+
+    const defaultModules = [
+      {
+        code: "01",
+        image: "./assets/1.png",
+        titleEs: "MEDIDORES LUFS, RMS Y TRUE PEAK",
+        titleEn: "LUFS, RMS & TRUE PEAK METERS",
+        descEs: "Medición simultánea de LUFS Integrado, Corto Plazo y Momentáneo con rango dinámico LRA, Δ Objetivo y PLR; RMS Estéreo en dBFS (DIN y canales L/R) y True Peak máximo en dBTP con límite y sobremuestreo 4x.",
+        descEn: "Simultaneous Integrated, Short-Term, and Momentary LUFS metering with LRA, Target Δ, and PLR; Stereo RMS in dBFS (DIN and L/R channels) and max True Peak in dBTP with ceiling and 4x oversampling."
+      },
+      {
+        code: "02",
+        image: "./assets/2.png",
+        titleEs: "VECTORSCOPO ESTÉREO",
+        titleEn: "STEREO VECTORSCOPE",
+        descEs: "Visualización polar L/R con ejes M (Mid) y -S/+S (Side), medidor de Balance L/R en dB, apertura (Ancho %) y Correlación de fase general.",
+        descEn: "Polar L/R visualization with M (Mid) and -S/+S (Side) axes, L/R Balance meter in dB, stereo width (Width %), and overall phase correlation."
+      },
+      {
+        code: "03",
+        image: "./assets/3.png",
+        titleEs: "CORRELACIÓN DE 4 BANDAS AJUSTABLES",
+        titleEn: "4-BAND ADJUSTABLE PHASE CORRELATION",
+        descEs: "Fase independiente para Low (20–120 Hz), Low Mid (120–500 Hz), High Mid (500 Hz–2 kHz) y High (2–20 kHz), con niveles Mid y Side en dBFS.",
+        descEn: "Independent phase correlation for Low (20–120 Hz), Low Mid (120–500 Hz), High Mid (500 Hz–2 kHz), and High (2–20 kHz), with Mid and Side levels in dBFS."
+      },
+      {
+        code: "04",
+        image: "./assets/4.png",
+        titleEs: "ANALIZADOR DE ESPECTRO (20 HZ – 20 KHZ)",
+        titleEn: "SPECTRUM ANALYZER (20 HZ – 20 KHZ)",
+        descEs: "Respuesta de frecuencia en tiempo real de 20 Hz a 20 kHz con pendiente configurable (4.5 dB/oct) y trazas diferenciadas para los canales L y R.",
+        descEn: "Real-time frequency response from 20 Hz to 20 kHz with configurable slope (4.5 dB/oct) and separate traces for L and R channels."
+      },
+      {
+        code: "05",
+        image: "./assets/5.png",
+        titleEs: "BALANCE TONAL Y PERFILES DE REFERENCIA",
+        titleEn: "TONAL BALANCE & REFERENCE PROFILES",
+        descEs: "Compara tu curva espectral en Graves, Med-Baj, Med-Alt y Agudos contra perfiles de referencia (Pop, Reggaeton / Latin y más).",
+        descEn: "Compare your spectral curve across Low, Low-Mid, High-Mid, and High bands against reference profiles (Pop, Reggaeton / Latin, and more)."
+      },
+      {
+        code: "06",
+        image: "./assets/6.png",
+        titleEs: "HISTORIAL DE LOUDNESS Y PICOS / CLIPS",
+        titleEn: "LOUDNESS HISTORY & PEAKS / CLIPS",
+        descEs: "Registro temporal de Corto Plazo y Momentáneo frente al objetivo (-14 LUFS), conteo de excesos de True Peak, clips digitales, pico máximo y tiempo analizado.",
+        descEn: "Time-based log of Short-Term and Momentary loudness against target (-14 LUFS), True Peak overs count, digital clips, max peak, and elapsed analysis time."
+      },
+      {
+        code: "07",
+        image: "./assets/7.png",
+        titleEs: "PEGADA, DINÁMICA Y BALANCE TONAL",
+        titleEn: "PUNCH, DYNAMICS & TONAL BALANCE",
+        descEs: "Mide PSR (Pico / Corto Plazo), PLR de toda la canción, Dinámica L/R en dB y Rango de Loudness en LU para conservar pegada sin sobrecomprimir.",
+        descEn: "Measures PSR (Peak to Short-Term Ratio), full-song PLR, L/R Dynamics in dB, and Loudness Range in LU to preserve punch without over-compressing."
+      },
+      {
+        code: "08",
+        image: "./assets/8.png",
+        titleEs: "CONTROL DE MONITOREO Y REFERENCIA",
+        titleEn: "MONITORING & REFERENCE CONTROL",
+        descEs: "Selecciona plataforma destino (Spotify), objetivo LUFS (-14.0 LUFS), límite True Peak (-1.0 dBTP), objetivo RMS aproximado y botón de reinicio de análisis.",
+        descEn: "Select target platform (Spotify), LUFS target (-14.0 LUFS), True Peak limit (-1.0 dBTP), approximate RMS target, and analysis reset button."
+      }
+    ];
+
+    const rawCfg = window.PEACE_CONFIG || {};
+    const cfg = {
+      brand: rawCfg.brand || { name: "Peace Audio Labs", website: "https://www.nachopeace.com" },
+      downloads: rawCfg.downloads || {
         windows: "https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-Windows-Installer.exe",
         macos: "https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-macOS-Installer.pkg"
       },
-      media: {
+      media: rawCfg.media || {
         heroImage: "./assets/peace-monitor-ui.png",
         logoBanner: "./assets/peace-monitor-logo.png",
         promoPoster: "./assets/nacho-peace-banner.png",
         designedByBadge: "./assets/designed-by-nacho-peace.png",
         manualFull: "./assets/manual-parametros.jpg"
       },
-      pillars: [],
-      modules: [],
-      i18n: { es: {}, en: {} }
+      pillars: (Array.isArray(rawCfg.pillars) && rawCfg.pillars.length > 0) ? rawCfg.pillars : defaultPillars,
+      modules: (Array.isArray(rawCfg.modules) && rawCfg.modules.length > 0) ? rawCfg.modules : defaultModules,
+      i18n: rawCfg.i18n || { es: {}, en: {} }
     };
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
     let currentLang = 'es';
-    let isEditing = false;
     let isBypass = false;
     let isPlaying = false;
     let audioCtx = null;
@@ -462,9 +526,6 @@
     }
 
     function applyLinksAndMedia() {
-      const repoUrl = cfg.githubRepoUrl || 'https://github.com/nachopeace77/Peace-Audio-Labs-Web';
-      const navGithub = document.getElementById('nav-github-link');
-      if (navGithub) navGithub.href = repoUrl;
       if (cfg.downloads?.windows) {
         const winBtn = document.getElementById('dl-win-btn');
         if (winBtn) winBtn.href = cfg.downloads.windows;
@@ -507,7 +568,6 @@
     }
 
     function openModalWithSrc(src, titleText) {
-      if (isEditing) return;
       const modal = document.getElementById('image-modal');
       const modalImg = document.getElementById('modal-hero-img');
       const modalTitle = document.getElementById('modal-title');
@@ -654,125 +714,6 @@
       }
       if (bar) {
         bar.style.width = isBypass ? '28%' : '78%';
-      }
-    }
-
-    function buildConfigFileContent() {
-      cfg.i18n = cfg.i18n || { es: {}, en: {} };
-      cfg.i18n[currentLang] = cfg.i18n[currentLang] || {};
-
-      document.querySelectorAll('[data-editable="true"]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (key) {
-          cfg.i18n[currentLang][key] = el.textContent.trim();
-        }
-      });
-
-      cfg.media = cfg.media || {};
-      cfg.media.heroImage = cfg.media.heroImage || './assets/peace-monitor-ui.png';
-
-      return 'window.PEACE_CONFIG = ' + JSON.stringify(cfg, null, 2) + ';\n';
-    }
-
-    function toggleEditMode() {
-      isEditing = !isEditing;
-      const editBtn = document.getElementById('toggle-edit-btn');
-      const panel = document.getElementById('edit-toolbar-panel');
-      const tokenInput = document.getElementById('github-token-input');
-
-      if (tokenInput && !tokenInput.value) {
-        tokenInput.value = sessionStorage.getItem('peace_gh_pat') || '';
-      }
-
-      document.querySelectorAll('[data-editable="true"]').forEach(el => {
-        el.contentEditable = isEditing ? 'true' : 'false';
-        el.classList.toggle('is-editing-active', isEditing);
-      });
-
-      if (isEditing) {
-        editBtn.textContent = '✓ Terminar Edición';
-        panel.classList.remove('hidden');
-      } else {
-        editBtn.textContent = '✎ Editar Web';
-        panel.classList.add('hidden');
-      }
-    }
-
-    function exportConfigFile() {
-      const fileContent = buildConfigFileContent();
-      const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'config.js';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    async function publishConfigToGitHub() {
-      const statusEl = document.getElementById('publish-status');
-      const tokenInput = document.getElementById('github-token-input');
-      const token = (tokenInput && tokenInput.value.trim()) || sessionStorage.getItem('peace_gh_pat') || '';
-
-      if (!token) {
-        statusEl.className = 'text-[11px] text-amber-400';
-        statusEl.textContent = 'Pega tu token de GitHub arriba o usa "Descargar .js".';
-        statusEl.classList.remove('hidden');
-        return;
-      }
-
-      sessionStorage.setItem('peace_gh_pat', token);
-      const owner = cfg.github?.owner || 'nachopeace77';
-      const repo = cfg.github?.repo || 'Peace-Audio-Labs-Web';
-      const branch = cfg.github?.branch || 'main';
-      const path = cfg.github?.configPath || 'config.js';
-      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-
-      statusEl.className = 'text-[11px] text-zinc-300';
-      statusEl.textContent = 'Publicando en GitHub...';
-      statusEl.classList.remove('hidden');
-
-      try {
-        let sha = null;
-        const getRes = await fetch(`${apiUrl}?ref=${branch}`, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json'
-          }
-        });
-        if (getRes.ok) {
-          const data = await getRes.json();
-          sha = data.sha;
-        }
-
-        const contentStr = buildConfigFileContent();
-        const encoded = btoa(unescape(encodeURIComponent(contentStr)));
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Update config.js via Peace Audio Labs Web Editor',
-            content: encoded,
-            branch: branch,
-            ...(sha ? { sha } : {})
-          })
-        });
-
-        if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || `Error HTTP ${putRes.status}`);
-        }
-
-        statusEl.className = 'text-[11px] text-emerald-400';
-        statusEl.textContent = '¡Guardado en GitHub! Espera ~1 min y recarga con Ctrl+F5.';
-      } catch (err) {
-        statusEl.className = 'text-[11px] text-rose-400';
-        statusEl.textContent = `No se pudo publicar: ${err.message}`;
       }
     }
 
