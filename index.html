@@ -497,85 +497,85 @@
     <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
         <div id="info-modal-card" class="studio-card max-w-md w-full rounded-2xl p-6 relative transition-all">
             <button onclick="closeInfoModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-1 z-10 cursor-pointer">
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div id="info-modal-card" class="studio-card max-w-3xl w-full rounded-2xl p-5 sm:p-6 relative transition-all my-auto">
+            <button onclick="closeInfoModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-1 z-10 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
 
             <!-- Contenedor de imagen de adelanto (solo visible en Unity Session Pro) -->
-            <div id="modal-preview-wrap" class="hidden mb-5 rounded-2xl overflow-hidden border border-cyan-400/40 bg-[#070b10] shadow-[0_20px_60px_rgba(0,0,0,0.95)] relative">
-                <div class="px-4 py-2.5 bg-cyan-500/10 border-b border-cyan-400/20 flex items-center justify-between text-xs font-tech tracking-widest uppercase">
+            <div id="modal-preview-wrap" class="hidden mb-4 rounded-xl overflow-hidden border border-cyan-400/35 bg-[#070b10] shadow-[0_12px_35px_rgba(0,0,0,0.85)] relative">
+                <div class="px-3.5 py-2 bg-cyan-500/10 border-b border-cyan-400/20 flex items-center justify-between text-[11px] font-tech tracking-wider uppercase">
                     <span class="text-cyan-300 font-bold">● SNEAK PEEK • EN DESARROLLO</span>
-                    <span class="text-neutral-400">v1.0.0 BETA • HAZ CLIC EN LA IMAGEN PARA EXPANDIR</span>
+                    <span class="text-neutral-400">TOCA / CLIC PARA ZOOM</span>
                 </div>
-                <img
-                    id="unity-session-preview-img"
-                    src="unitysessionprointerface.png"
-                    alt="Unity Session Pro Interface Preview"
-                    onclick="toggleSessionZoom(this)"
-                    class="w-full max-h-[82vh] object-contain mx-auto block cursor-zoom-in transition-all duration-300"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                >
-                
-                <!-- Respaldo visual de alta definición de Unity Session Pro para vista previa inmediata -->
-                <div onclick="toggleSessionZoom(this)" class="hidden p-6 sm:p-8 bg-[#070c12] text-left select-none cursor-zoom-in transition-all duration-300">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-                        <div class="flex items-center gap-2.5">
-                            <svg viewBox="0 0 36 24" class="w-6 h-4 text-cyan-400">
-                                <path d="M2 12 Q8 2, 14 12 T26 12 T34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
-                            </svg>
-                            <span class="font-display font-bold text-sm sm:text-base tracking-wider text-white">UNITY<span class="text-cyan-400">SESSION</span> <span class="px-1.5 py-0.5 text-[10px] rounded border border-cyan-400/50 text-cyan-300">PRO</span></span>
+                <div class="overflow-auto max-h-[54vh] flex items-center justify-center bg-[#06090e] touch-pan-x touch-pan-y">
+                    <img
+                        id="unity-session-preview-img"
+                        src="unitysessionprointerface.png"
+                        alt="Unity Session Pro Interface Preview"
+                        onclick="toggleSessionZoom(this)"
+                        class="w-full max-w-full max-h-[52vh] object-contain block cursor-zoom-in transition-transform duration-300 origin-center select-none"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    >
+                    
+                    <!-- Respaldo visual de alta definición de Unity Session Pro para vista previa inmediata -->
+                    <div onclick="toggleSessionZoom(this)" class="hidden w-full p-4 sm:p-5 bg-[#070c12] text-left select-none cursor-zoom-in transition-transform duration-300 origin-center">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <svg viewBox="0 0 36 24" class="w-5 h-3.5 text-cyan-400">
+                                    <path d="M2 12 Q8 2, 14 12 T26 12 T34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                                </svg>
+                                <span class="font-display font-bold text-xs sm:text-sm tracking-wider text-white">UNITY<span class="text-cyan-400">SESSION</span> <span class="px-1.5 py-0.5 text-[9px] rounded border border-cyan-400/50 text-cyan-300">PRO</span></span>
+                            </div>
+                            <span class="text-[11px] font-tech text-neutral-400">Organiza, analiza y envía tus stems a la sesión • v1.0.0</span>
                         </div>
-                        <span class="text-xs font-tech text-neutral-400">Organiza, analiza y envía tus stems a la sesión • v1.0.0</span>
-                    </div>
 
-                    <div class="grid grid-cols-3 gap-3 mb-4 text-xs font-tech">
-                        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
-                            <div class="text-neutral-400 text-[10px]">CANCIÓN</div>
-                            <div class="text-white font-semibold text-sm">Nueva Sesión • 17 Stems</div>
+                        <div class="grid grid-cols-3 gap-2.5 mb-3 text-xs font-tech">
+                            <div class="bg-white/[0.03] border border-white/10 rounded-lg p-2.5">
+                                <div class="text-neutral-400 text-[9px]">CANCIÓN</div>
+                                <div class="text-white font-semibold text-xs">Nueva Sesión • 17 Stems</div>
+                            </div>
+                            <div class="bg-white/[0.03] border border-white/10 rounded-lg p-2.5 text-center">
+                                <div class="text-neutral-400 text-[9px]">BPM DETECTADO</div>
+                                <div class="text-cyan-300 font-bold text-sm">134.0 BPM</div>
+                            </div>
+                            <div class="bg-white/[0.03] border border-white/10 rounded-lg p-2.5 text-center">
+                                <div class="text-neutral-400 text-[9px]">TONALIDAD</div>
+                                <div class="text-emerald-400 font-bold text-sm">Re mayor (D)</div>
+                            </div>
                         </div>
-                        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3 text-center">
-                            <div class="text-neutral-400 text-[10px]">BPM DETECTADO</div>
-                            <div class="text-cyan-300 font-bold text-base">134.0 BPM</div>
-                        </div>
-                        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3 text-center">
-                            <div class="text-neutral-400 text-[10px]">TONALIDAD</div>
-                            <div class="text-emerald-400 font-bold text-base">Re mayor (D)</div>
-                        </div>
-                    </div>
 
-                    <div class="space-y-2 font-mono text-xs mb-4">
-                        <div class="flex items-center justify-between bg-white/[0.03] px-3.5 py-2 rounded-lg border border-white/5">
-                            <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="text-neutral-200">01 • Bajo</span></span>
-                            <span class="text-neutral-400">SUB BASS.wav</span>
-                            <span class="text-cyan-400">4:52</span>
+                        <div class="space-y-1.5 font-mono text-[11px] mb-3">
+                            <div class="flex items-center justify-between bg-white/[0.03] px-3 py-1.5 rounded-lg border border-white/5">
+                                <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-neutral-200">01 • Bajo</span></span>
+                                <span class="text-neutral-400">SUB BASS.wav</span>
+                                <span class="text-cyan-400">4:52</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/[0.03] px-3 py-1.5 rounded-lg border border-white/5">
+                                <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="text-neutral-200">02 • Drum Bus</span></span>
+                                <span class="text-neutral-400">PERCS.wav</span>
+                                <span class="text-cyan-400">5:15</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white/[0.03] px-3 py-1.5 rounded-lg border border-white/5">
+                                <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span><span class="text-neutral-200">04 • Piano y teclados</span></span>
+                                <span class="text-neutral-400">PIANO.wav</span>
+                                <span class="text-cyan-400">5:25</span>
+                            </div>
                         </div>
-                        <div class="flex items-center justify-between bg-white/[0.03] px-3.5 py-2 rounded-lg border border-white/5">
-                            <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="text-neutral-200">02 • Drum Bus</span></span>
-                            <span class="text-neutral-400">PERCS.wav</span>
-                            <span class="text-cyan-400">5:15</span>
-                        </div>
-                        <div class="flex items-center justify-between bg-white/[0.03] px-3.5 py-2 rounded-lg border border-white/5">
-                            <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span><span class="text-neutral-200">04 • Piano y teclados</span></span>
-                            <span class="text-neutral-400">PIANO.wav</span>
-                            <span class="text-cyan-400">5:25</span>
-                        </div>
-                        <div class="flex items-center justify-between bg-white/[0.03] px-3.5 py-2 rounded-lg border border-white/5">
-                            <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span><span class="text-neutral-200">05 • Pads</span></span>
-                            <span class="text-neutral-400">GUIARMONICS PAD.wav</span>
-                            <span class="text-cyan-400">4:56</span>
-                        </div>
-                    </div>
 
-                    <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-tech">
-                        <span class="text-neutral-400">Plantilla DAW reconocida automáticamente</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-cyan-400 text-obsidian font-bold">Crear sesión →</span>
+                        <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[11px] font-tech">
+                            <span class="text-neutral-400">Plantilla DAW reconocida automáticamente</span>
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-400 text-obsidian font-bold">Crear sesión →</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-gold-light mb-2">Título</h3>
-            <p id="modal-body" class="text-sm text-neutral-300 leading-relaxed mb-5">Contenido</p>
+            <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-gold-light mb-1.5">Título</h3>
+            <p id="modal-body" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-4">Contenido</p>
             <button onclick="closeInfoModal()" data-i18n="modal_close" class="w-full py-2.5 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
                 Entendido
             </button>
@@ -1009,10 +1009,9 @@
 
         function toggleSessionZoom(el) {
             if (!el) return;
-            const isZoomed = el.classList.toggle('scale-105');
-            el.classList.toggle('sm:scale-110', isZoomed);
-            el.classList.toggle('my-4', isZoomed);
-            el.classList.toggle('sm:my-6', isZoomed);
+            const isZoomed = el.classList.toggle('scale-150');
+            el.classList.toggle('max-h-[52vh]', !isZoomed);
+            el.classList.toggle('max-h-none', isZoomed);
             el.classList.toggle('cursor-zoom-out', isZoomed);
             el.classList.toggle('cursor-zoom-in', !isZoomed);
         }
@@ -1027,11 +1026,11 @@
             const contentMap = translations[currentLang].modals;
 
             if (type === 'unity_session') {
-                card.classList.remove('max-w-md', 'max-w-2xl', 'max-w-5xl');
-                card.classList.add('max-w-7xl');
+                card.classList.remove('max-w-md', 'max-w-2xl', 'max-w-5xl', 'max-w-7xl');
+                card.classList.add('max-w-3xl');
                 previewWrap.classList.remove('hidden');
             } else {
-                card.classList.remove('max-w-2xl', 'max-w-5xl', 'max-w-7xl');
+                card.classList.remove('max-w-2xl', 'max-w-3xl', 'max-w-5xl', 'max-w-7xl');
                 card.classList.add('max-w-md');
                 previewWrap.classList.add('hidden');
             }
@@ -1046,8 +1045,8 @@
         function closeInfoModal() {
             const previewImg = document.getElementById('unity-session-preview-img');
             if (previewImg) {
-                previewImg.classList.remove('scale-110', 'my-6', 'cursor-zoom-out');
-                previewImg.classList.add('cursor-zoom-in');
+                previewImg.classList.remove('scale-150', 'max-h-none', 'cursor-zoom-out');
+                previewImg.classList.add('max-h-[52vh]', 'cursor-zoom-in');
             }
             document.getElementById('info-modal').classList.add('hidden');
         }
