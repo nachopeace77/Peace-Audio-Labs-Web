@@ -509,20 +509,20 @@
             <div id="modal-preview-wrap" class="hidden mb-4 rounded-xl overflow-hidden border border-cyan-400/35 bg-[#070b10] shadow-[0_12px_35px_rgba(0,0,0,0.85)] relative">
                 <div class="px-3.5 py-2 bg-cyan-500/10 border-b border-cyan-400/20 flex items-center justify-between text-[11px] font-tech tracking-wider uppercase">
                     <span class="text-cyan-300 font-bold">● SNEAK PEEK • EN DESARROLLO</span>
-                    <span class="text-neutral-400">TOCA / CLIC PARA ZOOM</span>
+                    <span class="text-neutral-400">TOCA / CLIC PARA AMPLIAR</span>
                 </div>
-                <div class="overflow-auto max-h-[54vh] flex items-center justify-center bg-[#06090e] touch-pan-x touch-pan-y">
+                <div class="max-h-[48vh] flex items-center justify-center bg-[#06090e]">
                     <img
                         id="unity-session-preview-img"
                         src="unitysessionprointerface.png"
                         alt="Unity Session Pro Interface Preview"
-                        onclick="toggleSessionZoom(this)"
-                        class="w-full max-w-full max-h-[52vh] object-contain block cursor-zoom-in transition-transform duration-300 origin-center select-none"
+                        onclick="openSessionFullscreen(this.src)"
+                        class="w-full max-w-full max-h-[46vh] object-contain block cursor-zoom-in hover:opacity-95 transition-opacity select-none"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                     >
                     
                     <!-- Respaldo visual de alta definición de Unity Session Pro para vista previa inmediata -->
-                    <div onclick="toggleSessionZoom(this)" class="hidden w-full p-4 sm:p-5 bg-[#070c12] text-left select-none cursor-zoom-in transition-transform duration-300 origin-center">
+                    <div onclick="openSessionFullscreen()" class="hidden w-full p-4 sm:p-5 bg-[#070c12] text-left select-none cursor-zoom-in hover:bg-[#091018] transition-colors">
                         <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
                             <div class="flex items-center gap-2">
                                 <svg viewBox="0 0 36 24" class="w-5 h-3.5 text-cyan-400">
@@ -579,6 +579,80 @@
             <button onclick="closeInfoModal()" data-i18n="modal_close" class="w-full py-2.5 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
                 Entendido
             </button>
+        </div>
+    </div>
+
+    <!-- Visor Ampliado Independiente para Unity Session Pro (Fuera del recuadro) -->
+    <div id="session-fullscreen-modal" onclick="closeSessionFullscreen(event)" class="hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-auto">
+        <div class="max-w-6xl w-full rounded-2xl bg-[#090d13] border border-cyan-400/45 p-3 sm:p-6 shadow-[0_25px_90px_rgba(0,0,0,0.95)] my-auto">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 sm:mb-4 border-b border-white/10">
+                <span class="font-tech text-[11px] sm:text-sm font-bold uppercase tracking-wider sm:tracking-widest text-cyan-300 leading-tight">
+                    PEACE AUDIO LABS · UNITY SESSION PRO
+                </span>
+                <button type="button" onclick="closeSessionFullscreen()" class="shrink-0 px-3.5 py-2 sm:px-3 sm:py-1.5 rounded-lg bg-white/10 hover:bg-cyan-400/20 border border-white/15 hover:border-cyan-400/50 text-xs font-display font-bold text-white transition cursor-pointer">
+                    Cerrar ✕
+                </button>
+            </div>
+
+            <div class="w-full overflow-auto max-h-[80vh] sm:max-h-[82vh] rounded-xl bg-[#06090e] border border-white/10 flex items-center justify-center p-1.5 sm:p-2 touch-pan-x touch-pan-y">
+                <img
+                    id="session-fullscreen-img"
+                    src="unitysessionprointerface.png"
+                    alt="Unity Session Pro Vista Detallada"
+                    onclick="closeSessionFullscreen()"
+                    class="w-full h-auto max-h-[78vh] object-contain rounded-lg cursor-zoom-out select-none"
+                    onerror="this.classList.add('hidden'); document.getElementById('session-fullscreen-fallback').classList.remove('hidden');"
+                />
+                <div id="session-fullscreen-fallback" onclick="closeSessionFullscreen()" class="hidden w-full max-w-4xl p-6 sm:p-8 bg-[#070c12] text-left rounded-xl cursor-zoom-out">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <svg viewBox="0 0 36 24" class="w-6 h-4 text-cyan-400">
+                                <path d="M2 12 Q8 2, 14 12 T26 12 T34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                            </svg>
+                            <span class="font-display font-bold text-base sm:text-lg tracking-wider text-white">UNITY<span class="text-cyan-400">SESSION</span> <span class="px-2 py-0.5 text-[10px] rounded border border-cyan-400/50 text-cyan-300">PRO</span></span>
+                        </div>
+                        <span class="text-xs font-tech text-neutral-400">Organiza, analiza y envía tus stems a la sesión • v1.0.0</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 text-xs font-tech">
+                        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+                            <div class="text-neutral-400 text-[10px]">CANCIÓN</div>
+                            <div class="text-white font-semibold text-sm mt-0.5">Nueva Sesión • 17 Stems</div>
+                        </div>
+                        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3 text-center">
+                            <div class="text-neutral-400 text-[10px]">BPM DETECTADO</div>
+                            <div class="text-cyan-300 font-bold text-base mt-0.5">134.0 BPM</div>
+                        </div>
+                        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3 text-center">
+                            <div class="text-neutral-400 text-[10px]">TONALIDAD</div>
+                            <div class="text-emerald-400 font-bold text-base mt-0.5">Re mayor (D)</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 font-mono text-xs mb-5">
+                        <div class="flex items-center justify-between bg-white/[0.03] px-4 py-2.5 rounded-lg border border-white/5">
+                            <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="text-neutral-200">01 • Bajo</span></span>
+                            <span class="text-neutral-400">SUB BASS.wav</span>
+                            <span class="text-cyan-400">4:52</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-white/[0.03] px-4 py-2.5 rounded-lg border border-white/5">
+                            <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="text-neutral-200">02 • Drum Bus</span></span>
+                            <span class="text-neutral-400">PERCS.wav</span>
+                            <span class="text-cyan-400">5:15</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-white/[0.03] px-4 py-2.5 rounded-lg border border-white/5">
+                            <span class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span><span class="text-neutral-200">04 • Piano y teclados</span></span>
+                            <span class="text-neutral-400">PIANO.wav</span>
+                            <span class="text-cyan-400">5:25</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-tech">
+                        <span class="text-neutral-400">Plantilla DAW reconocida automáticamente</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-cyan-400 text-obsidian font-bold">Crear sesión →</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1007,13 +1081,31 @@
             }
         }
 
-        function toggleSessionZoom(el) {
-            if (!el) return;
-            const isZoomed = el.classList.toggle('scale-150');
-            el.classList.toggle('max-h-[52vh]', !isZoomed);
-            el.classList.toggle('max-h-none', isZoomed);
-            el.classList.toggle('cursor-zoom-out', isZoomed);
-            el.classList.toggle('cursor-zoom-in', !isZoomed);
+        function openSessionFullscreen(src) {
+            const modal = document.getElementById('session-fullscreen-modal');
+            const img = document.getElementById('session-fullscreen-img');
+            const fallback = document.getElementById('session-fullscreen-fallback');
+            if (!modal) return;
+
+            if (img) {
+                img.classList.remove('hidden');
+                if (src) img.src = src;
+            }
+            if (fallback) {
+                fallback.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSessionFullscreen(event) {
+            const modal = document.getElementById('session-fullscreen-modal');
+            if (!modal) return;
+            if (!event || event.target === modal || event.target.closest('button') || event.target.closest('img') || event.target.closest('#session-fullscreen-fallback')) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
         function openInfoModal(type) {
@@ -1043,11 +1135,7 @@
         }
 
         function closeInfoModal() {
-            const previewImg = document.getElementById('unity-session-preview-img');
-            if (previewImg) {
-                previewImg.classList.remove('scale-150', 'max-h-none', 'cursor-zoom-out');
-                previewImg.classList.add('max-h-[52vh]', 'cursor-zoom-in');
-            }
+            closeSessionFullscreen();
             document.getElementById('info-modal').classList.add('hidden');
         }
     </script>
