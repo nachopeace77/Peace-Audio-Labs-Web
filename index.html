@@ -1009,8 +1009,10 @@
 
         function toggleSessionZoom(el) {
             if (!el) return;
-            const isZoomed = el.classList.toggle('scale-110');
-            el.classList.toggle('my-6', isZoomed);
+            const isZoomed = el.classList.toggle('scale-105');
+            el.classList.toggle('sm:scale-110', isZoomed);
+            el.classList.toggle('my-4', isZoomed);
+            el.classList.toggle('sm:my-6', isZoomed);
             el.classList.toggle('cursor-zoom-out', isZoomed);
             el.classList.toggle('cursor-zoom-in', !isZoomed);
         }
