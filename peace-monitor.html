@@ -445,7 +445,18 @@
       },
       pillars: (Array.isArray(rawCfg.pillars) && rawCfg.pillars.length > 0) ? rawCfg.pillars : defaultPillars,
       modules: (Array.isArray(rawCfg.modules) && rawCfg.modules.length > 0) ? rawCfg.modules : defaultModules,
-      i18n: rawCfg.i18n || { es: {}, en: {} }
+      i18n: {
+        es: {
+          "features.subtitle": "Cada módulo de Peace Monitor está calibrado bajo estándares ITU-R BS.1770-4 y EBU R128 con chequeo en MONO y PEAK HOLD. Haz clic sobre cualquier herramienta para inspeccionarla en detalle.",
+          ...(rawCfg.i18n && rawCfg.i18n.es ? rawCfg.i18n.es : {}),
+          "features.subtitle": "Cada módulo de Peace Monitor está calibrado bajo estándares ITU-R BS.1770-4 y EBU R128 con chequeo en MONO y PEAK HOLD. Haz clic sobre cualquier herramienta para inspeccionarla en detalle."
+        },
+        en: {
+          "features.subtitle": "Each Peace Monitor module is calibrated under ITU-R BS.1770-4 and EBU R128 standards with MONO check and PEAK HOLD. Click any tool to inspect it in detail.",
+          ...(rawCfg.i18n && rawCfg.i18n.en ? rawCfg.i18n.en : {}),
+          "features.subtitle": "Each Peace Monitor module is calibrated under ITU-R BS.1770-4 and EBU R128 standards with MONO check and PEAK HOLD. Click any tool to inspect it in detail."
+        }
+      }
     };
 
     document.getElementById('year').textContent = new Date().getFullYear();
