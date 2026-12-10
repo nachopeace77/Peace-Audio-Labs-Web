@@ -308,7 +308,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div class="lg:col-span-7 flex flex-col gap-5">
-                        <div class="flex flex-wrap items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                             <button id="ab-play-btn" onclick="toggleAudioDemo()" class="px-6 py-3.5 rounded-xl btn-unity-primary font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2.5 cursor-pointer">
                                 <svg id="ab-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                                     <path d="M8 5v14l11-7z"></path>
@@ -317,10 +317,10 @@
                             </button>
 
                             <div class="flex items-center p-1 rounded-xl bg-abyss border border-white/15">
-                                <button id="btn-mode-before" onclick="setABMode('before')" class="px-4 py-2.5 rounded-lg font-tech text-xs sm:text-sm font-bold uppercase tracking-wider bg-amberauto/20 border border-amberauto/60 text-amber-300 transition-all cursor-pointer">
+                                <button id="btn-mode-before" onclick="setABMode('before')" class="px-3.5 py-2.5 sm:px-4 rounded-lg font-tech text-xs sm:text-sm font-bold uppercase tracking-wider bg-amberauto/20 border border-amberauto/60 text-amber-300 transition-all cursor-pointer">
                                     <span data-i18n="ab_before">ANTES (BYPASS)</span>
                                 </button>
-                                <button id="btn-mode-after" onclick="setABMode('after')" class="px-4 py-2.5 rounded-lg font-tech text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-400 hover:text-white border border-transparent transition-all cursor-pointer">
+                                <button id="btn-mode-after" onclick="setABMode('after')" class="px-3.5 py-2.5 sm:px-4 rounded-lg font-tech text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-400 hover:text-white border border-transparent transition-all cursor-pointer">
                                     <span data-i18n="ab_after">DESPUÉS (UNITY ON)</span>
                                 </button>
                             </div>
@@ -330,7 +330,7 @@
                         <audio id="audio-after" preload="auto" loop="" crossorigin="anonymous"></audio>
 
                         <div class="bg-abyss/90 rounded-2xl p-4 border border-white/10">
-                            <div class="flex items-center justify-between text-[11px] font-mono mb-2">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] font-mono mb-2">
                                 <span id="ab-status-label" class="text-amber-400">● MODO BYPASS: Señal cruda con saltos bruscos de volumen (-26 dB a -7 dB)</span>
                                 <span class="text-neutral-500">TARGET: -19.0 dBFS</span>
                             </div>
@@ -454,21 +454,21 @@
                             Especificaciones Técnicas
                         </h3>
                         <div class="divide-y divide-white/10 text-sm">
-                            <div class="py-3.5 flex items-center justify-between gap-4">
+                            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                                 <span data-i18n="spec_formats" class="text-neutral-400">Formatos de Plugin</span>
-                                <span class="font-mono text-white font-semibold text-right">VST3, AU (Audio Units) <span data-i18n="spec_aax_soon" class="text-amber-400 text-xs">• AAX (Próximamente)</span></span>
+                                <span class="font-mono text-white font-semibold sm:text-right">VST3, AU (Audio Units) <span data-i18n="spec_aax_soon" class="text-amber-400 text-xs">• AAX (Próximamente)</span></span>
                             </div>
-                            <div class="py-3.5 flex items-center justify-between gap-4">
+                            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                                 <span data-i18n="spec_os" class="text-neutral-400">Sistemas Operativos</span>
-                                <span class="font-mono text-white font-semibold text-right">Windows 10/11 (64-bit) • macOS 11+ (Intel & Apple Silicon)</span>
+                                <span class="font-mono text-white font-semibold sm:text-right">Windows 10/11 (64-bit) • macOS 11+ (Intel &amp; Apple Silicon)</span>
                             </div>
-                            <div class="py-3.5 flex items-center justify-between gap-4">
+                            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                                 <span data-i18n="spec_engine" class="text-neutral-400">Motor de Audio</span>
-                                <span data-i18n="spec_engine_val" class="font-mono text-cyanflow-light font-semibold text-right">64-Bit Floating Point • Sin Coloración</span>
+                                <span data-i18n="spec_engine_val" class="font-mono text-cyanflow-light font-semibold sm:text-right">64-Bit Floating Point • Sin Coloración</span>
                             </div>
-                            <div class="py-3.5 flex items-center justify-between gap-4">
+                            <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
                                 <span data-i18n="spec_latency" class="text-neutral-400">Latencia de Procesamiento</span>
-                                <span data-i18n="spec_latency_val" class="font-mono text-mintflow font-semibold text-right">Cero Latencia (Tiempo Real)</span>
+                                <span data-i18n="spec_latency_val" class="font-mono text-mintflow font-semibold sm:text-right">Cero Latencia (Tiempo Real)</span>
                             </div>
                         </div>
                     </div>
@@ -527,15 +527,17 @@
     </footer>
 
     <!-- Modal para ampliar el póster oficial -->
-    <div id="poster-modal" onclick="closePosterModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-4">
-        <div class="unity-card max-w-5xl w-full rounded-2xl p-4 sm:p-5 border-cyanflow/40 relative">
-            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-                <span class="font-tech text-xs sm:text-sm font-bold tracking-widest uppercase text-cyanflow-light">PEACE AUDIO LABS · UNITY FLOW — NACHO PEACE</span>
-                <button type="button" onclick="closePosterModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition cursor-pointer">
+    <div id="poster-modal" onclick="closePosterModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="unity-card max-w-5xl w-full rounded-2xl p-3 sm:p-5 border-cyanflow/40 relative my-auto">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                <span class="font-tech text-[11px] sm:text-sm font-bold tracking-wider sm:tracking-widest uppercase text-cyanflow-light leading-tight">PEACE AUDIO LABS · UNITY FLOW — NACHO PEACE</span>
+                <button type="button" onclick="closePosterModal()" class="shrink-0 px-3.5 py-2 sm:px-3 sm:py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition cursor-pointer">
                     Cerrar ✕
                 </button>
             </div>
-            <img id="poster-modal-img" src="Unity Flow diseñado por nacho peace.png" alt="Unity Flow diseñado por Nacho Peace" class="w-full max-h-[80vh] object-contain rounded-xl bg-abyss mx-auto" />
+            <div class="w-full overflow-auto max-h-[80vh] touch-pan-x touch-pan-y rounded-xl bg-abyss flex items-center justify-center">
+                <img id="poster-modal-img" src="Unity Flow diseñado por nacho peace.png" alt="Unity Flow diseñado por Nacho Peace" class="w-full h-auto max-h-[78vh] object-contain rounded-xl bg-abyss mx-auto" />
+            </div>
         </div>
     </div>
 
@@ -985,8 +987,10 @@
             w = canvas.width = window.innerWidth || 1280;
             h = canvas.height = window.innerHeight || 800;
             if (scopeCanvas && scopeCanvas.parentElement) {
-                scopeCanvas.width = scopeCanvas.parentElement.clientWidth - 32;
+                const containerW = scopeCanvas.parentElement.clientWidth || 320;
+                scopeCanvas.width = Math.max(240, containerW - 32);
                 scopeCanvas.height = 96;
+                drawABScope();
             }
         }
 
