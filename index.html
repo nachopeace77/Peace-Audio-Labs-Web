@@ -418,6 +418,44 @@
                 </aside>
 
             </div>
+
+            <!-- TARJETA 4: UNITYLINK (ancho completo) -->
+            <article class="w-full max-w-6xl mx-auto mt-6 lg:mt-8 studio-card rounded-2xl p-6 sm:p-7 relative overflow-hidden group grid md:grid-cols-12 gap-6 items-center">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-400 via-emerald-300 to-sky-400 opacity-85"></div>
+                <div class="md:col-span-7">
+                    <div class="flex flex-wrap items-center gap-3 mb-4">
+                        <span data-i18n="ul_badge" class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/40 font-tech text-xs font-bold uppercase tracking-widest text-amber-300">Próximamente • Preview</span>
+                        <span class="font-tech text-xs text-neutral-400 tracking-wider">VST3 / AU / Standalone</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl tracking-wide text-white mb-2 flex items-center gap-3">
+                        <svg viewBox="0 0 120 64" class="w-10 h-6" aria-hidden="true"><defs><linearGradient id="ulg" x1="0" x2="1"><stop offset="0" stop-color="#3fa9ff"/><stop offset="1" stop-color="#2ef2c9"/></linearGradient></defs><path d="M5 27 C9 41 11 60 15 60 C22 60 27 6 37 6 C46 6 51 38 59 38 C67 38 71 24 81 24 C92 24 96 28 105 27 L115 27" fill="none" stroke="url(#ulg)" stroke-width="8" stroke-linecap="round"/></svg>
+                        <span>UNITY</span><span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-300 -ml-2">LINK</span>
+                    </h2>
+                    <p data-i18n="ul_desc" class="text-sm text-neutral-300 leading-relaxed mb-6 max-w-xl">
+                        Escucha remota en tiempo real: tu cliente oye tu mezcla en vivo desde cualquier país, te habla por talkback y comenta en el minuto exacto de la canción.
+                    </p>
+                    <a href="unity-link.html" class="inline-flex py-3.5 px-6 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-sm uppercase tracking-wider items-center justify-center gap-2 cursor-pointer">
+                        <span data-i18n="btn_explore">Explorar Plugin</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                </div>
+                <div class="md:col-span-5">
+                    <div class="rounded-xl bg-[#07090f] border border-white/10 p-4 shadow-[0_10px_30px_rgba(0,0,0,0.85)]">
+                        <div class="flex items-center justify-between text-[10px] font-tech tracking-widest">
+                            <span class="text-white font-bold">UNITY<span class="text-emerald-300">LINK</span></span>
+                            <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span><span data-i18n="ul_live">EN VIVO · 2 OYENTES</span></span>
+                        </div>
+                        <div class="mt-3 grid grid-cols-3 gap-2 items-center">
+                            <div class="w-20 h-20 mx-auto rounded-full border-[3px] border-emerald-300 flex items-center justify-center shadow-[0_0_22px_rgba(46,242,201,0.3)] font-tech text-xs font-bold text-emerald-300" data-i18n="ul_onair">EN VIVO</div>
+                            <div class="col-span-2 space-y-1.5 text-[11px]">
+                                <div class="rounded bg-white/[0.04] border border-white/5 px-2 py-1"><span class="text-emerald-300 font-bold">01:02</span> <span data-i18n="ul_c1">Sube la voz en el coro</span></div>
+                                <div class="rounded bg-white/[0.04] border border-white/5 px-2 py-1"><span class="text-emerald-300 font-bold">02:25</span> <span data-i18n="ul_c2">Más bajo en el puente</span></div>
+                                <div class="rounded bg-emerald-300/10 px-2 py-1 text-emerald-200" data-i18n="ul_talk">Talkback: Ana te está hablando</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
         </main>
 
         <!-- Pie de Página Minimalista -->
@@ -686,6 +724,9 @@
                 lab_badge: 'Próximamente',
                 lab_desc: 'Organiza stems, detecta BPM y tono, asigna colores y crea tu sesión lista en un clic en tu DAW.',
                 lab_teaser_cta: '+ Ver adelanto',
+                ul_badge: 'Próximamente • Preview',
+                ul_desc: 'Escucha remota en tiempo real: tu cliente oye tu mezcla en vivo desde cualquier país, te habla por talkback y comenta en el minuto exacto de la canción.',
+                ul_live: 'EN VIVO · 2 OYENTES', ul_onair: 'EN VIVO', ul_c1: 'Sube la voz en el coro', ul_c2: 'Más bajo en el puente', ul_talk: 'Talkback: Ana te está hablando',
                 footer_designed_prefix: 'DISEÑADO POR',
                 footer_licenses: 'Licencias',
                 sub_back: '← VOLVER A PEACE AUDIO LABS',
@@ -725,6 +766,9 @@
                 lab_badge: 'Coming Soon',
                 lab_desc: 'Organize stems, detect BPM & key, auto-color tracks, and build your DAW session in one click.',
                 lab_teaser_cta: '+ Sneak peek',
+                ul_badge: 'Coming soon • Preview',
+                ul_desc: 'Real-time remote listening: your client hears your mix live from any country, talks to you over talkback and comments at the exact time in the song.',
+                ul_live: 'LIVE · 2 LISTENERS', ul_onair: 'LIVE', ul_c1: 'Bring the vocal up in the chorus', ul_c2: 'More bass in the bridge', ul_talk: 'Talkback: Ana is talking to you',
                 footer_designed_prefix: 'DESIGNED BY',
                 footer_licenses: 'Licenses',
                 sub_back: '← BACK TO PEACE AUDIO LABS',
