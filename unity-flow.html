@@ -137,9 +137,9 @@
                         EN
                     </button>
                 </div>
-
-                <a href="#descarga" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-unity-primary font-display font-bold text-xs uppercase tracking-wider">
-                    <span data-i18n="cta_get">Obtener v2.0.6</span>
+                <a href="#descarga" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amberauto/15 hover:bg-amberauto/25 border border-amberauto/50 text-amber-300 font-display font-bold text-xs uppercase tracking-wider transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span data-i18n="cta_get">Próximamente</span>
                 </a>
             </div>
         </div>
@@ -165,12 +165,10 @@
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#descarga" class="w-full sm:w-auto px-8 py-4 rounded-xl btn-unity-primary font-display font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2.5">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                        </svg>
-                        <span data-i18n="hero_btn_download">Descargar Instalador (Win / Mac)</span>
-                    </a>
+                    <button type="button" onclick="openComingSoonModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amberauto/15 hover:bg-amberauto/25 border border-amberauto/55 text-amber-300 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        <span data-i18n="hero_btn_download">Próximamente — En Fase Final de Pruebas</span>
+                    </button>
                     <a href="#simulador" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-cyanflow/30 text-cyanflow-light font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
                         <span data-i18n="hero_btn_demo">Probar Motor Auto-Unity</span>
                     </a>
@@ -478,35 +476,35 @@
                     <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyanflow via-mintflow to-cyanflow"></div>
                     
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-md bg-mintflow/15 border border-mintflow/40 font-tech text-xs font-bold uppercase tracking-widest text-mintflow">
-                                v2.0.6 OFFICIAL RELEASE
+                <div id="descarga" class="lg:col-span-5 unity-card rounded-3xl p-6 sm:p-8 border-amberauto/45 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 via-cyanflow to-amber-500"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span data-i18n="dl_badge_soon" class="px-3 py-1 rounded-md bg-amberauto/15 border border-amberauto/45 font-tech text-xs font-bold uppercase tracking-widest text-amber-300">
+                                PRÓXIMAMENTE • FASE FINAL
                             </span>
-                            <span class="font-mono text-xs text-neutral-400">64-BIT</span>
+                            <span class="font-mono text-xs text-neutral-400">v2.0.6 • 64-BIT</span>
                         </div>
 
                         <h3 class="font-display font-black text-2xl sm:text-3xl text-white mb-2">
                             UNITY <span class="text-unity-gradient">FLOW</span>
                         </h3>
                         <p data-i18n="dl_desc" class="text-sm text-neutral-300 leading-relaxed mb-6">
-                            Incluye instaladores completos para Windows y macOS, manual de usuario en español e inglés y presets calibrados de fábrica.
+                            Actualmente en su etapa final de calibración para Windows (VST3) y macOS (VST3 / AU). Explora el reproductor Antes/Después y el simulador mientras preparamos el estreno oficial.
                         </p>
                     </div>
 
                     <div class="space-y-3">
-                        <a href="https://github.com/nachopeace77/UnityFlow/releases/latest/download/UnityFlow-Windows-Installer.exe" download="" class="w-full py-3.5 px-5 rounded-xl btn-unity-primary font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 cursor-pointer">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                            </svg>
-                            <span data-i18n="dl_win">Descargar para Windows</span>
-                        </a>
+                        <button type="button" onclick="openComingSoonModal()" class="w-full py-3.5 px-5 rounded-xl bg-amberauto/15 hover:bg-amberauto/25 border border-amberauto/55 text-amber-300 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span data-i18n="dl_win">Windows — Próximamente</span>
+                        </button>
 
-                        <a href="https://github.com/nachopeace77/UnityFlow/releases/latest/download/UnityFlow-macOS-Installer.pkg" download="" class="w-full py-3.5 px-5 rounded-xl bg-white/[0.06] hover:bg-cyanflow/15 border border-cyanflow/40 text-cyanflow-light font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all cursor-pointer">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                            </svg>
-                            <span data-i18n="dl_mac">Descargar para macOS</span>
-                        </a>
+                        <button type="button" onclick="openComingSoonModal()" class="w-full py-3.5 px-5 rounded-xl bg-white/[0.05] hover:bg-amberauto/15 border border-amberauto/40 text-amber-200/90 font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span data-i18n="dl_mac">macOS — Próximamente</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -539,26 +537,43 @@
                 <img id="poster-modal-img" src="Unity Flow diseñado por nacho peace.png" alt="Unity Flow diseñado por Nacho Peace" class="w-full h-auto max-h-[78vh] object-contain rounded-xl bg-abyss mx-auto" />
             </div>
         </div>
-    </div>
-
-    <div id="download-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="unity-card max-w-md w-full rounded-2xl p-6 border-cyanflow/50 text-center">
-            <div class="w-12 h-12 rounded-full bg-mintflow/20 border border-mintflow/50 text-mintflow flex items-center justify-center mx-auto mb-4">
+    <div id="download-modal" onclick="closeComingSoonModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="unity-card max-w-md w-full rounded-2xl p-6 sm:p-7 border-amberauto/50 text-center relative my-auto">
+            <div class="w-12 h-12 rounded-full bg-amberauto/15 border border-amberauto/45 text-amber-300 flex items-center justify-center mx-auto mb-4">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
             </div>
-            <h4 id="dl-modal-title" class="font-display font-bold text-lg text-white mb-2">Preparando Instalador</h4>
-            <p id="dl-modal-body" class="text-sm text-neutral-300 leading-relaxed mb-5">
-                Aquí conectaremos tu enlace directo de descarga en GitHub Releases para Unity Flow v2.0.6.
+            <span data-i18n="modal_kicker" class="font-tech text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300 block mb-1">
+                PRÓXIMAMENTE — EN FASE FINAL DE PRUEBAS
+            </span>
+            <h4 id="dl-modal-title" data-i18n="modal_title" class="font-display font-extrabold text-lg sm:text-xl text-white mb-2.5">
+                Unity Flow v2.0.6
+            </h4>
+            <p id="dl-modal-body" data-i18n="modal_body" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-5">
+                Unity Flow v2.0.6 está en su etapa final de calibración. Síguenos en www.instagram.com/nachopeace para enterarte del día exacto de lanzamiento.
             </p>
-            <button onclick="document.getElementById('download-modal').classList.add('hidden')" data-i18n="modal_ok" class="w-full py-2.5 rounded-xl btn-unity-primary font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
-                Entendido
-            </button>
+            <div class="flex flex-col sm:flex-row items-center gap-2.5">
+                <a href="https://www.instagram.com/nachopeace" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl btn-unity-primary font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+                    <span data-i18n="modal_ig_btn">Seguir en Instagram ↗</span>
+                </a>
+                <button type="button" onclick="closeComingSoonModal()" data-i18n="modal_ok" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-neutral-200 font-display font-bold text-xs uppercase tracking-wider cursor-pointer transition">
+                    Entendido
+                </button>
+            </div>
         </div>
     </div>
 
     <script>
+        // =========================================================================
+        // ENLACES PERMANENTES DE DESCARGA GUARDADOS PARA EL ESTRENO DE UNITY FLOW
+        // (No borrar: listos para conectar en los botones el día del lanzamiento)
+        // =========================================================================
+        const UNITY_FLOW_RELEASE_LINKS = {
+            windows: 'https://github.com/nachopeace77/UnityFlow/releases/latest/download/UnityFlow-Windows-Installer.exe',
+            macos: 'https://github.com/nachopeace77/UnityFlow/releases/latest/download/UnityFlow-macOS-Installer.pkg'
+        };
+
         let currentLang = 'es';
 
         const i18nData = {
@@ -569,12 +584,12 @@
                 nav_demo: 'Simulador Unity',
                 nav_creator: 'Autor',
                 nav_specs: 'Especificaciones',
-                cta_get: 'Obtener v2.0.6',
+                cta_get: 'Próximamente',
                 hero_badge: 'Professional Auto Gain Staging',
                 hero_title_1: 'La base invisible',
                 hero_title_2: 'de una gran mezcla',
                 hero_subtitle: 'Coloca Unity Flow al inicio de la cadena para compensar las variaciones de nivel al cambiar la distancia al micrófono. También estabiliza cuerdas virtuales, 808, guitarras y otras fuentes fluctuantes, manteniendo un gain staging uniforme sin compresión, limitación ni coloración armónica.',
-                hero_btn_download: 'Descargar Instalador (Win / Mac)',
+                hero_btn_download: 'Próximamente — En Fase Final de Pruebas',
                 hero_btn_demo: 'Probar Motor Auto-Unity',
                 designed_by: 'DISEÑADO POR',
                 feat_kicker: 'Arquitectura DSP Inteligente',
@@ -601,7 +616,7 @@
                 ab_meters_title: 'Telemetría de Nivel en Vivo',
                 sim_badge: 'Prueba Interactiva DSP',
                 sim_title: 'Simulador de Auto Gain Staging',
-                creator_title: 'Diseñado por Nacho Peace para decisiones reales de mezcla y mastering',
+                creator_title: 'Diseñado por Nacho Peace para mantener un gain staging uniforme sin compresión, limitación ni coloración armónica.',
                 creator_desc: 'Con 18 años de trayectoria en el audio profesional y más de 800 canciones trabajadas, Nacho Peace desarrolló Unity Flow como una herramienta directa, transparente y quirúrgica para estabilizar el gain staging en cada sesión.',
                 creator_cta_site: 'Visitar nachopeace.com ↗',
                 creator_cta_poster: 'Ampliar póster oficial ↗',
@@ -614,10 +629,15 @@
                 spec_engine_val: '64-Bit Floating Point • Sin Coloración',
                 spec_latency: 'Latencia de Procesamiento',
                 spec_latency_val: 'Cero Latencia (Tiempo Real)',
-                dl_desc: 'Incluye instaladores completos para Windows y macOS, manual de usuario en español e inglés y presets calibrados de fábrica.',
-                dl_win: 'Descargar para Windows',
-                dl_mac: 'Descargar para macOS',
+                dl_badge_soon: 'PRÓXIMAMENTE • FASE FINAL',
+                dl_desc: 'Actualmente en su etapa final de calibración para Windows (VST3) y macOS (VST3 / AU). Explora el reproductor Antes/Después y el simulador mientras preparamos el estreno oficial.',
+                dl_win: 'Windows — Próximamente',
+                dl_mac: 'macOS — Próximamente',
                 footer_back: '← Volver al Portal Principal',
+                modal_kicker: 'PRÓXIMAMENTE — EN FASE FINAL DE PRUEBAS',
+                modal_title: 'Unity Flow v2.0.6',
+                modal_body: 'Unity Flow v2.0.6 está en su etapa final de calibración. Síguenos en www.instagram.com/nachopeace para enterarte del día exacto de lanzamiento.',
+                modal_ig_btn: 'Seguir en Instagram ↗',
                 modal_ok: 'Entendido'
             },
             en: {
@@ -627,12 +647,12 @@
                 nav_demo: 'Unity Simulator',
                 nav_creator: 'Creator',
                 nav_specs: 'Specifications',
-                cta_get: 'Get v2.0.6',
+                cta_get: 'Coming Soon',
                 hero_badge: 'Professional Auto Gain Staging',
                 hero_title_1: 'The invisible foundation',
                 hero_title_2: 'of a great mix',
                 hero_subtitle: 'Place Unity Flow at the start of your signal chain to compensate for level shifts caused by microphone distance changes during vocal performances. You can also use it to stabilize gain across virtual strings, 808s, guitars, and many other sources with similar fluctuations—maintaining a uniform gain stage without compression, limiting, or harmonic coloration.',
-                hero_btn_download: 'Download Installer (Win / Mac)',
+                hero_btn_download: 'Coming Soon — Final Testing Phase',
                 hero_btn_demo: 'Try Auto-Unity Engine',
                 designed_by: 'DESIGNED BY',
                 feat_kicker: 'Intelligent DSP Architecture',
@@ -672,50 +692,28 @@
                 spec_engine_val: '64-Bit Floating Point • Zero Coloration',
                 spec_latency: 'Processing Latency',
                 spec_latency_val: 'Zero Latency (Real-Time)',
-                dl_desc: 'Includes full installers for Windows and macOS, English & Spanish user manual, and factory-calibrated instrument presets.',
-                dl_win: 'Download for Windows',
-                dl_mac: 'Download for macOS',
+                dl_badge_soon: 'COMING SOON • FINAL PHASE',
+                dl_desc: 'Currently in its final calibration stage for Windows (VST3) and macOS (VST3 / AU). Explore the Before/After player and simulator while we prepare the official release.',
+                dl_win: 'Windows — Coming Soon',
+                dl_mac: 'macOS — Coming Soon',
                 footer_back: '← Back to Main Portal',
+                modal_kicker: 'COMING SOON — FINAL TESTING PHASE',
+                modal_title: 'Unity Flow v2.0.6',
+                modal_body: 'Unity Flow v2.0.6 is in its final calibration stage. Follow us at www.instagram.com/nachopeace to find out the exact release date.',
+                modal_ig_btn: 'Follow on Instagram ↗',
                 modal_ok: 'Got It'
             }
         };
 
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.documentElement.lang = lang;
-
-            ['es', 'en'].forEach(code => {
-                const btn = document.getElementById(`btn-lang-${code}`);
-                if (code === lang) {
-                    btn?.classList.add('lang-btn-active');
-                    btn?.classList.remove('text-neutral-400');
-                } else {
-                    btn?.classList.remove('lang-btn-active');
-                    btn?.classList.add('text-neutral-400');
-                }
-            });
-
-            const dict = i18nData[lang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) el.textContent = dict[key];
-            });
-            updateGainSimulator();
-            updateABStatusText();
+        function openComingSoonModal() {
+            const modal = document.getElementById('download-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        function openPosterModal(src) {
-            const modal = document.getElementById('poster-modal');
-            const img = document.getElementById('poster-modal-img');
-            if (modal && img && src) {
-                img.src = src;
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closePosterModal(event) {
-            const modal = document.getElementById('poster-modal');
+        function closeComingSoonModal(event) {
+            const modal = document.getElementById('download-modal');
             if (!modal) return;
             if (!event || event.target === modal || event.target.closest('button')) {
                 modal.classList.add('hidden');
