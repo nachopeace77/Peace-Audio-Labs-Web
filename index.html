@@ -181,9 +181,8 @@
 
                 <!-- Enlaces Rápidos + Selector de Idioma ES | EN -->
                 <nav class="hidden md:flex items-center gap-6 lg:gap-8">
-                    <a href="#inicio" onclick="resetToHub(event)" data-i18n="nav_home" class="text-sm font-medium text-gold hover:text-gold-light transition-colors">Inicio</a>
-                    <a href="#plugins-grid" data-i18n="nav_plugins" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Plugins</a>
                     <button onclick="openInfoModal('soporte')" data-i18n="nav_support" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors cursor-pointer">Soporte</button>
+                    <button onclick="openInfoModal('licencias')" data-i18n="footer_licenses" class="text-sm font-medium text-neutral-300 hover:text-gold-light transition-colors cursor-pointer">Licencias</button>
                     <button onclick="openInfoModal('contacto')" data-i18n="nav_contact" class="px-4 py-2 rounded-lg border border-gold/40 text-sm font-medium text-gold-light hover:bg-gold/10 transition-all cursor-pointer">Contacto</button>
 
                     <!-- Selector Bilingüe ES | EN -->
@@ -218,10 +217,9 @@
 
             <!-- Menú Desplegable Móvil -->
             <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-6 py-4 space-y-3">
-                <a href="#inicio" onclick="resetToHub(event); toggleMobileMenu()" data-i18n="nav_home" class="block py-2 text-sm font-medium text-gold">Inicio</a>
-                <a href="#plugins-grid" onclick="toggleMobileMenu()" data-i18n="nav_plugins" class="block py-2 text-sm font-medium text-neutral-300">Plugins</a>
-                <button onclick="openInfoModal('soporte'); toggleMobileMenu()" data-i18n="nav_support" class="block w-full text-left py-2 text-sm font-medium text-neutral-300">Soporte</button>
-                <button onclick="openInfoModal('contacto'); toggleMobileMenu()" data-i18n="nav_contact" class="block w-full text-left py-2 text-sm font-medium text-gold-light">Contacto</button>
+                <button onclick="openInfoModal('soporte'); toggleMobileMenu()" data-i18n="nav_support" class="block w-full text-left py-2.5 text-sm font-medium text-neutral-300">Soporte</button>
+                <button onclick="openInfoModal('licencias'); toggleMobileMenu()" data-i18n="footer_licenses" class="block w-full text-left py-2.5 text-sm font-medium text-neutral-300">Licencias</button>
+                <button onclick="openInfoModal('contacto'); toggleMobileMenu()" data-i18n="nav_contact" class="block w-full text-left py-2.5 text-sm font-medium text-gold-light">Contacto</button>
             </div>
         </header>
 
@@ -302,7 +300,7 @@
                             <span data-i18n="pm_badge" class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/30 font-tech text-xs font-bold uppercase tracking-widest text-gold-light">
                                 Disponible • v1.3.0
                             </span>
-                            <span class="font-tech text-xs text-neutral-400 tracking-wider">VST3 / AU / AAX</span>
+                            <span data-i18n="formats_aax_soon" class="font-tech text-xs text-neutral-400 tracking-wider">VST3 / AU / AAX (Próximamente)</span>
                         </div>
 
                         <div class="relative aspect-[16/9] rounded-xl bg-obsidian border border-white/10 mb-6 overflow-hidden group-hover:border-gold/50 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.85)]">
@@ -353,7 +351,7 @@
                             <span data-i18n="uf_badge" class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/40 font-tech text-xs font-bold uppercase tracking-widest text-amber-300">
                                 Próximamente • Preview
                             </span>
-                            <span class="font-tech text-xs text-neutral-400 tracking-wider">VST3 / AU</span>
+                            <span data-i18n="formats_aax_soon" class="font-tech text-xs text-neutral-400 tracking-wider">VST3 / AU / AAX (Próximamente)</span>
                         </div>
 
                         <div class="relative aspect-[16/9] rounded-xl bg-obsidian border border-white/10 mb-6 overflow-hidden group-hover:border-cyan-400/50 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.85)]">
@@ -423,50 +421,46 @@
         </main>
 
         <!-- Pie de Página Minimalista -->
-        <footer class="relative z-20 border-t border-white/10 bg-obsidian/80 backdrop-blur-md py-6 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p class="text-xs sm:text-sm text-neutral-400 tracking-wide text-center sm:text-left">
-                    © 2026 <span class="text-neutral-200 font-semibold">PEACE AUDIO LABS</span> • <span data-i18n="footer_designed" class="text-gold-light font-medium">DISEÑADO POR NACHO PEACE</span>
-                </p>
-
-                <!-- Barra de Iconos Oficiales: Correo, Instagram, YouTube, Apple Music, Spotify y Muso.AI -->
-                <div class="flex items-center justify-center gap-3 sm:gap-3.5" aria-label="Canales Oficiales Nacho Peace">
+        <footer class="relative z-20 border-t border-white/10 bg-obsidian/80 backdrop-blur-md py-7 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-3.5 text-center">
+                <!-- Barra de Iconos Oficiales Centrados -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4" aria-label="Canales Oficiales Nacho Peace">
                     <!-- Correo directo -->
-                    <a href="mailto:nachopeacemusic@gmail.com" title="nachopeacemusic@gmail.com" aria-label="Enviar correo a Nacho Peace" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
-                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="mailto:nachopeacemusic@gmail.com" title="nachopeacemusic@gmail.com" aria-label="Enviar correo a Nacho Peace" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="4" width="20" height="16" rx="3"/>
                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                         </svg>
                     </a>
                     <!-- Instagram -->
-                    <a href="https://www.instagram.com/nachopeace" target="_blank" rel="noopener noreferrer" title="Instagram (@nachopeace)" aria-label="Instagram" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
-                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="https://www.instagram.com/nachopeace" target="_blank" rel="noopener noreferrer" title="Instagram (@nachopeace)" aria-label="Instagram" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
                         </svg>
                     </a>
                     <!-- YouTube -->
-                    <a href="https://youtube.com/playlist?list=PLViKTSJ6d-KLVKhN4YcBQDSCnx8VbOP0z&si=sCk0w6zhSNhQQ3m7" target="_blank" rel="noopener noreferrer" title="YouTube Playlist" aria-label="YouTube" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
-                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                    <a href="https://youtube.com/playlist?list=PLViKTSJ6d-KLVKhN4YcBQDSCnx8VbOP0z&si=sCk0w6zhSNhQQ3m7" target="_blank" rel="noopener noreferrer" title="YouTube Playlist" aria-label="YouTube" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                         </svg>
                     </a>
                     <!-- Apple Music -->
-                    <a href="https://music.apple.com/pa/playlist/nacho-peace-discography/pl.u-leyl0Y6tjlNWAEZ" target="_blank" rel="noopener noreferrer" title="Apple Music Discography" aria-label="Apple Music" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
-                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                    <a href="https://music.apple.com/pa/playlist/nacho-peace-discography/pl.u-leyl0Y6tjlNWAEZ" target="_blank" rel="noopener noreferrer" title="Apple Music Discography" aria-label="Apple Music" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
                         </svg>
                     </a>
                     <!-- Spotify -->
-                    <a href="https://open.spotify.com/playlist/1dBrJtTiDKm5ZXLec3M6um?si=zquhyGNwQ3a2KSo57PC3Lg&pi=egFms3RBTkScI" target="_blank" rel="noopener noreferrer" title="Spotify Discography" aria-label="Spotify" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
-                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                    <a href="https://open.spotify.com/playlist/1dBrJtTiDKm5ZXLec3M6um?si=zquhyGNwQ3a2KSo57PC3Lg&pi=egFms3RBTkScI" target="_blank" rel="noopener noreferrer" title="Spotify Discography" aria-label="Spotify" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
                         </svg>
                     </a>
                     <!-- Muso.AI -->
-                    <a href="https://credits.muso.ai/profile/bfb73389-350a-4cc3-b164-c3de4fb26b3e" target="_blank" rel="noopener noreferrer" title="Muso.AI Verified Credits" aria-label="Muso.AI" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
-                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="https://credits.muso.ai/profile/bfb73389-350a-4cc3-b164-c3de4fb26b3e" target="_blank" rel="noopener noreferrer" title="Muso.AI Verified Credits" aria-label="Muso.AI" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 18V7.5a2 2 0 0 1 3.3-1.5L21.7 18a2 2 0 0 0 3.3-1.5V6"/>
                             <line x1="7.5" y1="12.5" x2="7.5" y2="18"/>
                             <line x1="11.5" y1="15.5" x2="11.5" y2="18"/>
@@ -476,13 +470,10 @@
                     </a>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs text-neutral-400">
-                    <button onclick="openInfoModal('licencias')" data-i18n="footer_licenses" class="hover:text-gold-light transition-colors cursor-pointer">Licencias</button>
-                    <span class="text-neutral-700">•</span>
-                    <button onclick="openInfoModal('soporte')" data-i18n="footer_installers" class="hover:text-gold-light transition-colors cursor-pointer">Instaladores</button>
-                    <span class="text-neutral-700">•</span>
-                    <button onclick="openInfoModal('contacto')" data-i18n="footer_socials" class="hover:text-gold-light transition-colors cursor-pointer">Contacto & Redes</button>
-                </div>
+                <!-- Créditos Centrados Debajo -->
+                <p class="text-xs sm:text-sm text-neutral-400 tracking-wide">
+                    © 2026 <span class="text-neutral-200 font-semibold">PEACE AUDIO LABS</span> • <span data-i18n="footer_designed" class="text-gold-light font-medium">DISEÑADO POR NACHO PEACE</span>
+                </p>
             </div>
         </footer>
     </div>
@@ -681,8 +672,6 @@
 
         const translations = {
             es: {
-                nav_home: 'Inicio',
-                nav_plugins: 'Plugins',
                 nav_support: 'Soporte',
                 nav_contact: 'Contacto',
                 hero_badge: 'Ingeniería de Audio de Precisión y Plugins de Estudio',
@@ -692,14 +681,13 @@
                 pm_desc: 'Analizador profesional de mastering, medición LUFS, vectorscopio estéreo y control de monitoreo.',
                 uf_badge: 'Próximamente • Preview',
                 uf_desc: 'Auto Gain Staging profesional: mismo nivel entra, mismo nivel sale con precisión inteligente.',
+                formats_aax_soon: 'VST3 / AU / AAX (Próximamente)',
                 btn_explore: 'Explorar Plugin',
                 lab_badge: 'Próximamente',
                 lab_desc: 'Organiza stems, detecta BPM y tono, asigna colores y crea tu sesión lista en un clic en tu DAW.',
                 lab_teaser_cta: '+ Ver adelanto',
                 footer_designed: 'DISEÑADO POR NACHO PEACE',
                 footer_licenses: 'Licencias',
-                footer_installers: 'Instaladores',
-                footer_socials: 'Contacto & Redes',
                 sub_back: '← VOLVER A PEACE AUDIO LABS',
                 sub_footer: 'Vista previa de navegación independiente (Opción A) • Peace Audio Labs',
                 modal_close: 'Entendido',
@@ -723,8 +711,6 @@
                 }
             },
             en: {
-                nav_home: 'Home',
-                nav_plugins: 'Plugins',
                 nav_support: 'Support',
                 nav_contact: 'Contact',
                 hero_badge: 'Precision Audio Engineering & Studio Plugins',
@@ -734,14 +720,13 @@
                 pm_desc: 'Professional mastering analyzer, LUFS metering, stereo vectorscope, and monitoring control.',
                 uf_badge: 'Coming Soon • Preview',
                 uf_desc: 'Professional Auto Gain Staging: same level in, same level out with intelligent precision.',
+                formats_aax_soon: 'VST3 / AU / AAX (Coming Soon)',
                 btn_explore: 'Explore Plugin',
                 lab_badge: 'Coming Soon',
                 lab_desc: 'Organize stems, detect BPM & key, auto-color tracks, and build your DAW session in one click.',
                 lab_teaser_cta: '+ Sneak peek',
                 footer_designed: 'DESIGNED BY NACHO PEACE',
                 footer_licenses: 'Licenses',
-                footer_installers: 'Installers',
-                footer_socials: 'Contact & Socials',
                 sub_back: '← BACK TO PEACE AUDIO LABS',
                 sub_footer: 'Independent navigation preview (Option A) • Peace Audio Labs',
                 modal_close: 'Got It',
