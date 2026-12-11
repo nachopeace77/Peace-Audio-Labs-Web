@@ -287,12 +287,12 @@
           </div>
 
           <div class="space-y-3">
-            <a id="dl-win-btn-bottom" href="https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-Windows-Installer.exe" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl gold-btn font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5">
+            <a id="dl-win-btn-bottom" href="https://github.com/nachopeace77/peace-monitor/releases/latest/download/PeaceMonitor-Windows-Installer.exe" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl gold-btn font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5">
               <span>↓</span>
               <span>Descargar para Windows</span>
             </a>
 
-            <a id="dl-mac-btn-bottom" href="https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-macOS-Installer.pkg" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-charcoal hover:bg-surfaceElev border border-gold/35 text-goldLight font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition">
+            <a id="dl-mac-btn-bottom" href="https://github.com/nachopeace77/peace-monitor/releases/latest/download/PeaceMonitor-macOS-Installer.pkg" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-charcoal hover:bg-surfaceElev border border-gold/35 text-goldLight font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition">
               <span>↓</span>
               <span>Descargar para macOS</span>
             </a>
@@ -435,9 +435,9 @@
     const rawCfg = window.PEACE_CONFIG || {};
     const cfg = {
       brand: rawCfg.brand || { name: "Peace Audio Labs", website: "https://www.nachopeace.com" },
-      downloads: rawCfg.downloads || {
-        windows: "https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-Windows-Installer.exe",
-        macos: "https://github.com/nachopeace77/peace-monitor/releases/download/v1.3.0/PeaceMonitor-1.3.0-macOS-Installer.pkg"
+      downloads: {
+        windows: "https://github.com/nachopeace77/peace-monitor/releases/latest/download/PeaceMonitor-Windows-Installer.exe",
+        macos: "https://github.com/nachopeace77/peace-monitor/releases/latest/download/PeaceMonitor-macOS-Installer.pkg"
       },
       media: rawCfg.media || {
         heroImage: "./assets/peace-monitor-ui.png",
