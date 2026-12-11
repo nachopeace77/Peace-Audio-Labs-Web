@@ -426,7 +426,7 @@
                 <!-- Barra de Iconos Oficiales Centrados -->
                 <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4" aria-label="Canales Oficiales Nacho Peace">
                     <!-- Correo directo -->
-                    <a href="mailto:nachopeacemusic@gmail.com" title="nachopeacemusic@gmail.com" aria-label="Enviar correo a Nacho Peace" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nachopeacemusic@gmail.com&su=Peace%20Audio%20Labs" target="_blank" rel="noopener noreferrer" onclick="handleDirectEmail(event)" title="nachopeacemusic@gmail.com" aria-label="Enviar correo a Nacho Peace" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all cursor-pointer">
                         <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="2" y="4" width="20" height="16" rx="3"/>
                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -472,7 +472,7 @@
 
                 <!-- Créditos Centrados Debajo -->
                 <p class="text-xs sm:text-sm text-neutral-400 tracking-wide">
-                    © 2026 <span class="text-neutral-200 font-semibold">PEACE AUDIO LABS</span> • <span data-i18n="footer_designed" class="text-gold-light font-medium">DISEÑADO POR NACHO PEACE</span>
+                    © 2026 <span class="text-neutral-200 font-semibold">PEACE AUDIO LABS</span> • <span class="text-gold-light font-medium"><span data-i18n="footer_designed_prefix">DISEÑADO POR</span> <a href="https://www.nachopeace.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">NACHO PEACE</a></span>
                 </p>
             </div>
         </footer>
@@ -686,7 +686,7 @@
                 lab_badge: 'Próximamente',
                 lab_desc: 'Organiza stems, detecta BPM y tono, asigna colores y crea tu sesión lista en un clic en tu DAW.',
                 lab_teaser_cta: '+ Ver adelanto',
-                footer_designed: 'DISEÑADO POR NACHO PEACE',
+                footer_designed_prefix: 'DISEÑADO POR',
                 footer_licenses: 'Licencias',
                 sub_back: '← VOLVER A PEACE AUDIO LABS',
                 sub_footer: 'Vista previa de navegación independiente (Opción A) • Peace Audio Labs',
@@ -725,7 +725,7 @@
                 lab_badge: 'Coming Soon',
                 lab_desc: 'Organize stems, detect BPM & key, auto-color tracks, and build your DAW session in one click.',
                 lab_teaser_cta: '+ Sneak peek',
-                footer_designed: 'DESIGNED BY NACHO PEACE',
+                footer_designed_prefix: 'DESIGNED BY',
                 footer_licenses: 'Licenses',
                 sub_back: '← BACK TO PEACE AUDIO LABS',
                 sub_footer: 'Independent navigation preview (Option A) • Peace Audio Labs',
@@ -1063,7 +1063,7 @@
             if (type === 'contacto') {
                 return `
                     <div class="space-y-3 text-left">
-                        <a href="mailto:nachopeacemusic@gmail.com" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/40 transition group">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nachopeacemusic@gmail.com&su=Peace%20Audio%20Labs" target="_blank" rel="noopener noreferrer" onclick="handleDirectEmail(event)" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-gold/10 hover:bg-gold/15 border border-gold/40 transition cursor-pointer">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="w-9 h-9 rounded-lg bg-gold/20 text-gold-light flex items-center justify-center shrink-0">
                                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1187,6 +1187,50 @@
         function closeInfoModal() {
             closeSessionFullscreen();
             document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        function showEmailToast(message) {
+            let toast = document.getElementById('email-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'email-toast';
+                toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-xl bg-studio border border-gold/50 text-gold-light text-xs font-medium shadow-[0_10px_30px_rgba(0,0,0,0.85)] transition-opacity duration-300 pointer-events-none text-center max-w-[90vw]';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 3400);
+        }
+
+        function copyEmailAddress() {
+            const email = 'nachopeacemusic@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+
+            showEmailToast(
+                currentLang === 'es'
+                    ? '✓ Correo copiado: nachopeacemusic@gmail.com'
+                    : '✓ Email copied: nachopeacemusic@gmail.com'
+            );
+        }
+
+        function handleDirectEmail(event) {
+            copyEmailAddress();
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isMobile) {
+                if (event) event.preventDefault();
+                window.location.href = 'mailto:nachopeacemusic@gmail.com?subject=Peace%20Audio%20Labs';
+            }
         }
 
         window.addEventListener('resize', resizeCanvas);
