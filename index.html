@@ -112,14 +112,6 @@
             background: radial-gradient(circle at 50% 28%, rgba(212, 175, 55, 0.16) 0%, rgba(148, 163, 184, 0.06) 35%, rgba(8, 8, 10, 1) 78%);
         }
 
-        @keyframes ambientPulse {
-            0%, 100% { opacity: 0.65; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.08); }
-        }
-        .ambient-orb {
-            animation: ambientPulse 7s ease-in-out infinite;
-        }
-
         /* Textura sutil de rejilla acústica */
         .acoustic-grid {
             background-image: 
@@ -191,8 +183,8 @@
                 <nav class="hidden md:flex items-center gap-6 lg:gap-8">
                     <a href="#inicio" onclick="resetToHub(event)" data-i18n="nav_home" class="text-sm font-medium text-gold hover:text-gold-light transition-colors">Inicio</a>
                     <a href="#plugins-grid" data-i18n="nav_plugins" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Plugins</a>
-                    <button onclick="openInfoModal('soporte')" data-i18n="nav_support" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Soporte</button>
-                    <button onclick="openInfoModal('contacto')" data-i18n="nav_contact" class="px-4 py-2 rounded-lg border border-gold/40 text-sm font-medium text-gold-light hover:bg-gold/10 transition-all">Contacto</button>
+                    <button onclick="openInfoModal('soporte')" data-i18n="nav_support" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors cursor-pointer">Soporte</button>
+                    <button onclick="openInfoModal('contacto')" data-i18n="nav_contact" class="px-4 py-2 rounded-lg border border-gold/40 text-sm font-medium text-gold-light hover:bg-gold/10 transition-all cursor-pointer">Contacto</button>
 
                     <!-- Selector Bilingüe ES | EN -->
                     <div class="flex items-center p-1 rounded-xl bg-black/50 border border-white/10 backdrop-blur-md" role="group" aria-label="Language Switcher">
@@ -241,7 +233,7 @@
                 <!-- Badge Superior -->
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-gold/30 mb-6 backdrop-blur-md">
                     <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
-                    <span data-i18n="hero_badge" class="font-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-gold-light font-semibold">Precision Audio Engineering & Studio Plugins</span>
+                    <span data-i18n="hero_badge" class="font-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-gold-light font-semibold">Ingeniería de Audio de Precisión y Plugins de Estudio</span>
                 </div>
 
                 <!-- Monograma Oficial NP + Tipografía PEACE AUDIO LABS -->
@@ -250,11 +242,11 @@
                         <!-- Resplandor trasero -->
                         <div class="absolute -inset-10 bg-gold/20 blur-3xl rounded-full pointer-events-none"></div>
                         
-                        <!-- Logo Oficial NP (Carga directa de Logo Oficial.png con respaldo SVG vectorizado idéntico) -->
+                        <!-- Logo Oficial NP -->
                         <div class="relative w-44 sm:w-56 md:w-64 h-32 sm:h-40 md:h-44 flex items-center justify-center">
                             <img src="Logo Oficial.png" alt="Logo Oficial NP - Peace Audio Labs" class="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)] filter brightness-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             
-                            <!-- Vector SVG de Alta Definición del Monograma NP Oficial (Visible al instante en previsualización) -->
+                            <!-- Vector SVG de Alta Definición del Monograma NP Oficial -->
                             <svg viewBox="0 0 220 160" class="w-full h-full hidden drop-shadow-[0_14px_26px_rgba(0,0,0,0.85)]">
                                 <defs>
                                     <linearGradient id="heroNpGold" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -274,13 +266,9 @@
                                         <stop offset="100%" stop-color="#6b420c"/>
                                     </linearGradient>
                                 </defs>
-                                <!-- Curva Inferior Plateada de la N -->
                                 <path d="M22 155 L42 155 C62 155 75 142 82 122 L92 94 L72 94 L63 120 C59 131 52 135 41 135 L29 135 Z" fill="url(#heroNpSilver)"/>
-                                <!-- Arco Superior Plateado de la P -->
                                 <path d="M90 58 L112 5 L182 5 C208 5 220 20 214 44 C208 68 190 78 164 78 L112 78 L120 58 L162 58 C178 58 189 52 192 41 C195 30 188 25 174 25 L126 25 L112 58 Z" fill="url(#heroNpSilver)"/>
-                                <!-- Detalle Geométrico Bronce en el centro de la P -->
                                 <polygon points="148,32 172,32 164,51 140,51" fill="url(#heroNpBronze)"/>
-                                <!-- Cuerpo Principal Dorado de la N -->
                                 <path d="M4 152 L44 38 C49 24 61 24 69 36 L112 104 C118 113 126 112 130 101 L141 72 L162 72 L146 116 C138 138 116 142 102 121 L62 58 L25 156 Z" fill="url(#heroNpGold)"/>
                             </svg>
                         </div>
@@ -307,11 +295,9 @@
                 
                 <!-- TARJETA 1: PEACE MONITOR (5 columnas en desktop) -->
                 <article class="lg:col-span-5 studio-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
-                    <!-- Luz superior de acento dorado -->
                     <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent opacity-80"></div>
                     
                     <div>
-                        <!-- Encabezado de tarjeta -->
                         <div class="flex items-center justify-between mb-4">
                             <span data-i18n="pm_badge" class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/30 font-tech text-xs font-bold uppercase tracking-widest text-gold-light">
                                 Disponible • v1.3.0
@@ -319,10 +305,8 @@
                             <span class="font-tech text-xs text-neutral-400 tracking-wider">VST3 / AU / AAX</span>
                         </div>
 
-                        <!-- Vista Previa Real de Interfaz: PEACE MONITOR -->
                         <div class="relative aspect-[16/9] rounded-xl bg-obsidian border border-white/10 mb-6 overflow-hidden group-hover:border-gold/50 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.85)]">
                             <img src="peace-monitor-ui.png.png" alt="Peace Monitor UI v1.3.0" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <!-- Respaldo visual de alta fidelidad por si se abre fuera de la carpeta local -->
                             <div class="hidden w-full h-full bg-[#0b0c0e] p-3 flex-col justify-between select-none">
                                 <div class="flex items-center justify-between border-b border-white/10 pb-1.5 text-[9px] font-tech">
                                     <span class="text-gold font-bold tracking-widest">NP PEACE MONITOR</span>
@@ -343,7 +327,6 @@
                             <div class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-xl pointer-events-none"></div>
                         </div>
 
-                        <!-- Título y Descripción -->
                         <h2 class="font-display font-extrabold text-2xl tracking-wide text-white mb-2 flex items-center gap-2">
                             <span>PEACE</span>
                             <span class="text-gold-metallic">MONITOR</span>
@@ -353,7 +336,6 @@
                         </p>
                     </div>
 
-                    <!-- Botón CTA Dorado -->
                     <a href="peace-monitor.html" class="w-full py-3.5 px-5 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
                         <span data-i18n="btn_explore">Explorar Plugin</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -364,22 +346,18 @@
 
                 <!-- TARJETA 2: UNITY FLOW (5 columnas en desktop) -->
                 <article class="lg:col-span-5 studio-card studio-card-unity rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
-                    <!-- Luz superior dual Cian / Turquesa -->
                     <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-400 opacity-85"></div>
                     
                     <div>
-                        <!-- Encabezado de tarjeta -->
                         <div class="flex items-center justify-between mb-4">
-                            <span data-i18n="uf_badge" class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-400/40 font-tech text-xs font-bold uppercase tracking-widest text-cyan-300">
-                                Nuevo Lanzamiento • v2.0.6
+                            <span data-i18n="uf_badge" class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/40 font-tech text-xs font-bold uppercase tracking-widest text-amber-300">
+                                Próximamente • Preview
                             </span>
                             <span class="font-tech text-xs text-neutral-400 tracking-wider">VST3 / AU</span>
                         </div>
 
-                        <!-- Vista Previa Real de Interfaz: UNITY FLOW -->
                         <div class="relative aspect-[16/9] rounded-xl bg-obsidian border border-white/10 mb-6 overflow-hidden group-hover:border-cyan-400/50 transition-all shadow-[0_10px_30px_rgba(0,0,0,0.85)]">
                             <img src="unityflowinerfaceplugins.png" alt="Unity Flow UI v2.0.6" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <!-- Respaldo visual de alta fidelidad por si se abre fuera de la carpeta local -->
                             <div class="hidden w-full h-full bg-[#090d12] p-3 flex-col justify-between select-none">
                                 <div class="flex items-center justify-between border-b border-white/10 pb-1.5 text-[9px] font-tech">
                                     <span class="text-white font-bold tracking-widest">UNITY<span class="text-cyan-400">FLOW</span></span>
@@ -403,17 +381,15 @@
                             <div class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-xl pointer-events-none"></div>
                         </div>
 
-                        <!-- Título y Descripción -->
                         <h2 class="font-display font-extrabold text-2xl tracking-wide text-white mb-2 flex items-center gap-2">
                             <span>UNITY</span>
-                            <span class="bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">FLOW</span>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-400">FLOW</span>
                         </h2>
                         <p data-i18n="uf_desc" class="text-sm text-neutral-300 leading-relaxed mb-6">
                             Auto Gain Staging profesional: mismo nivel entra, mismo nivel sale con precisión inteligente.
                         </p>
                     </div>
 
-                    <!-- Botón CTA Directo a unity-flow.html -->
                     <a href="unity-flow.html" class="w-full py-3.5 px-5 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
                         <span data-i18n="btn_explore">Explorar Plugin</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -422,23 +398,23 @@
                     </a>
                 </article>
 
-                <!-- TARJETA 3: UNITY SESSION PRO (Slot de Expectativa "Próximamente") -->
-                <aside onclick="openInfoModal('unity_session')" class="lg:col-span-2 rounded-2xl border border-dashed border-cyan-400/35 hover:border-cyan-400/75 bg-gradient-to-b from-cyan-500/[0.05] to-white/[0.01] p-5 flex flex-col items-center justify-center text-center relative overflow-hidden cursor-pointer group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,229,255,0.12)]">
-                    <div class="w-11 h-11 rounded-full bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center mb-3 text-cyan-300 group-hover:scale-110 transition-transform">
-                        <svg viewBox="0 0 36 24" class="w-6 h-4">
-                            <path d="M2 12 Q8 2, 14 12 T26 12 T34 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- TARJETA 3: PRÓXIMO LANZAMIENTO — UNITY SESSION PRO (2 columnas en desktop) -->
+                <aside onclick="openInfoModal('unity_session')" class="lg:col-span-2 rounded-2xl border border-dashed border-cyan-400/35 hover:border-cyan-400/75 bg-gradient-to-b from-cyan-500/[0.05] to-white/[0.015] p-5 flex flex-col items-center justify-center text-center relative group cursor-pointer transition-all hover:shadow-[0_12px_35px_rgba(0,229,255,0.12)]">
+                    <div class="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-400/35 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,229,255,0.18)]">
+                        <svg viewBox="0 0 36 24" class="w-6 h-4 text-cyan-300">
+                            <path d="M2 12 Q8 2, 14 12 T26 12 T34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
                         </svg>
                     </div>
-                    <span data-i18n="lab_badge" class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 font-tech text-[11px] font-bold uppercase tracking-widest text-gold-light mb-2.5 animate-pulse">
+                    <span data-i18n="lab_badge" class="font-tech text-[11px] uppercase tracking-[0.2em] text-gold-light border border-gold/30 px-2.5 py-0.5 rounded-full mb-2.5 bg-gold/10">
                         Próximamente
                     </span>
-                    <h3 class="font-display font-extrabold text-sm text-white tracking-wide leading-tight mb-2">
-                        UNITY SESSION <span class="bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">PRO</span>
+                    <h3 class="font-display font-extrabold text-sm tracking-wide text-white uppercase leading-snug mb-1.5">
+                        UNITY SESSION <span class="text-cyan-300">PRO</span>
                     </h3>
                     <p data-i18n="lab_desc" class="text-[11px] text-neutral-400 leading-relaxed">
                         Organiza stems, detecta BPM y tono, asigna colores y crea tu sesión lista en un clic en tu DAW.
                     </p>
-                    <span data-i18n="lab_teaser_cta" class="mt-3 font-tech text-[10px] uppercase tracking-[0.2em] text-cyan-300/80 group-hover:text-cyan-300">
+                    <span data-i18n="lab_teaser_cta" class="mt-3 font-tech text-[11px] font-bold uppercase tracking-widest text-cyan-300 group-hover:text-white transition-colors">
                         + Ver adelanto
                     </span>
                 </aside>
@@ -446,18 +422,66 @@
             </div>
         </main>
 
-        <!-- Footer Minimalista -->
-        <footer class="relative z-10 border-t border-white/10 bg-obsidian/80 backdrop-blur-md">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p class="text-xs sm:text-sm text-neutral-400 tracking-wide">
+        <!-- Pie de Página Minimalista -->
+        <footer class="relative z-20 border-t border-white/10 bg-obsidian/80 backdrop-blur-md py-6 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs sm:text-sm text-neutral-400 tracking-wide text-center sm:text-left">
                     © 2026 <span class="text-neutral-200 font-semibold">PEACE AUDIO LABS</span> • <span data-i18n="footer_designed" class="text-gold-light font-medium">DISEÑADO POR NACHO PEACE</span>
                 </p>
-                <div class="flex items-center gap-5 text-xs text-neutral-400">
-                    <button onclick="openInfoModal('licencias')" data-i18n="footer_licenses" class="hover:text-gold-light transition-colors">Licencias</button>
+
+                <!-- Barra de Iconos Oficiales: Correo, Instagram, YouTube, Apple Music, Spotify y Muso.AI -->
+                <div class="flex items-center justify-center gap-3 sm:gap-3.5" aria-label="Canales Oficiales Nacho Peace">
+                    <!-- Correo directo -->
+                    <a href="mailto:nachopeacemusic@gmail.com" title="nachopeacemusic@gmail.com" aria-label="Enviar correo a Nacho Peace" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="3"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/nachopeace" target="_blank" rel="noopener noreferrer" title="Instagram (@nachopeace)" aria-label="Instagram" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="https://youtube.com/playlist?list=PLViKTSJ6d-KLVKhN4YcBQDSCnx8VbOP0z&si=sCk0w6zhSNhQQ3m7" target="_blank" rel="noopener noreferrer" title="YouTube Playlist" aria-label="YouTube" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <!-- Apple Music -->
+                    <a href="https://music.apple.com/pa/playlist/nacho-peace-discography/pl.u-leyl0Y6tjlNWAEZ" target="_blank" rel="noopener noreferrer" title="Apple Music Discography" aria-label="Apple Music" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+                        </svg>
+                    </a>
+                    <!-- Spotify -->
+                    <a href="https://open.spotify.com/playlist/1dBrJtTiDKm5ZXLec3M6um?si=zquhyGNwQ3a2KSo57PC3Lg&pi=egFms3RBTkScI" target="_blank" rel="noopener noreferrer" title="Spotify Discography" aria-label="Spotify" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                        </svg>
+                    </a>
+                    <!-- Muso.AI -->
+                    <a href="https://credits.muso.ai/profile/bfb73389-350a-4cc3-b164-c3de4fb26b3e" target="_blank" rel="noopener noreferrer" title="Muso.AI Verified Credits" aria-label="Muso.AI" class="p-2 rounded-lg text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
+                        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 18V7.5a2 2 0 0 1 3.3-1.5L21.7 18a2 2 0 0 0 3.3-1.5V6"/>
+                            <line x1="7.5" y1="12.5" x2="7.5" y2="18"/>
+                            <line x1="11.5" y1="15.5" x2="11.5" y2="18"/>
+                            <line x1="16.5" y1="6" x2="16.5" y2="8.5"/>
+                            <line x1="20.5" y1="6" x2="20.5" y2="11.5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs text-neutral-400">
+                    <button onclick="openInfoModal('licencias')" data-i18n="footer_licenses" class="hover:text-gold-light transition-colors cursor-pointer">Licencias</button>
                     <span class="text-neutral-700">•</span>
-                    <button onclick="openInfoModal('soporte')" data-i18n="footer_installers" class="hover:text-gold-light transition-colors">Instaladores</button>
+                    <button onclick="openInfoModal('soporte')" data-i18n="footer_installers" class="hover:text-gold-light transition-colors cursor-pointer">Instaladores</button>
                     <span class="text-neutral-700">•</span>
-                    <button onclick="openInfoModal('contacto')" class="hover:text-gold-light transition-colors">YouTube / Instagram</button>
+                    <button onclick="openInfoModal('contacto')" data-i18n="footer_socials" class="hover:text-gold-light transition-colors cursor-pointer">Contacto & Redes</button>
                 </div>
             </div>
         </footer>
@@ -465,10 +489,8 @@
 
     <!-- =====================================================================
          VISTA 2: SIMULACIÓN DE SUBPÁGINA DEDICADA (ARQUITECTURA OPCIÓN A)
-         Permite probar visualmente cómo salta de Peace Audio Labs a cada plugin
          ===================================================================== -->
     <div id="plugin-dedicated-view" class="hidden min-h-screen flex-col justify-between bg-obsidian view-transition">
-        <!-- Barra Superior de Retorno al Hub -->
         <div class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/90 backdrop-blur-xl px-4 sm:px-8 h-16 flex items-center justify-between">
             <button onclick="backToHub()" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-white/5 hover:bg-gold/15 border border-white/15 hover:border-gold/50 text-sm font-medium text-neutral-200 hover:text-gold-light transition-all cursor-pointer">
                 <span data-i18n="sub_back">← VOLVER A PEACE AUDIO LABS</span>
@@ -481,10 +503,7 @@
             </div>
         </div>
 
-        <!-- Contenido Dinámico de la Subpágina Seleccionada -->
-        <div id="dedicated-content" class="flex-grow flex items-center justify-center p-6 sm:p-12">
-            <!-- Se rellena dinámicamente según el plugin elegido -->
-        </div>
+        <div id="dedicated-content" class="flex-grow flex items-center justify-center p-6 sm:p-12"></div>
 
         <footer data-i18n="sub_footer" class="border-t border-white/10 py-5 px-6 text-center text-xs text-neutral-500">
             Vista previa de navegación independiente (Opción A) • Peace Audio Labs
@@ -494,12 +513,9 @@
     <!-- =====================================================================
          MODAL INFORMATIVO (Sin alert() nativos)
          ===================================================================== -->
-    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div id="info-modal-card" class="studio-card max-w-md w-full rounded-2xl p-6 relative transition-all">
-            <button onclick="closeInfoModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-1 z-10 cursor-pointer">
-    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div id="info-modal-card" class="studio-card max-w-3xl w-full rounded-2xl p-5 sm:p-6 relative transition-all my-auto">
-            <button onclick="closeInfoModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-1 z-10 cursor-pointer">
+    <div id="info-modal" onclick="if(event.target === this) closeInfoModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div id="info-modal-card" class="studio-card max-w-xl w-full rounded-2xl p-5 sm:p-6 relative transition-all my-auto">
+            <button onclick="closeInfoModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 z-10 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
@@ -521,7 +537,7 @@
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                     >
                     
-                    <!-- Respaldo visual de alta definición de Unity Session Pro para vista previa inmediata -->
+                    <!-- Respaldo visual de alta definición de Unity Session Pro -->
                     <div onclick="openSessionFullscreen()" class="hidden w-full p-4 sm:p-5 bg-[#070c12] text-left select-none cursor-zoom-in hover:bg-[#091018] transition-colors">
                         <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
                             <div class="flex items-center gap-2">
@@ -573,16 +589,16 @@
                     </div>
                 </div>
             </div>
-
-            <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-gold-light mb-1.5">Título</h3>
+            <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-gold-light mb-2 pr-8">Título</h3>
             <p id="modal-body" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-4">Contenido</p>
-            <button onclick="closeInfoModal()" data-i18n="modal_close" class="w-full py-2.5 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
+            <div id="modal-rich-content" class="hidden mb-5"></div>
+            <button onclick="closeInfoModal()" data-i18n="modal_close" class="w-full py-3 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
                 Entendido
             </button>
         </div>
     </div>
 
-    <!-- Visor Ampliado Independiente para Unity Session Pro (Fuera del recuadro) -->
+    <!-- Visor Ampliado Independiente para Unity Session Pro -->
     <div id="session-fullscreen-modal" onclick="closeSessionFullscreen(event)" class="hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-auto">
         <div class="max-w-6xl w-full rounded-2xl bg-[#090d13] border border-cyan-400/45 p-3 sm:p-6 shadow-[0_25px_90px_rgba(0,0,0,0.95)] my-auto">
             <div class="flex items-center justify-between gap-2 pb-3 mb-3 sm:mb-4 border-b border-white/10">
@@ -660,7 +676,6 @@
          SCRIPTS: MOTOR DE ONDAS DE ESPECTRO, PARTÍCULAS PARALLAX, I18N Y NAVEGACIÓN
          ===================================================================== -->
     <script>
-        // 0. Diccionario Bilingüe Completo (ES | EN)
         let currentLang = 'es';
         let activePluginId = null;
 
@@ -675,7 +690,7 @@
                 hero_desc: 'Herramientas de precisión diseñadas para productores e ingenieros de mezcla y mastering.',
                 pm_badge: 'Disponible • v1.3.0',
                 pm_desc: 'Analizador profesional de mastering, medición LUFS, vectorscopio estéreo y control de monitoreo.',
-                uf_badge: 'Nuevo Lanzamiento • v2.0.6',
+                uf_badge: 'Próximamente • Preview',
                 uf_desc: 'Auto Gain Staging profesional: mismo nivel entra, mismo nivel sale con precisión inteligente.',
                 btn_explore: 'Explorar Plugin',
                 lab_badge: 'Próximamente',
@@ -684,13 +699,10 @@
                 footer_designed: 'DISEÑADO POR NACHO PEACE',
                 footer_licenses: 'Licencias',
                 footer_installers: 'Instaladores',
+                footer_socials: 'Contacto & Redes',
                 sub_back: '← VOLVER A PEACE AUDIO LABS',
                 sub_footer: 'Vista previa de navegación independiente (Opción A) • Peace Audio Labs',
                 modal_close: 'Entendido',
-                pm_sub_badge: 'Subpágina Independiente • Entorno Dorado/Carbón',
-                pm_sub_desc: 'Aquí se carga completamente la página independiente de <strong>Peace Monitor</strong> que ya tenemos lista, conservando su propia estética, manuales, demos de audio e instaladores sin mezclarse con otros plugins.',
-                uf_sub_badge: 'Subpágina Independiente • Entorno Cian/Oro',
-                uf_sub_desc: 'Este es el espacio dedicado exclusivamente para <strong>Unity Flow</strong>. En el siguiente paso diseñaremos esta sección con su paleta de colores propia, tus imágenes del ZIP e instaladores.',
                 modals: {
                     unity_session: {
                         title: 'PRÓXIMAMENTE — Unity Session Pro',
@@ -698,15 +710,15 @@
                     },
                     soporte: {
                         title: 'Centro de Soporte e Instaladores',
-                        body: 'Aquí tus usuarios podrán acceder a guías de instalación rápida para Windows (VST3/AAX) y macOS (AU/VST3/AAX), así como resolución de dudas técnicas.'
+                        body: 'Descarga directa de los instaladores oficiales y rutas recomendadas para que tu DAW reconozca los plugins de Peace Audio Labs de inmediato.'
                     },
                     contacto: {
-                        title: 'Contacto Directo — Peace Audio Labs',
-                        body: 'Formulario de contacto profesional y enlaces directos a los canales oficiales de Nacho Peace para soporte técnico y colaboraciones.'
+                        title: 'Contacto Directo y Redes Oficiales',
+                        body: 'Conecta directamente con Nacho Peace por correo electrónico o explora su discografía, créditos verificados y actualizaciones de estudio.'
                     },
                     licencias: {
-                        title: 'Acuerdos de Licencia',
-                        body: 'Información transparente sobre activación en múltiples equipos de estudio y políticas de actualización gratuita para usuarios registrados.'
+                        title: 'Acuerdos de Licencia — Freeware Oficial',
+                        body: 'Información transparente sobre el uso gratuito y derechos de distribución de los plugins desarrollados por Peace Audio Labs.'
                     }
                 }
             },
@@ -720,7 +732,7 @@
                 hero_desc: 'Precision tools engineered for mixing and mastering producers and audio engineers.',
                 pm_badge: 'Available • v1.3.0',
                 pm_desc: 'Professional mastering analyzer, LUFS metering, stereo vectorscope, and monitoring control.',
-                uf_badge: 'New Release • v2.0.6',
+                uf_badge: 'Coming Soon • Preview',
                 uf_desc: 'Professional Auto Gain Staging: same level in, same level out with intelligent precision.',
                 btn_explore: 'Explore Plugin',
                 lab_badge: 'Coming Soon',
@@ -729,13 +741,10 @@
                 footer_designed: 'DESIGNED BY NACHO PEACE',
                 footer_licenses: 'Licenses',
                 footer_installers: 'Installers',
+                footer_socials: 'Contact & Socials',
                 sub_back: '← BACK TO PEACE AUDIO LABS',
                 sub_footer: 'Independent navigation preview (Option A) • Peace Audio Labs',
                 modal_close: 'Got It',
-                pm_sub_badge: 'Independent Subpage • Gold/Carbon Environment',
-                pm_sub_desc: 'This loads the standalone <strong>Peace Monitor</strong> page we already finalized, preserving its dedicated aesthetics, manuals, audio demos, and installers without mixing with other plugins.',
-                uf_sub_badge: 'Independent Subpage • Cyan/Gold Environment',
-                uf_sub_desc: 'This space is dedicated exclusively to <strong>Unity Flow</strong>. In the next step, we will design this section with its own color palette, your ZIP images, and installers.',
                 modals: {
                     unity_session: {
                         title: 'COMING SOON — Unity Session Pro',
@@ -743,15 +752,15 @@
                     },
                     soporte: {
                         title: 'Support & Installers Center',
-                        body: 'Here your users can access quick installation guides for Windows (VST3/AAX) and macOS (AU/VST3/AAX), along with technical troubleshooting.'
+                        body: 'Direct download of official installers and recommended plugin paths so your DAW detects Peace Audio Labs tools right away.'
                     },
                     contacto: {
-                        title: 'Direct Contact — Peace Audio Labs',
-                        body: 'Professional contact form and direct links to Nacho Peace’s official channels for technical support and collaborations.'
+                        title: 'Direct Contact & Official Channels',
+                        body: 'Reach out directly to Nacho Peace via email or explore his discography, verified credits, and studio updates.'
                     },
                     licencias: {
-                        title: 'License Agreements',
-                        body: 'Transparent information regarding multi-studio machine activations and free update policies for registered users.'
+                        title: 'License Agreements — Official Freeware',
+                        body: 'Transparent information regarding free usage and distribution rights for plugins developed by Peace Audio Labs.'
                     }
                 }
             }
@@ -761,7 +770,6 @@
             currentLang = lang;
             document.documentElement.lang = lang;
 
-            // Actualizar estado visual de los botones ES | EN (Desktop y Móvil)
             ['es', 'en'].forEach(code => {
                 const deskBtn = document.getElementById(`btn-lang-${code}`);
                 const mobBtn = document.getElementById(`btn-lang-${code}-mobile`);
@@ -778,7 +786,6 @@
                 }
             });
 
-            // Traducir todos los elementos estáticos con data-i18n con transición suave
             const dict = translations[lang];
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -790,19 +797,13 @@
                     }, 110);
                 }
             });
-
-            // Si la subpágina simulada está abierta, actualizar su contenido dinámicamente
-            if (activePluginId) {
-                renderDedicatedContent(activePluginId);
-            }
         }
 
-        // 1. Canvas Avanzado: Múltiples Ondas de Espectro, Barras Armónicas y Partículas Parallax
+        // Canvas de Ondas Sonoras y Partículas
         const canvas = document.getElementById('studioCanvas');
         const ctx = canvas.getContext('2d');
         let width = window.innerWidth || 1280;
         let height = window.innerHeight || 800;
-        let animationFrameId;
         let phase = 0;
         let particles = [];
         let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
@@ -817,17 +818,16 @@
                 this.size = Math.random() * 2.2 + 0.5;
                 this.speedY = Math.random() * 0.45 + 0.12;
                 this.speedX = (Math.random() - 0.5) * 0.25;
-                this.depth = Math.random() * 0.8 + 0.2; // Factor parallax
+                this.depth = Math.random() * 0.8 + 0.2;
                 this.alpha = Math.random() * 0.65 + 0.15;
                 this.twinkleSpeed = Math.random() * 0.03 + 0.01;
                 this.twinklePhase = Math.random() * Math.PI * 2;
-                this.isGold = Math.random() > 0.35; // 65% doradas, 35% plateadas
+                this.isGold = Math.random() > 0.35;
             }
             update() {
                 this.y -= this.speedY;
                 this.x += this.speedX;
                 this.twinklePhase += this.twinkleSpeed;
-
                 if (this.y < -10 || this.x < -10 || this.x > width + 10) {
                     this.reset(false);
                 }
@@ -839,10 +839,7 @@
 
                 ctx.save();
                 ctx.beginPath();
-                const drawX = this.x + parallaxX;
-                const drawY = this.y + parallaxY;
-
-                ctx.arc(drawX, drawY, this.size, 0, Math.PI * 2);
+                ctx.arc(this.x + parallaxX, this.y + parallaxY, this.size, 0, Math.PI * 2);
                 if (this.isGold) {
                     ctx.fillStyle = `rgba(245, 208, 97, ${currentAlpha})`;
                     ctx.shadowColor = 'rgba(212, 175, 55, 0.8)';
@@ -883,7 +880,6 @@
 
         function drawSpectrumBars(centerY) {
             if (!Number.isFinite(width) || !Number.isFinite(centerY) || width <= 0) return;
-
             const barCount = Math.floor(width / 18);
             if (barCount <= 0) return;
             const startX = (width - barCount * 18) / 2;
@@ -913,22 +909,18 @@
         function drawStudioWaves() {
             if (!width || !height || width <= 0 || height <= 0) {
                 resizeCanvas();
-                animationFrameId = requestAnimationFrame(drawStudioWaves);
+                requestAnimationFrame(drawStudioWaves);
                 return;
             }
 
             ctx.clearRect(0, 0, width, height);
 
-            // Suavizado del movimiento del cursor para parallax fluido
             mouse.x += (mouse.targetX - mouse.x) * 0.05;
             mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
             const centerY = height * 0.34 + mouse.y * 18;
-
-            // 1. Barras sutiles de analizador de espectro simétrico
             drawSpectrumBars(centerY);
 
-            // 2. Múltiples capas de ondas armónicas en oro y plata
             const waves = [
                 { amplitude: 54, frequency: 0.0035, speed: 0.022, color: 'rgba(245, 208, 97, 0.38)', lineWidth: 2.2, glow: 14 },
                 { amplitude: 36, frequency: 0.0062, speed: -0.028, color: 'rgba(226, 232, 240, 0.22)', lineWidth: 1.5, glow: 8 },
@@ -937,23 +929,20 @@
                 { amplitude: 44, frequency: 0.0048, speed: -0.019, color: 'rgba(148, 163, 184, 0.14)', lineWidth: 1.6, glow: 0 }
             ];
 
-            waves.forEach((wave, index) => {
+            waves.forEach((w, idx) => {
                 ctx.save();
                 ctx.beginPath();
-                ctx.strokeStyle = wave.color;
-                ctx.lineWidth = wave.lineWidth;
-                if (wave.glow > 0) {
+                ctx.lineWidth = w.lineWidth;
+                ctx.strokeStyle = w.color;
+                if (w.glow > 0) {
                     ctx.shadowColor = 'rgba(212, 175, 55, 0.45)';
-                    ctx.shadowBlur = wave.glow;
+                    ctx.shadowBlur = w.glow;
                 }
 
-                for (let x = 0; x <= width; x += 3) {
-                    const normalizedX = (x / width) * 2 - 1;
-                    const envelope = Math.max(0, 1 - Math.pow(normalizedX, 2));
-                    const harmonic = Math.sin(x * wave.frequency + phase * (index * 0.35 + 0.8)) *
-                                     Math.cos(x * (wave.frequency * 0.45) - phase * 0.5);
-                    const y = centerY + harmonic * wave.amplitude * envelope;
-
+                for (let x = 0; x <= width; x += 6) {
+                    const normX = (x / width) * 2 - 1;
+                    const taper = Math.max(0, 1 - Math.pow(normX, 4));
+                    const y = centerY + Math.sin(x * w.frequency + phase * (idx + 1) * 0.35 + w.speed * 40) * w.amplitude * taper;
                     if (x === 0) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
                 }
@@ -961,151 +950,214 @@
                 ctx.restore();
             });
 
-            // 3. Partículas luminosas flotantes con profundidad
             particles.forEach(p => {
                 p.update();
                 p.draw();
             });
 
-            phase += 0.028;
-            animationFrameId = requestAnimationFrame(drawStudioWaves);
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-        window.onload = function () {
-            resizeCanvas();
-            drawStudioWaves();
-        };
-
-        // 2. Navegación Simulada (Arquitectura Opción A: Hub -> Página Dedicada)
-        const hubView = document.getElementById('hub-view');
-        const dedicatedView = document.getElementById('plugin-dedicated-view');
-        const dedicatedContent = document.getElementById('dedicated-content');
-        const urlBadge = document.getElementById('simulated-url-badge');
-
-        function renderDedicatedContent(pluginId) {
-            const dict = translations[currentLang];
-            if (pluginId === 'peace-monitor') {
-                urlBadge.textContent = 'peaceaudiolabs.com/peace-monitor.html';
-                dedicatedContent.innerHTML = `
-                    <div class="max-w-4xl w-full studio-card rounded-3xl p-6 sm:p-10 text-center border-gold/50">
-                        <span class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 font-tech text-xs uppercase tracking-widest text-gold-light">
-                            ${dict.pm_sub_badge}
-                        </span>
-                        <h2 class="font-display font-black text-3xl sm:text-5xl text-white mt-5 mb-4">
-                            PEACE <span class="text-gold-metallic">MONITOR</span>
-                        </h2>
-                        <div class="max-w-2xl mx-auto mb-6 rounded-2xl overflow-hidden border border-gold/30 shadow-2xl">
-                            <img src="peace-monitor-ui.png.png" alt="Peace Monitor UI" class="w-full h-auto" onerror="this.parentElement.style.display='none'">
-                        </div>
-                        <p class="text-neutral-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-                            ${dict.pm_sub_desc}
-                        </p>
-                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <button onclick="backToHub()" class="px-6 py-3 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
-                                ${dict.sub_back}
-                            </button>
-                        </div>
-                    </div>
-                `;
-            } else if (pluginId === 'unity-flow') {
-                urlBadge.textContent = 'peaceaudiolabs.com/unity-flow.html';
-                dedicatedContent.innerHTML = `
-                    <div class="max-w-4xl w-full studio-card studio-card-unity rounded-3xl p-6 sm:p-10 text-center border-cyan-400/50">
-                        <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 font-tech text-xs uppercase tracking-widest text-cyan-300">
-                            ${dict.uf_sub_badge}
-                        </span>
-                        <h2 class="font-display font-black text-3xl sm:text-5xl text-white mt-5 mb-4">
-                            UNITY <span class="bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">FLOW</span>
-                        </h2>
-                        <div class="max-w-2xl mx-auto mb-6 rounded-2xl overflow-hidden border border-cyan-400/30 shadow-2xl">
-                            <img src="unityflowinerfaceplugins.png" alt="Unity Flow UI" class="w-full h-auto" onerror="this.parentElement.style.display='none'">
-                        </div>
-                        <p class="text-neutral-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-                            ${dict.uf_sub_desc}
-                        </p>
-                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <button onclick="backToHub()" class="px-6 py-3 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
-                                ${dict.sub_back}
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        function navigateToPlugin(pluginId) {
-            activePluginId = pluginId;
-            hubView.style.opacity = '0';
-            setTimeout(() => {
-                hubView.classList.add('hidden');
-                dedicatedView.classList.remove('hidden');
-                dedicatedView.classList.add('flex');
-                
-                renderDedicatedContent(pluginId);
-
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                requestAnimationFrame(() => {
-                    dedicatedView.style.opacity = '1';
-                });
-            }, 250);
-        }
-
-        function backToHub() {
-            activePluginId = null;
-            dedicatedView.style.opacity = '0';
-            setTimeout(() => {
-                dedicatedView.classList.add('hidden');
-                dedicatedView.classList.remove('flex');
-                hubView.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                requestAnimationFrame(() => {
-                    hubView.style.opacity = '1';
-                });
-            }, 250);
-        }
-
-        function resetToHub(e) {
-            if (e) e.preventDefault();
-            if (activePluginId) {
-                backToHub();
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            phase += 0.025;
+            requestAnimationFrame(drawStudioWaves);
         }
 
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            if (menu) {
-                menu.classList.toggle('hidden');
-            }
+            menu?.classList.toggle('hidden');
         }
 
-        function openSessionFullscreen(src) {
-            const modal = document.getElementById('session-fullscreen-modal');
-            const img = document.getElementById('session-fullscreen-img');
-            const fallback = document.getElementById('session-fullscreen-fallback');
-            if (!modal) return;
+        function resetToHub(event) {
+            if (event) event.preventDefault();
+            activePluginId = null;
+            document.getElementById('plugin-dedicated-view')?.classList.add('hidden');
+            document.getElementById('hub-view')?.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-            if (img) {
-                img.classList.remove('hidden');
-                if (src) img.src = src;
-            }
-            if (fallback) {
-                fallback.classList.add('hidden');
-            }
+        function backToHub() {
+            resetToHub();
+        }
 
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+        function openSessionFullscreen(imgSrc) {
+            const fsModal = document.getElementById('session-fullscreen-modal');
+            const fsImg = document.getElementById('session-fullscreen-img');
+            const fsFallback = document.getElementById('session-fullscreen-fallback');
+            if (!fsModal) return;
+
+            if (fsImg) {
+                fsImg.classList.remove('hidden');
+                if (imgSrc) fsImg.src = imgSrc;
+            }
+            if (fsFallback) fsFallback.classList.add('hidden');
+
+            fsModal.classList.remove('hidden');
+            fsModal.classList.add('flex');
         }
 
         function closeSessionFullscreen(event) {
-            const modal = document.getElementById('session-fullscreen-modal');
-            if (!modal) return;
-            if (!event || event.target === modal || event.target.closest('button') || event.target.closest('img') || event.target.closest('#session-fullscreen-fallback')) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+            const fsModal = document.getElementById('session-fullscreen-modal');
+            if (!fsModal) return;
+            if (!event || event.target === fsModal || event.target.closest('button') || event.target.id === 'session-fullscreen-img' || event.target.closest('#session-fullscreen-fallback')) {
+                fsModal.classList.add('hidden');
+                fsModal.classList.remove('flex');
             }
+        }
+
+        function buildRichModalHTML(type) {
+            const isEs = currentLang === 'es';
+            if (type === 'soporte') {
+                return `
+                    <div class="space-y-4 text-left">
+                        <div class="rounded-xl bg-white/[0.03] border border-gold/25 p-4">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-display font-bold text-sm text-white">PEACE <span class="text-gold-light">MONITOR</span> v1.3.0</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 font-tech text-[11px] font-bold uppercase text-emerald-300">
+                                    ${isEs ? 'Disponible' : 'Available'}
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <a href="https://github.com/nachopeace77/peace-monitor/releases/latest/download/PeaceMonitor-Windows-Installer.exe" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl btn-gold-metallic text-obsidian font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                                    <span>↓</span>
+                                    <span>Windows (.exe)</span>
+                                </a>
+                                <a href="https://github.com/nachopeace77/peace-monitor/releases/latest/download/PeaceMonitor-macOS-Installer.pkg" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-white/[0.06] hover:bg-gold/15 border border-gold/35 text-gold-light font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition">
+                                    <span>↓</span>
+                                    <span>macOS (.pkg)</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white/[0.03] border border-cyan-400/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="font-display font-bold text-sm text-white">UNITY <span class="text-cyan-300">FLOW</span></div>
+                                <p class="text-xs text-neutral-400 mt-0.5">${isEs ? 'En etapa final de calibración antes del lanzamiento.' : 'In final calibration stage prior to release.'}</p>
+                            </div>
+                            <a href="unity-flow.html" class="shrink-0 px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 font-tech text-xs font-bold uppercase tracking-wider text-amber-300 text-center transition">
+                                ${isEs ? 'Próximamente →' : 'Coming Soon →'}
+                            </a>
+                        </div>
+
+                        <div class="rounded-xl bg-black/50 border border-white/10 p-3.5 space-y-2 text-xs">
+                            <div class="font-tech font-bold uppercase tracking-wider text-gold-light">${isEs ? 'Rutas de Instalación Estándar (VST3 / AU)' : 'Standard Plugin Paths (VST3 / AU)'}</div>
+                            <div class="text-neutral-300"><span class="text-neutral-400">Windows:</span> <code class="text-[11px] text-neutral-200 break-all">C:\\Program Files\\Common Files\\VST3</code></div>
+                            <div class="text-neutral-300"><span class="text-neutral-400">macOS:</span> <code class="text-[11px] text-neutral-200 break-all">/Library/Audio/Plug-Ins/VST3</code> · <code class="text-[11px] text-neutral-200">/Components</code></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (type === 'licencias') {
+                return `
+                    <div class="space-y-3.5 text-left text-xs sm:text-sm">
+                        <div class="rounded-xl bg-white/[0.03] border border-gold/25 p-4 space-y-2">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 font-tech text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                                FREEWARE · 100% GRATUITO
+                            </div>
+                            <h4 class="font-display font-bold text-white text-sm pt-1">
+                                ${isEs ? 'Tipo de Licencia' : 'License Type'}
+                            </h4>
+                            <p class="text-neutral-300 leading-relaxed text-xs sm:text-[13px]">
+                                ${isEs
+                                    ? 'Software de estudio desarrollado por <strong>Nacho Peace (Peace Audio Labs)</strong> — uso libre y perpetuo en tus estaciones de trabajo (Windows y macOS) para producciones comerciales y personales, sin dongles físicos ni suscripciones.'
+                                    : 'Studio software developed by <strong>Nacho Peace (Peace Audio Labs)</strong> — free and perpetual use across your studio workstations (Windows and macOS) for commercial and personal productions, with no physical dongles or subscriptions.'}
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-white/[0.03] border border-white/10 p-4 space-y-1.5">
+                            <h4 class="font-display font-bold text-gold-light text-sm">
+                                ${isEs ? 'Restricciones Básicas' : 'Basic Restrictions'}
+                            </h4>
+                            <p class="text-neutral-300 leading-relaxed text-xs sm:text-[13px]">
+                                ${isEs
+                                    ? 'Prohibida la reventa o redistribución de los instaladores fuera de <strong>peacemusiclabs.com</strong> / <strong>nachopeace.com</strong>.'
+                                    : 'Resale or redistribution of the installers outside <strong>peacemusiclabs.com</strong> / <strong>nachopeace.com</strong> is strictly prohibited.'}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (type === 'contacto') {
+                return `
+                    <div class="space-y-3 text-left">
+                        <a href="mailto:nachopeacemusic@gmail.com" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/40 transition group">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-lg bg-gold/20 text-gold-light flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-display font-bold text-xs text-white">${isEs ? 'Enviar Correo Directo' : 'Send Direct Email'}</div>
+                                    <div class="text-xs text-gold-light truncate">nachopeacemusic@gmail.com</div>
+                                </div>
+                            </div>
+                            <span class="font-tech text-xs font-bold uppercase tracking-wider text-gold-light shrink-0">↗</span>
+                        </a>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <a href="https://www.instagram.com/nachopeace" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-gold/40 transition">
+                                <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
+                                <div class="min-w-0">
+                                    <div class="font-display font-bold text-xs text-white">Instagram</div>
+                                    <div class="text-[11px] text-neutral-400 truncate">@nachopeace</div>
+                                </div>
+                            </a>
+
+                            <a href="https://youtube.com/playlist?list=PLViKTSJ6d-KLVKhN4YcBQDSCnx8VbOP0z&si=sCk0w6zhSNhQQ3m7" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-gold/40 transition">
+                                <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                                <div class="min-w-0">
+                                    <div class="font-display font-bold text-xs text-white">YouTube</div>
+                                    <div class="text-[11px] text-neutral-400 truncate">Playlist & Studio</div>
+                                </div>
+                            </a>
+
+                            <a href="https://music.apple.com/pa/playlist/nacho-peace-discography/pl.u-leyl0Y6tjlNWAEZ" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-gold/40 transition">
+                                <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+                                </svg>
+                                <div class="min-w-0">
+                                    <div class="font-display font-bold text-xs text-white">Apple Music</div>
+                                    <div class="text-[11px] text-neutral-400 truncate">Discography</div>
+                                </div>
+                            </a>
+
+                            <a href="https://open.spotify.com/playlist/1dBrJtTiDKm5ZXLec3M6um?si=zquhyGNwQ3a2KSo57PC3Lg&pi=egFms3RBTkScI" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-gold/40 transition">
+                                <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                                </svg>
+                                <div class="min-w-0">
+                                    <div class="font-display font-bold text-xs text-white">Spotify</div>
+                                    <div class="text-[11px] text-neutral-400 truncate">Discography</div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <a href="https://credits.muso.ai/profile/bfb73389-350a-4cc3-b164-c3de4fb26b3e" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-gold/40 transition">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 18V7.5a2 2 0 0 1 3.3-1.5L21.7 18a2 2 0 0 0 3.3-1.5V6"/>
+                                    <line x1="7.5" y1="12.5" x2="7.5" y2="18"/>
+                                    <line x1="11.5" y1="15.5" x2="11.5" y2="18"/>
+                                    <line x1="16.5" y1="6" x2="16.5" y2="8.5"/>
+                                    <line x1="20.5" y1="6" x2="20.5" y2="11.5"/>
+                                </svg>
+                                <div class="min-w-0">
+                                    <div class="font-display font-bold text-xs text-white">Muso.AI</div>
+                                    <div class="text-[11px] text-neutral-400 truncate">${isEs ? 'Créditos verificados en la industria musical' : 'Verified music industry credits'}</div>
+                                </div>
+                            </div>
+                            <span class="font-tech text-xs font-bold uppercase tracking-wider text-neutral-300 shrink-0">↗</span>
+                        </a>
+                    </div>
+                `;
+            }
+            return '';
         }
 
         function openInfoModal(type) {
@@ -1114,16 +1166,17 @@
             const previewWrap = document.getElementById('modal-preview-wrap');
             const title = document.getElementById('modal-title');
             const body = document.getElementById('modal-body');
+            const richContent = document.getElementById('modal-rich-content');
 
             const contentMap = translations[currentLang].modals;
 
             if (type === 'unity_session') {
-                card.classList.remove('max-w-md', 'max-w-2xl', 'max-w-5xl', 'max-w-7xl');
+                card.classList.remove('max-w-md', 'max-w-xl', 'max-w-2xl', 'max-w-5xl', 'max-w-7xl');
                 card.classList.add('max-w-3xl');
                 previewWrap.classList.remove('hidden');
             } else {
-                card.classList.remove('max-w-2xl', 'max-w-3xl', 'max-w-5xl', 'max-w-7xl');
-                card.classList.add('max-w-md');
+                card.classList.remove('max-w-md', 'max-w-2xl', 'max-w-3xl', 'max-w-5xl', 'max-w-7xl');
+                card.classList.add('max-w-xl');
                 previewWrap.classList.add('hidden');
             }
 
@@ -1131,6 +1184,18 @@
                 title.textContent = contentMap[type].title;
                 body.textContent = contentMap[type].body;
             }
+
+            const richHTML = buildRichModalHTML(type);
+            if (richContent) {
+                if (richHTML) {
+                    richContent.innerHTML = richHTML;
+                    richContent.classList.remove('hidden');
+                } else {
+                    richContent.innerHTML = '';
+                    richContent.classList.add('hidden');
+                }
+            }
+
             modal.classList.remove('hidden');
         }
 
@@ -1138,6 +1203,12 @@
             closeSessionFullscreen();
             document.getElementById('info-modal').classList.add('hidden');
         }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            drawStudioWaves();
+        };
     </script>
 </body>
 </html>
