@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnityLink | Real-Time Remote Listening — Peace Audio Labs</title>
+    <meta name="description" content="UnityLink by Peace Audio Labs: your client hears your mix live from anywhere in the world, talks to you and leaves time-stamped notes. Designed by Nacho Peace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Montserrat:wght@700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif'],
+                        barlow: ['Barlow', 'sans-serif'],
+                    },
+                    colors: {
+                        abyss: '#06090e',
+                        linkblue: '#3fa9ff',
+                        linkmint: '#2ef2c9',
+                        linkcard: '#10151f',
+                        linkedge: '#1c2433',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #06090e; color: #f1f5f9; overflow-x: hidden; }
+        .text-link-gradient {
+            background: linear-gradient(90deg, #3fa9ff 0%, #2ef2c9 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(46, 242, 201, 0.25));
+        }
+        .btn-link-primary {
+            background: linear-gradient(90deg, #3fa9ff 0%, #2ef2c9 100%); color: #04110e;
+            box-shadow: 0 6px 28px rgba(46, 242, 201, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-link-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(46, 242, 201, 0.5); }
+        .link-card {
+            background: linear-gradient(170deg, rgba(16, 21, 31, 0.92) 0%, rgba(9, 12, 19, 0.96) 100%);
+            border: 1px solid rgba(63, 169, 255, 0.16);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .link-card:hover { border-color: rgba(46, 242, 201, 0.5); transform: translateY(-4px); }
+        .dsp-grid {
+            background-image: linear-gradient(to right, rgba(63, 169, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(63, 169, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .lang-btn-active { background: rgba(46, 242, 201, 0.16); color: #8ff8e2; border-color: rgba(46, 242, 201, 0.5); }
+        .glow-a { position: fixed; width: 60vmax; height: 60vmax; left: -22vmax; top: -28vmax; border-radius: 50%;
+                  background: radial-gradient(circle, rgba(63,169,255,.22), transparent 65%); filter: blur(60px); pointer-events: none; }
+        .glow-b { position: fixed; width: 55vmax; height: 55vmax; right: -22vmax; bottom: -28vmax; border-radius: 50%;
+                  background: radial-gradient(circle, rgba(46,242,201,.16), transparent 65%); filter: blur(60px); pointer-events: none; }
+        .live-ring { animation: breathe 2.4s ease-in-out infinite; }
+        @keyframes breathe { 50% { box-shadow: 0 0 0 10px rgba(46,242,201,.06), 0 0 46px rgba(46,242,201,.35); } }
+        .eq span { display: inline-block; width: 3px; margin: 0 1px; border-radius: 2px; background: #2ef2c9; animation: eq 1s ease-in-out infinite; }
+        @keyframes eq { 0%,100% { height: 4px; } 50% { height: 14px; } }
+    </style>
+</head>
+<body class="antialiased dsp-grid selection:bg-linkmint selection:text-abyss">
+    <div class="glow-a"></div><div class="glow-b"></div>
+
+    <header class="sticky top-0 z-40 border-b border-linkblue/15 bg-abyss/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 sm:gap-6">
+                <a href="index.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-linkmint/10 border border-white/10 hover:border-linkmint/40 text-xs font-tech font-bold tracking-widest text-neutral-300 hover:text-linkmint transition-all">
+                    <svg class="w-4 h-4 text-linkmint" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    <span class="hidden sm:inline">PEACE AUDIO LABS</span>
+                    <span class="sm:hidden">PAL</span>
+                </a>
+                <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+                <a href="#top" class="flex items-center gap-3">
+                    <svg viewBox="0 0 120 64" class="w-10 h-6" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" x2="1"><stop offset="0" stop-color="#3fa9ff"/><stop offset="1" stop-color="#2ef2c9"/></linearGradient></defs><path d="M5 27 C9 41 11 60 15 60 C22 60 27 6 37 6 C46 6 51 38 59 38 C67 38 71 24 81 24 C92 24 96 28 105 27 L115 27" fill="none" stroke="url(#lg1)" stroke-width="8" stroke-linecap="round"/></svg>
+                    <span class="font-barlow font-medium text-lg sm:text-xl tracking-[0.2em] text-white">UNITY<span class="text-linkmint">LINK</span></span>
+                </a>
+            </div>
+
+            <nav class="hidden xl:flex items-center gap-7">
+                <a href="#funciones" data-i18n="nav_features" class="text-sm font-medium text-neutral-300 hover:text-linkmint transition-colors">Funciones</a>
+                <a href="#como" data-i18n="nav_how" class="text-sm font-medium text-neutral-300 hover:text-linkmint transition-colors">Cómo funciona</a>
+                <a href="#proyectos" data-i18n="nav_projects" class="text-sm font-medium text-neutral-300 hover:text-linkmint transition-colors">Proyectos</a>
+                <a href="#especificaciones" data-i18n="nav_specs" class="text-sm font-medium text-neutral-300 hover:text-linkmint transition-colors">Especificaciones</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center p-1 rounded-xl bg-black/60 border border-white/10">
+                    <button id="btn-lang-es" onclick="setLanguage('es')" class="lang-btn-active px-2.5 py-1 rounded-lg border border-transparent font-tech text-xs font-bold tracking-widest transition-all cursor-pointer">ES</button>
+                    <span class="text-neutral-600 text-xs px-0.5">|</span>
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg border border-transparent font-tech text-xs font-bold tracking-widest text-neutral-400 hover:text-white transition-all cursor-pointer">EN</button>
+                </div>
+                <a href="#especificaciones" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-display font-bold text-xs uppercase tracking-wider transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span data-i18n="cta_get">Próximamente</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+        <!-- HERO -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 md:pt-20 md:pb-24 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span data-i18n="hero_badge" class="inline-block px-3 py-1 rounded-md bg-linkmint/10 border border-linkmint/35 font-tech text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-linkmint">Real-time remote listening · VST3 / AU</span>
+                <h1 class="mt-5 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+                    <span data-i18n="hero_title_1">Tu cliente en el estudio,</span><br>
+                    <span class="text-link-gradient" data-i18n="hero_title_2">desde cualquier país.</span>
+                </h1>
+                <p data-i18n="hero_desc" class="mt-6 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl">
+                    Pon UnityLink al final de tu master, pulsa GO LIVE y comparte un link. Tu cliente escucha la mezcla en vivo desde su teléfono, tablet o computadora, te habla por talkback y deja comentarios en el minuto exacto de la canción.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#funciones" class="btn-link-primary px-6 py-3.5 rounded-xl font-display font-bold text-sm uppercase tracking-wider" data-i18n="cta_features">Ver funciones</a>
+                    <a href="#como" class="px-6 py-3.5 rounded-xl border border-white/15 hover:border-linkmint/50 font-display font-bold text-sm uppercase tracking-wider text-neutral-200 transition-all" data-i18n="cta_how">Cómo funciona</a>
+                </div>
+                <p class="mt-6 font-tech text-sm tracking-widest text-neutral-400">PEACE AUDIO LABS · DESIGNED BY <a href="https://www.nachopeace.com" target="_blank" rel="noopener noreferrer" class="text-linkmint hover:underline">NACHO PEACE</a></p>
+            </div>
+
+            <!-- Vista del plugin (HTML, sin imágenes) -->
+            <div class="link-card rounded-2xl p-4 sm:p-5 font-barlow select-none" aria-label="UnityLink plugin interface">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <svg viewBox="0 0 120 64" class="w-9 h-5" aria-hidden="true"><path d="M5 27 C9 41 11 60 15 60 C22 60 27 6 37 6 C46 6 51 38 59 38 C67 38 71 24 81 24 C92 24 96 28 105 27 L115 27" fill="none" stroke="url(#lg1)" stroke-width="8" stroke-linecap="round"/></svg>
+                        <span class="text-base tracking-[0.2em]">UNITY<span class="text-linkmint">LINK</span></span>
+                    </div>
+                    <span class="flex items-center gap-2 px-3 py-1 rounded-full bg-linkcard border border-linkedge text-[11px] font-semibold tracking-[0.14em]"><span class="w-2 h-2 rounded-full bg-linkmint"></span><span data-i18n="mock_live">EN VIVO · 2 OYENTES</span></span>
+                </div>
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="rounded-xl bg-linkcard border border-linkedge p-4 flex flex-col items-center">
+                        <div class="live-ring w-28 h-28 rounded-full border-4 border-linkmint flex flex-col items-center justify-center bg-gradient-to-b from-[#16202f] to-abyss">
+                            <span class="text-linkmint font-semibold tracking-[0.12em]" data-i18n="mock_onair">EN VIVO</span>
+                            <span class="eq mt-1 h-4 flex items-end"><span></span><span style="animation-delay:.2s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.1s"></span></span>
+                        </div>
+                        <div class="mt-3 w-full text-[10px] tracking-[0.14em] text-neutral-400 flex justify-between"><span data-i18n="mock_peak">PICO</span><span class="text-neutral-200">-0.3 dBFS</span></div>
+                        <div class="mt-1 w-full h-2 rounded-full bg-[#0c1019] overflow-hidden"><div class="h-full w-[88%] rounded-full bg-gradient-to-r from-linkblue via-linkmint to-amber-300"></div></div>
+                    </div>
+                    <div class="rounded-xl bg-linkcard border border-linkedge p-4 text-center">
+                        <div class="text-[10px] tracking-[0.16em] text-neutral-400" data-i18n="mock_room">SALA PRIVADA</div>
+                        <div class="mt-1 text-2xl font-semibold tracking-[0.22em]">K7Q 2XM</div>
+                        <div class="mt-3 mx-auto w-20 h-20 rounded-lg bg-white p-1.5 grid grid-cols-5 gap-0.5">
+                            <span class="bg-abyss"></span><span></span><span class="bg-abyss"></span><span class="bg-abyss"></span><span class="bg-abyss"></span>
+                            <span></span><span class="bg-abyss"></span><span></span><span class="bg-abyss"></span><span></span>
+                            <span class="bg-abyss"></span><span class="bg-abyss"></span><span class="bg-abyss"></span><span></span><span class="bg-abyss"></span>
+                            <span class="bg-abyss"></span><span></span><span></span><span class="bg-abyss"></span><span class="bg-abyss"></span>
+                            <span class="bg-abyss"></span><span class="bg-abyss"></span><span></span><span class="bg-abyss"></span><span></span>
+                        </div>
+                        <div class="mt-3 py-2 rounded-lg btn-link-primary text-[11px] font-semibold tracking-[0.12em]" data-i18n="mock_copy">COPIAR LINK</div>
+                    </div>
+                    <div class="rounded-xl bg-linkcard border border-linkedge p-4">
+                        <div class="text-[10px] tracking-[0.16em] text-neutral-400" data-i18n="mock_notes">COMENTARIOS</div>
+                        <div class="mt-2 space-y-2 text-xs">
+                            <div class="rounded-lg bg-[#0c1019] p-2"><span class="px-1.5 py-0.5 rounded bg-linkmint/15 text-linkmint font-semibold">01:02</span> <span data-i18n="mock_c1">Sube la voz en el coro</span></div>
+                            <div class="rounded-lg bg-[#0c1019] p-2"><span class="px-1.5 py-0.5 rounded bg-linkmint/15 text-linkmint font-semibold">02:25</span> <span data-i18n="mock_c2">¡Ese drop está brutal!</span></div>
+                        </div>
+                        <div class="mt-3 flex items-center gap-2 rounded-lg bg-linkmint/10 px-2 py-1.5 text-[11px]"><span class="w-2 h-2 rounded-full bg-linkmint animate-pulse"></span><span data-i18n="mock_talk">Ana te está hablando</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNCIONES -->
+        <section id="funciones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-center" data-i18n="feat_title">Lo justo y necesario. Sin fricción.</h2>
+            <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article class="link-card rounded-2xl p-6"><div class="font-tech text-linkmint font-bold tracking-widest">01</div><h3 class="mt-2 font-display font-bold text-lg" data-i18n="f1_t">En vivo y en tiempo real</h3><p class="mt-2 text-sm text-neutral-300 leading-relaxed" data-i18n="f1_d">Paquetes de 10 ms en Opus hasta 510 kbps o Lossless 24-bit. El cliente elige su latencia, desde unos 80 ms.</p></article>
+                <article class="link-card rounded-2xl p-6"><div class="font-tech text-linkmint font-bold tracking-widest">02</div><h3 class="mt-2 font-display font-bold text-lg" data-i18n="f2_t">Talkback</h3><p class="mt-2 text-sm text-neutral-300 leading-relaxed" data-i18n="f2_d">Tu cliente mantiene un botón y te habla. Su voz suena en tus monitores y nunca entra en lo que transmites.</p></article>
+                <article class="link-card rounded-2xl p-6"><div class="font-tech text-linkmint font-bold tracking-widest">03</div><h3 class="mt-2 font-display font-bold text-lg" data-i18n="f3_t">Comentarios en el minuto exacto</h3><p class="mt-2 text-sm text-neutral-300 leading-relaxed" data-i18n="f3_d">Cada nota llega al plugin con la posición de tu DAW. Copia la lista de revisiones con un clic.</p></article>
+                <article class="link-card rounded-2xl p-6"><div class="font-tech text-linkmint font-bold tracking-widest">04</div><h3 class="mt-2 font-display font-bold text-lg" data-i18n="f4_t">El mismo volumen que tu master</h3><p class="mt-2 text-sm text-neutral-300 leading-relaxed" data-i18n="f4_d">Sin normalizar ni comprimir. Plugin y web muestran el mismo pico en dBFS para comprobarlo.</p></article>
+                <article class="link-card rounded-2xl p-6"><div class="font-tech text-linkmint font-bold tracking-widest">05</div><h3 class="mt-2 font-display font-bold text-lg" data-i18n="f5_t">Nada que instalar para el cliente</h3><p class="mt-2 text-sm text-neutral-300 leading-relaxed" data-i18n="f5_d">Abre el link o escanea el QR. Funciona en iPhone, Android, tablet y computadora, en inglés y español.</p></article>
+                <article class="link-card rounded-2xl p-6"><div class="font-tech text-linkmint font-bold tracking-widest">06</div><h3 class="mt-2 font-display font-bold text-lg" data-i18n="f6_t">Privado</h3><p class="mt-2 text-sm text-neutral-300 leading-relaxed" data-i18n="f6_d">Cada proyecto guarda su propia sala y su link. Contraseña opcional, y con NUEVA SALA el link anterior deja de funcionar.</p></article>
+            </div>
+        </section>
+
+        <!-- CÓMO FUNCIONA -->
+        <section id="como" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-center" data-i18n="how_title">Tres pasos</h2>
+            <div class="mt-10 grid md:grid-cols-3 gap-5">
+                <div class="link-card rounded-2xl p-6"><div class="text-5xl font-display font-extrabold text-link-gradient">1</div><p class="mt-3 text-neutral-200" data-i18n="how_1">Inserta UnityLink como último plugin de tu bus master.</p></div>
+                <div class="link-card rounded-2xl p-6"><div class="text-5xl font-display font-extrabold text-link-gradient">2</div><p class="mt-3 text-neutral-200" data-i18n="how_2">Pulsa GO LIVE y envía el link o el QR por WhatsApp o email.</p></div>
+                <div class="link-card rounded-2xl p-6"><div class="text-5xl font-display font-extrabold text-link-gradient">3</div><p class="mt-3 text-neutral-200" data-i18n="how_3">Tu cliente escucha, te habla y comenta. Tú mezclas con sus notas en pantalla.</p></div>
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section id="proyectos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="link-card rounded-2xl p-6 sm:p-10 grid lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/40 font-tech text-xs font-bold uppercase tracking-widest text-amber-300" data-i18n="proj_badge">Próximamente</span>
+                    <h2 class="mt-4 font-display font-extrabold text-3xl" data-i18n="proj_title">UnityLink Proyectos</h2>
+                    <p class="mt-3 text-neutral-300 leading-relaxed" data-i18n="proj_desc">Entrega álbumes y singles como en una plataforma digital: portada, tracklist numerado, versiones y comentarios en la onda. Sube tu master exportado con verificación bit a bit.</p>
+                    <ul class="mt-5 space-y-2 text-sm text-neutral-200">
+                        <li class="flex gap-2"><span class="text-linkmint">✓</span><span data-i18n="proj_l1">Un link privado por proyecto: cada cliente ve solo lo suyo</span></li>
+                        <li class="flex gap-2"><span class="text-linkmint">✓</span><span data-i18n="proj_l2">Descargas bloqueadas por proyecto o canción por canción</span></li>
+                        <li class="flex gap-2"><span class="text-linkmint">✓</span><span data-i18n="proj_l3">Reproducción sin pérdida a 0 dB y descarga del archivo original exacto</span></li>
+                    </ul>
+                </div>
+                <div class="rounded-xl bg-[#0c1019] border border-linkedge p-4 font-barlow">
+                    <div class="flex gap-4 items-end">
+                        <div class="w-24 h-24 rounded-lg bg-gradient-to-br from-[#12304d] to-[#0d3b36]"></div>
+                        <div><div class="text-[10px] tracking-[0.18em] text-neutral-400" data-i18n="proj_album">ÁLBUM · 8 TEMAS</div><div class="text-2xl font-semibold" data-i18n="proj_name">Nombre del álbum</div><div class="text-sm text-neutral-300" data-i18n="proj_artist">Artista</div></div>
+                    </div>
+                    <div class="mt-4 divide-y divide-linkedge text-sm">
+                        <div class="flex items-center gap-3 py-2"><span class="w-6 text-neutral-400">01</span><span class="flex-1">Intro</span><span class="text-linkmint text-xs font-semibold">WAV ↓</span></div>
+                        <div class="flex items-center gap-3 py-2"><span class="w-6 text-linkmint">▶</span><span class="flex-1 text-linkmint">Horizonte</span><span class="text-linkmint text-xs font-semibold">WAV ↓</span></div>
+                        <div class="flex items-center gap-3 py-2"><span class="w-6 text-neutral-400">03</span><span class="flex-1">Ciudad de noche</span><span class="text-amber-300 text-xs font-semibold" data-i18n="proj_locked">BLOQUEADA</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESPECIFICACIONES -->
+        <section id="especificaciones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-center" data-i18n="spec_title">Especificaciones</h2>
+            <div class="mt-10 link-card rounded-2xl overflow-hidden">
+                <dl class="divide-y divide-white/5 text-sm">
+                    <div class="grid sm:grid-cols-3 gap-2 p-5"><dt class="font-tech font-bold tracking-widest text-neutral-400" data-i18n="spec_formats">FORMATOS</dt><dd class="sm:col-span-2" data-i18n="spec_formats_v">VST3 · AU · Standalone · AAX (próximamente)</dd></div>
+                    <div class="grid sm:grid-cols-3 gap-2 p-5"><dt class="font-tech font-bold tracking-widest text-neutral-400" data-i18n="spec_os">SISTEMAS</dt><dd class="sm:col-span-2" data-i18n="spec_os_v">Windows 10/11 · macOS 10.15+ (Apple Silicon e Intel) · Linux</dd></div>
+                    <div class="grid sm:grid-cols-3 gap-2 p-5"><dt class="font-tech font-bold tracking-widest text-neutral-400">DAWS</dt><dd class="sm:col-span-2">Fender Studio Pro · FL Studio · Ableton Live · Logic Pro · Cubase · Reaper · Bitwig</dd></div>
+                    <div class="grid sm:grid-cols-3 gap-2 p-5"><dt class="font-tech font-bold tracking-widest text-neutral-400" data-i18n="spec_quality">CALIDAD</dt><dd class="sm:col-span-2" data-i18n="spec_quality_v">Opus 192 / 320 / 510 kbps · Lossless PCM 24-bit hasta 192 kHz</dd></div>
+                    <div class="grid sm:grid-cols-3 gap-2 p-5"><dt class="font-tech font-bold tracking-widest text-neutral-400" data-i18n="spec_listen">OYENTE</dt><dd class="sm:col-span-2" data-i18n="spec_listen_v">Navegador en iPhone, Android, tablet y computadora. Sin cuenta ni app.</dd></div>
+                    <div class="grid sm:grid-cols-3 gap-2 p-5"><dt class="font-tech font-bold tracking-widest text-neutral-400" data-i18n="spec_lang">IDIOMAS</dt><dd class="sm:col-span-2" data-i18n="spec_lang_v">Español e inglés</dd></div>
+                </dl>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/10 bg-abyss/90 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <span class="font-barlow font-medium text-sm tracking-[0.2em] text-white">UNITY<span class="text-linkmint">LINK</span></span>
+                <span class="text-neutral-600">|</span>
+                <span class="text-xs text-neutral-400">© 2026 Peace Audio Labs · Designed by <a href="https://www.nachopeace.com" target="_blank" rel="noopener noreferrer" class="text-linkmint hover:underline">Nacho Peace</a></span>
+            </div>
+            <a href="index.html" data-i18n="footer_back" class="text-xs font-tech font-bold uppercase tracking-widest text-linkmint hover:text-white transition-colors">← Volver al Portal Principal</a>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            es: {
+                nav_features: 'Funciones', nav_how: 'Cómo funciona', nav_projects: 'Proyectos', nav_specs: 'Especificaciones', cta_get: 'Próximamente',
+                hero_badge: 'Escucha remota en tiempo real · VST3 / AU',
+                hero_title_1: 'Tu cliente en el estudio,', hero_title_2: 'desde cualquier país.',
+                hero_desc: 'Pon UnityLink al final de tu master, pulsa GO LIVE y comparte un link. Tu cliente escucha la mezcla en vivo desde su teléfono, tablet o computadora, te habla por talkback y deja comentarios en el minuto exacto de la canción.',
+                cta_features: 'Ver funciones', cta_how: 'Cómo funciona',
+                mock_live: 'EN VIVO · 2 OYENTES', mock_onair: 'EN VIVO', mock_peak: 'PICO', mock_room: 'SALA PRIVADA', mock_copy: 'COPIAR LINK',
+                mock_notes: 'COMENTARIOS', mock_c1: 'Sube la voz en el coro', mock_c2: '¡Ese drop está brutal!', mock_talk: 'Ana te está hablando',
+                feat_title: 'Lo justo y necesario. Sin fricción.',
+                f1_t: 'En vivo y en tiempo real', f1_d: 'Paquetes de 10 ms en Opus hasta 510 kbps o Lossless 24-bit. El cliente elige su latencia, desde unos 80 ms.',
+                f2_t: 'Talkback', f2_d: 'Tu cliente mantiene un botón y te habla. Su voz suena en tus monitores y nunca entra en lo que transmites.',
+                f3_t: 'Comentarios en el minuto exacto', f3_d: 'Cada nota llega al plugin con la posición de tu DAW. Copia la lista de revisiones con un clic.',
+                f4_t: 'El mismo volumen que tu master', f4_d: 'Sin normalizar ni comprimir. Plugin y web muestran el mismo pico en dBFS para comprobarlo.',
+                f5_t: 'Nada que instalar para el cliente', f5_d: 'Abre el link o escanea el QR. Funciona en iPhone, Android, tablet y computadora, en inglés y español.',
+                f6_t: 'Privado', f6_d: 'Cada proyecto guarda su propia sala y su link. Contraseña opcional, y con NUEVA SALA el link anterior deja de funcionar.',
+                how_title: 'Tres pasos', how_1: 'Inserta UnityLink como último plugin de tu bus master.', how_2: 'Pulsa GO LIVE y envía el link o el QR por WhatsApp o email.', how_3: 'Tu cliente escucha, te habla y comenta. Tú mezclas con sus notas en pantalla.',
+                proj_badge: 'Próximamente', proj_title: 'UnityLink Proyectos',
+                proj_desc: 'Entrega álbumes y singles como en una plataforma digital: portada, tracklist numerado, versiones y comentarios en la onda. Sube tu master exportado con verificación bit a bit.',
+                proj_l1: 'Un link privado por proyecto: cada cliente ve solo lo suyo', proj_l2: 'Descargas bloqueadas por proyecto o canción por canción', proj_l3: 'Reproducción sin pérdida a 0 dB y descarga del archivo original exacto',
+                proj_album: 'ÁLBUM · 8 TEMAS', proj_name: 'Nombre del álbum', proj_artist: 'Artista', proj_locked: 'BLOQUEADA',
+                spec_title: 'Especificaciones', spec_formats: 'FORMATOS', spec_formats_v: 'VST3 · AU · Standalone · AAX (próximamente)',
+                spec_os: 'SISTEMAS', spec_os_v: 'Windows 10/11 · macOS 10.15+ (Apple Silicon e Intel) · Linux',
+                spec_quality: 'CALIDAD', spec_quality_v: 'Opus 192 / 320 / 510 kbps · Lossless PCM 24-bit hasta 192 kHz',
+                spec_listen: 'OYENTE', spec_listen_v: 'Navegador en iPhone, Android, tablet y computadora. Sin cuenta ni app.',
+                spec_lang: 'IDIOMAS', spec_lang_v: 'Español e inglés', footer_back: '← Volver al Portal Principal'
+            },
+            en: {
+                nav_features: 'Features', nav_how: 'How it works', nav_projects: 'Projects', nav_specs: 'Specs', cta_get: 'Coming soon',
+                hero_badge: 'Real-time remote listening · VST3 / AU',
+                hero_title_1: 'Your client in the studio,', hero_title_2: 'from any country.',
+                hero_desc: 'Put UnityLink last on your master, press GO LIVE and share a link. Your client hears the mix live on their phone, tablet or computer, talks to you over talkback and leaves notes at the exact time in the song.',
+                cta_features: 'See features', cta_how: 'How it works',
+                mock_live: 'LIVE · 2 LISTENERS', mock_onair: 'LIVE', mock_peak: 'PEAK', mock_room: 'PRIVATE ROOM', mock_copy: 'COPY LINK',
+                mock_notes: 'COMMENTS', mock_c1: 'Bring the vocal up in the chorus', mock_c2: 'That drop is huge!', mock_talk: 'Ana is talking to you',
+                feat_title: 'Just what you need. No friction.',
+                f1_t: 'Live, in real time', f1_d: '10 ms packets in Opus up to 510 kbps or Lossless 24-bit. Your client picks the latency, from about 80 ms.',
+                f2_t: 'Talkback', f2_d: 'Your client holds a button and talks to you. Their voice plays on your monitors and never enters what you stream.',
+                f3_t: 'Notes at the exact time', f3_d: 'Every note reaches the plugin with your DAW position. Copy the revision list in one click.',
+                f4_t: 'Same level as your master', f4_d: 'No normalizing, no compression. Plugin and web show the same dBFS peak so you can check.',
+                f5_t: 'Nothing for the client to install', f5_d: 'Open the link or scan the QR. Works on iPhone, Android, tablet and computer, in English and Spanish.',
+                f6_t: 'Private', f6_d: 'Each project keeps its own room and link. Optional password, and NEW ROOM retires the old link.',
+                how_title: 'Three steps', how_1: 'Insert UnityLink as the last plugin on your master bus.', how_2: 'Press GO LIVE and send the link or QR by WhatsApp or email.', how_3: 'Your client listens, talks and comments. You mix with their notes on screen.',
+                proj_badge: 'Coming soon', proj_title: 'UnityLink Projects',
+                proj_desc: 'Deliver albums and singles like a streaming platform: cover art, numbered tracklist, versions and comments on the waveform. Upload your exported master with bit-exact verification.',
+                proj_l1: 'One private link per project: each client sees only their own', proj_l2: 'Downloads locked per project or song by song', proj_l3: 'Lossless playback at 0 dB and download of the exact original file',
+                proj_album: 'ALBUM · 8 TRACKS', proj_name: 'Album title', proj_artist: 'Artist', proj_locked: 'LOCKED',
+                spec_title: 'Specs', spec_formats: 'FORMATS', spec_formats_v: 'VST3 · AU · Standalone · AAX (coming soon)',
+                spec_os: 'SYSTEMS', spec_os_v: 'Windows 10/11 · macOS 10.15+ (Apple Silicon and Intel) · Linux',
+                spec_quality: 'QUALITY', spec_quality_v: 'Opus 192 / 320 / 510 kbps · Lossless PCM 24-bit up to 192 kHz',
+                spec_listen: 'LISTENER', spec_listen_v: 'Browser on iPhone, Android, tablet and computer. No account or app.',
+                spec_lang: 'LANGUAGES', spec_lang_v: 'Spanish and English', footer_back: '← Back to the main portal'
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            try { localStorage.setItem('pal_lang', lang); } catch (e) {}
+            ['es', 'en'].forEach(code => {
+                const btn = document.getElementById("btn-lang-" + code);
+                btn.classList.toggle('lang-btn-active', code === lang);
+                btn.classList.toggle('text-neutral-400', code !== lang);
+            });
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+        }
+
+        (function () {
+            let lang = 'es';
+            try { lang = localStorage.getItem('pal_lang') || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en'); } catch (e) {}
+            setLanguage(lang === 'en' ? 'en' : 'es');
+        })();
+    </script>
+</body>
+</html>
