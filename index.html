@@ -2,7 +2,7 @@
 <html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Peace Audio Labs | Precision Audio Engineering & Studio Plugins</title>
     <!-- Google Fonts: Montserrat, Rajdhani e Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,6 +133,78 @@
             box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
         }
     </style>
+<style id="pal-fx">
+/* === PAL: fondo animado y logo creativo (solo visual) === */
+#studioCanvas{display:none!important}
+.pal-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.pal-bg.fx{position:fixed}
+.pal-logo-fx{position:absolute;inset:0;pointer-events:none}
+.pal-shine{position:absolute;inset:0;-webkit-mask:url("Logo%20Oficial.png") center/contain no-repeat;mask:url("Logo%20Oficial.png") center/contain no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 0 0/260% 100%;animation:palShine 5s ease-in-out infinite}
+@keyframes palShine{0%{background-position:-240% 0}60%,100%{background-position:240% 0}}
+@media (prefers-reduced-motion:reduce){.pal-bg *,.pal-logo-fx *{animation:none!important}}
+
+.pal-horizon{position:absolute;left:0;right:0;bottom:30vh;height:1px;background:linear-gradient(90deg,transparent,rgba(240,210,120,.75),transparent);box-shadow:0 0 50px 8px rgba(214,178,84,.32)}
+.pal-floor{position:absolute;left:-40%;right:-40%;bottom:0;height:30vh;perspective:380px}
+.pal-floor>div{position:absolute;inset:0;transform:rotateX(64deg);transform-origin:50% 0;background-image:linear-gradient(rgba(214,178,84,.50) 1px,transparent 1px),linear-gradient(90deg,rgba(214,178,84,.50) 1px,transparent 1px);background-size:64px 64px;animation:palGrid 3.4s linear infinite;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
+@keyframes palGrid{to{background-position:0 64px}}
+
+/* --- Negro grafito premium --- */
+:root{--pal-black:#0d0e11;--pal-graphite:#17191e}
+html,body{background-color:#0d0e11!important}
+body{background-image:radial-gradient(120% 70% at 50% 0%,#15171c 0,#0d0e11 62%)!important;background-attachment:fixed}
+.studio-ambient-glow{background:radial-gradient(circle at 50% 24%,rgba(212,175,55,.085) 0,rgba(140,148,165,.07) 38%,rgba(13,14,17,1) 78%)!important}
+.studio-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 26%),linear-gradient(165deg,rgba(30,32,39,.94),rgba(17,18,22,.97))!important;box-shadow:0 20px 50px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.10)!important}
+.bg-obsidian{background-color:#0d0e11!important}
+.bg-obsidian\/70{background-color:rgba(13,14,17,.72)!important}
+.bg-obsidian\/80{background-color:rgba(13,14,17,.82)!important}
+.bg-obsidian\/90{background-color:rgba(13,14,17,.92)!important}
+.bg-obsidian\/95{background-color:rgba(13,14,17,.96)!important}
+
+.pal-bg{top:0;left:0;right:0;bottom:0}
+.pal-logo-fx{top:0;left:0;right:0;bottom:0}
+/* --- Logo: líneas de espectro, haz de luz y charco de luz --- */
+.pal-eq{position:absolute;top:50%;width:190px;height:96px;margin-top:-48px;display:flex;gap:6px;align-items:center;justify-content:center}
+.pal-eq.l{right:100%;margin-right:20px}.pal-eq.r{left:100%;margin-left:20px}
+.pal-eq i{flex:0 0 3px;width:3px;border-radius:3px;background:linear-gradient(180deg,rgba(249,226,156,.95),rgba(212,175,55,.35));box-shadow:0 0 8px rgba(240,205,110,.35);transform-origin:center;animation:palEq 1.4s ease-in-out infinite}
+@keyframes palEq{0%,100%{transform:scaleY(.16)}50%{transform:scaleY(1)}}
+.pal-eq.l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.pal-eq.r{-webkit-mask-image:linear-gradient(270deg,transparent,#000 55%);mask-image:linear-gradient(270deg,transparent,#000 55%)}
+.pal-beam{position:absolute;left:50%;bottom:50%;width:560px;height:380px;margin-left:-280px;background:linear-gradient(180deg,rgba(236,214,160,.075),rgba(236,214,160,.02) 70%,transparent);-webkit-clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);filter:blur(10px);animation:palFlick 9s ease-in-out infinite}
+@keyframes palFlick{0%,100%{opacity:.6}50%{opacity:.95}}
+.pal-pool{position:absolute;left:50%;bottom:-28px;width:400px;height:50px;margin-left:-200px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,214,160,.34),rgba(236,214,160,.10) 60%,transparent);filter:blur(9px);animation:palBreath 4.5s ease-in-out infinite}
+/* --- Barra superior --- */
+.pal-head{position:-webkit-sticky!important;position:sticky!important;top:calc(12px + env(safe-area-inset-top,0px));margin:12px auto 0;width:min(1200px,calc(100% - 24px));border:1px solid transparent!important;border-radius:20px;background:linear-gradient(rgba(20,21,26,.80),rgba(11,12,15,.80)) padding-box,linear-gradient(120deg,rgba(226,190,100,.75),rgba(255,255,255,.08) 38%,rgba(214,178,84,.22) 68%,rgba(226,190,100,.75)) border-box!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 12px 40px rgba(0,0,0,.65),0 0 34px rgba(214,178,84,.08);overflow:hidden}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pal-head{background:linear-gradient(#15161b,#0d0e11) padding-box,linear-gradient(120deg,rgba(226,190,100,.75),rgba(214,178,84,.22),rgba(226,190,100,.75)) border-box!important}}
+.pal-head::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:28%;background:linear-gradient(90deg,transparent,#f3d98a,transparent);animation:palSweep 6s linear infinite}
+@keyframes palSweep{from{transform:translateX(-100%)}to{transform:translateX(360%)}}
+.pal-head>div:first-child{height:68px}
+.pal-head nav>button:nth-of-type(1),.pal-head nav>button:nth-of-type(2){position:relative;padding:6px 2px;letter-spacing:.04em}
+.pal-head nav>button:nth-of-type(1)::after,.pal-head nav>button:nth-of-type(2)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#f3d98a,transparent);transform:scaleX(0);transition:transform .35s ease}
+.pal-head nav>button:nth-of-type(1):hover::after,.pal-head nav>button:nth-of-type(2):hover::after{transform:scaleX(1)}
+.pal-head nav>button:nth-of-type(3){background:linear-gradient(135deg,#ecc95e,#c89b2b 55%,#9e7514)!important;color:#17110a!important;border-color:transparent!important;font-weight:800;letter-spacing:.06em;box-shadow:0 4px 18px rgba(212,175,55,.32),inset 0 1px 1px rgba(255,255,255,.5);border-radius:999px;padding:9px 22px;white-space:nowrap}
+.pal-head nav>button:nth-of-type(3):hover{filter:brightness(1.12);transform:translateY(-1px)}
+.pal-head nav>div{border-radius:999px;border-color:rgba(214,178,84,.28)!important}
+.pal-head nav>div button{border-radius:999px}
+.pal-head .pal-hlogo{position:relative}
+.pal-badge{position:relative;gap:14px!important;background:none!important;border:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;max-width:100%}
+.pal-badge>.animate-ping{display:none!important}
+.pal-badge::before,.pal-badge::after{content:"";flex:0 0 clamp(22px,7vw,72px);height:1px;background:linear-gradient(90deg,transparent,rgba(240,205,110,.9))}
+.pal-badge::after{background:linear-gradient(270deg,transparent,rgba(240,205,110,.9))}
+.pal-badge>span:last-child{text-align:center;text-shadow:0 0 18px rgba(212,175,55,.35)}
+.pal-badge.vF{flex-direction:column;gap:9px!important;padding:2px 0!important}
+.pal-badge.vF::before,.pal-badge.vF::after{flex:none!important;width:100%;height:1px!important;background:linear-gradient(90deg,transparent,rgba(255,244,196,.95),transparent) -40% 0/30% 100% no-repeat,linear-gradient(90deg,transparent,rgba(240,205,110,.55),transparent)!important;animation:palLine 7s ease-in-out infinite alternate}
+.pal-badge.vF::after{animation-direction:alternate-reverse;animation-delay:-2.5s}
+@keyframes palLine{from{background-position:-40% 0,0 0}to{background-position:140% 0,0 0}}
+.pal-eq,.pal-dust{display:none!important}
+.-inset-10.bg-gold\/20.blur-3xl{opacity:.4}
+@media (prefers-reduced-motion:reduce){.pal-badge.vF::before,.pal-badge.vF::after{animation:none!important}}
+.pal-badge.vF>span:last-child{background:linear-gradient(100deg,#b8902f 20%,#fff3bf 45%,#e2be64 55%,#b8902f 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;text-shadow:none!important;animation:palTxt 4s linear infinite}
+@keyframes palTxt{from{background-position:150% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.pal-badge>span:last-child{animation:none!important}}
+@media (max-width:520px){.pal-badge{gap:10px!important}[data-i18n=hero_badge]{letter-spacing:.14em!important;font-size:10px!important;line-height:1.5}.pal-head .text-lg{font-size:13px!important}.pal-head .tracking-\[0\.24em\]{letter-spacing:.14em!important;font-size:9px!important}.pal-eq{width:84px;height:80px;margin-top:-40px;gap:5px}.pal-eq i:nth-child(-n+8){display:none}.pal-beam{width:340px;margin-left:-170px}}
+@media (min-width:521px) and (max-width:1023px){.pal-eq{width:130px}.pal-eq i:nth-child(-n+6){display:none}}
+@media (max-width:1023px){.pal-floor{height:24vh}.pal-horizon{bottom:24vh}}
+</style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-obsidian">
 
@@ -143,33 +215,13 @@
         
         <!-- Canvas de Ondas Sonoras, Espectro y Partículas de Estudio en el Fondo -->
         <canvas id="studioCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"></canvas>
+        <div class="pal-bg fx"><div class="pal-horizon"></div><div class="pal-floor"><div></div></div><div class="pal-dust"><i style="left:0%;top:50%;animation-delay:-0.0s;animation-duration:8s"></i><i style="left:53%;top:79%;animation-delay:-1.3s;animation-duration:9s"></i><i style="left:6%;top:60%;animation-delay:-2.6s;animation-duration:10s"></i><i style="left:59%;top:89%;animation-delay:-3.9s;animation-duration:11s"></i><i style="left:12%;top:70%;animation-delay:-5.2s;animation-duration:8s"></i><i style="left:65%;top:51%;animation-delay:-6.5s;animation-duration:9s"></i><i style="left:18%;top:80%;animation-delay:-7.8s;animation-duration:10s"></i><i style="left:71%;top:61%;animation-delay:-0.1s;animation-duration:11s"></i><i style="left:24%;top:90%;animation-delay:-1.4s;animation-duration:8s"></i><i style="left:77%;top:71%;animation-delay:-2.7s;animation-duration:9s"></i><i style="left:30%;top:52%;animation-delay:-4.0s;animation-duration:10s"></i><i style="left:83%;top:81%;animation-delay:-5.3s;animation-duration:11s"></i><i style="left:36%;top:62%;animation-delay:-6.6s;animation-duration:8s"></i><i style="left:89%;top:91%;animation-delay:-7.9s;animation-duration:9s"></i><i style="left:42%;top:72%;animation-delay:-0.2s;animation-duration:10s"></i><i style="left:95%;top:53%;animation-delay:-1.5s;animation-duration:11s"></i><i style="left:48%;top:82%;animation-delay:-2.8s;animation-duration:8s"></i><i style="left:1%;top:63%;animation-delay:-4.1s;animation-duration:9s"></i><i style="left:54%;top:92%;animation-delay:-5.4s;animation-duration:10s"></i><i style="left:7%;top:73%;animation-delay:-6.7s;animation-duration:11s"></i><i style="left:60%;top:54%;animation-delay:-8.0s;animation-duration:8s"></i><i style="left:13%;top:83%;animation-delay:-0.3s;animation-duration:9s"></i></div></div>
 
         <!-- Barra de Navegación Superior -->
-        <header class="relative z-20 border-b border-white/10 bg-obsidian/70 backdrop-blur-xl">
+        <header class="pal-head relative z-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
                 <!-- Logo Izquierdo Oficial NP -->
                 <a href="#inicio" onclick="resetToHub(event)" class="flex items-center gap-3 group">
-                    <div class="w-11 h-9 flex items-center justify-center">
-                        <img src="Logo Oficial.png" alt="NP Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <svg viewBox="0 0 220 160" class="w-full h-full hidden">
-                            <defs>
-                                <linearGradient id="navNpGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#fff3b8"/>
-                                    <stop offset="50%" stop-color="#d4af37"/>
-                                    <stop offset="100%" stop-color="#8a6209"/>
-                                </linearGradient>
-                                <linearGradient id="navNpSilver" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#ffffff"/>
-                                    <stop offset="50%" stop-color="#cbd5e1"/>
-                                    <stop offset="100%" stop-color="#64748b"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M22 155 L42 155 C62 155 75 142 82 122 L92 94 L72 94 L63 120 C59 131 52 135 41 135 L29 135 Z" fill="url(#navNpSilver)"/>
-                            <path d="M90 58 L112 5 L182 5 C208 5 220 20 214 44 C208 68 190 78 164 78 L112 78 L120 58 L162 58 C178 58 189 52 192 41 C195 30 188 25 174 25 L126 25 L112 58 Z" fill="url(#navNpSilver)"/>
-                            <polygon points="148,32 172,32 164,51 140,51" fill="#8a5a19"/>
-                            <path d="M4 152 L44 38 C49 24 61 24 69 36 L112 104 C118 113 126 112 130 101 L141 72 L162 72 L146 116 C138 138 116 142 102 121 L62 58 L25 156 Z" fill="url(#navNpGold)"/>
-                        </svg>
-                    </div>
                     <div class="flex flex-col">
                         <div class="flex items-center gap-1.5 leading-none">
                             <span class="font-display font-black italic text-lg tracking-wider text-chrome-metallic">PEACE</span>
@@ -229,7 +281,7 @@
             <!-- Emblema Central Oficial NP / PEACE AUDIO LABS -->
             <div class="text-center max-w-4xl mx-auto mb-12 md:mb-14 animate-float">
                 <!-- Badge Superior -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-gold/30 mb-6 backdrop-blur-md">
+                <div class="pal-badge vF inline-flex items-center gap-2 mb-6">
                     <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
                     <span data-i18n="hero_badge" class="font-tech text-xs sm:text-sm uppercase tracking-[0.25em] text-gold-light font-semibold">Ingeniería de Audio de Precisión y Plugins de Estudio</span>
                 </div>
@@ -242,6 +294,7 @@
                         
                         <!-- Logo Oficial NP -->
                         <div class="relative w-44 sm:w-56 md:w-64 h-32 sm:h-40 md:h-44 flex items-center justify-center">
+                            <div class="pal-logo-fx" style="overflow:visible"><div class="pal-beam"></div><div class="pal-pool"></div><div class="pal-eq l"><i style="height:18%;animation-delay:-0.00s;animation-duration:0.90s"></i><i style="height:32%;animation-delay:-1.17s;animation-duration:1.40s"></i><i style="height:31%;animation-delay:-0.17s;animation-duration:1.00s"></i><i style="height:30%;animation-delay:-1.33s;animation-duration:1.50s"></i><i style="height:45%;animation-delay:-0.33s;animation-duration:1.10s"></i><i style="height:43%;animation-delay:-1.50s;animation-duration:1.60s"></i><i style="height:40%;animation-delay:-0.50s;animation-duration:1.20s"></i><i style="height:58%;animation-delay:-1.67s;animation-duration:1.70s"></i><i style="height:54%;animation-delay:-0.67s;animation-duration:1.30s"></i><i style="height:49%;animation-delay:-1.83s;animation-duration:0.90s"></i><i style="height:44%;animation-delay:-0.83s;animation-duration:1.40s"></i><i style="height:65%;animation-delay:-2.00s;animation-duration:1.00s"></i><i style="height:60%;animation-delay:-1.00s;animation-duration:1.50s"></i><i style="height:53%;animation-delay:-0.00s;animation-duration:1.10s"></i><i style="height:77%;animation-delay:-1.17s;animation-duration:1.60s"></i><i style="height:70%;animation-delay:-0.17s;animation-duration:1.20s"></i><i style="height:63%;animation-delay:-1.33s;animation-duration:1.70s"></i><i style="height:89%;animation-delay:-0.33s;animation-duration:1.30s"></i><i style="height:81%;animation-delay:-1.50s;animation-duration:0.90s"></i><i style="height:72%;animation-delay:-0.50s;animation-duration:1.40s"></i><i style="height:63%;animation-delay:-1.67s;animation-duration:1.00s"></i><i style="height:92%;animation-delay:-0.67s;animation-duration:1.50s"></i></div><div class="pal-eq r"><i style="height:65%;animation-delay:-0.00s;animation-duration:0.90s"></i><i style="height:90%;animation-delay:-1.17s;animation-duration:1.40s"></i><i style="height:76%;animation-delay:-0.17s;animation-duration:1.00s"></i><i style="height:63%;animation-delay:-1.33s;animation-duration:1.50s"></i><i style="height:85%;animation-delay:-0.33s;animation-duration:1.10s"></i><i style="height:73%;animation-delay:-1.50s;animation-duration:1.60s"></i><i style="height:60%;animation-delay:-0.50s;animation-duration:1.20s"></i><i style="height:80%;animation-delay:-1.67s;animation-duration:1.70s"></i><i style="height:68%;animation-delay:-0.67s;animation-duration:1.30s"></i><i style="height:57%;animation-delay:-1.83s;animation-duration:0.90s"></i><i style="height:46%;animation-delay:-0.83s;animation-duration:1.40s"></i><i style="height:62%;animation-delay:-2.00s;animation-duration:1.00s"></i><i style="height:52%;animation-delay:-1.00s;animation-duration:1.50s"></i><i style="height:42%;animation-delay:-0.00s;animation-duration:1.10s"></i><i style="height:56%;animation-delay:-1.17s;animation-duration:1.60s"></i><i style="height:46%;animation-delay:-0.17s;animation-duration:1.20s"></i><i style="height:37%;animation-delay:-1.33s;animation-duration:1.70s"></i><i style="height:47%;animation-delay:-0.33s;animation-duration:1.30s"></i><i style="height:38%;animation-delay:-1.50s;animation-duration:0.90s"></i><i style="height:30%;animation-delay:-0.50s;animation-duration:1.40s"></i><i style="height:22%;animation-delay:-1.67s;animation-duration:1.00s"></i><i style="height:26%;animation-delay:-0.67s;animation-duration:1.50s"></i></div><div class="pal-shine"></div></div>
                             <img src="Logo Oficial.png" alt="Logo Oficial NP - Peace Audio Labs" class="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)] filter brightness-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             
                             <!-- Vector SVG de Alta Definición del Monograma NP Oficial -->
@@ -460,13 +513,7 @@
                     </a>
                     <!-- Muso.AI -->
                     <a href="https://credits.muso.ai/profile/bfb73389-350a-4cc3-b164-c3de4fb26b3e" target="_blank" rel="noopener noreferrer" title="Muso.AI Verified Credits" aria-label="Muso.AI" class="p-2.5 rounded-xl text-neutral-300 hover:text-gold-light hover:bg-white/[0.06] transition-all">
-                        <svg class="w-5 h-5 sm:w-[22px] sm:h-[22px]" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 18V7.5a2 2 0 0 1 3.3-1.5L21.7 18a2 2 0 0 0 3.3-1.5V6"/>
-                            <line x1="7.5" y1="12.5" x2="7.5" y2="18"/>
-                            <line x1="11.5" y1="15.5" x2="11.5" y2="18"/>
-                            <line x1="16.5" y1="6" x2="16.5" y2="8.5"/>
-                            <line x1="20.5" y1="6" x2="20.5" y2="11.5"/>
-                        </svg>
+                        <img src="muso-logo.png" alt="Muso.AI" class="w-5 h-5 sm:w-[22px] sm:h-[22px] object-contain">
                     </a>
                 </div>
 
