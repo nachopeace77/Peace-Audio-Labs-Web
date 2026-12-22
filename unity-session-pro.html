@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unity Session Pro | Peace Audio Labs</title>
+<meta name="claude:search" content="Página de producto de Unity Session Pro, de Peace Audio Labs: una aplicación de escritorio de acceso exclusivo que ordena stems y crea la sesión en el DAW. Incluye demostración animada, flujo de trabajo con capturas reales. Estilo oscuro con cian, menta y dorado.">
+<meta name="theme-color" content="#06090e">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Unity Session Pro reconoce tus stems, detecta BPM y tono y crea la sesión lista en tu DAW. Herramienta interna y exclusiva de Peace Audio Labs y OD Records Studios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Montserrat:wght@700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mismos colores y tipografías que unity-flow.html; el dorado viene de la portada */
+:root{color-scheme:dark;--abyss:#06090e;--rack:#0b1017;--cyan:#00e5ff;--cyan2:#7ef9ff;--mint:#00ffa3;--gold:#d4af37;--gold2:#f9e29c;--ink:#f1f5f9;--mid:#c3cad4;--low:#98a2b0;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--abyss) linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px) 0 0/40px 40px;color:var(--ink);font:16px/1.6 Inter,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,38px)}h3{font-size:18px}
+p{margin:0;color:var(--mid)}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan2);outline-offset:3px}
+.w{max-width:1216px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+.sec{padding-block:clamp(56px,8vw,88px);border-top:1px solid var(--line)}
+.head{max-width:740px;margin:0 auto 44px;text-align:center}.head p{margin-top:14px}
+.k{font:700 13px Rajdhani,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:8px}
+.grad{background:linear-gradient(135deg,var(--cyan),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(170deg,rgba(16,23,34,.92),rgba(9,13,20,.97));border:1px solid rgba(0,229,255,.16);border-radius:22px;box-shadow:0 20px 45px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:12px;border:1px solid rgba(0,229,255,.35);background:rgba(255,255,255,.04);color:var(--cyan2);font:700 14px Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase;transition:.25s}
+@media(hover:hover){.btn:hover{background:rgba(0,229,255,.12);transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(6,9,14,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,229,255,.15)}
+.top .w{height:76px;display:flex;align-items:center;gap:18px}
+.back{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.04);font:700 13px Rajdhani,sans-serif;letter-spacing:.1em;color:var(--mid)}.back:hover{border-color:var(--cyan);color:var(--cyan2)}
+.logo{flex:none;display:flex;align-items:center;min-height:44px;gap:9px;font:800 16px Montserrat,sans-serif;letter-spacing:.05em}.logo svg{width:34px}
+.pro{font:700 12px Rajdhani,sans-serif;letter-spacing:.14em;border:1.5px solid var(--cyan);border-radius:6px;padding:1px 6px;margin-left:3px}
+.top nav{display:flex;gap:24px;margin:auto;font-size:14px;font-weight:500;color:var(--mid)}.top nav a{padding:12px 6px;white-space:nowrap}.top nav a:hover{color:var(--cyan2)}
+.lang{flex:none;display:flex;margin-left:auto;padding:4px;border:1px solid var(--line);border-radius:12px;background:#000}
+.lang button{min-width:44px;min-height:44px;border:1px solid transparent;border-radius:8px;background:none;font:700 13px Rajdhani,sans-serif;letter-spacing:.1em;color:var(--low)}
+.lang [aria-pressed=true]{background:rgba(0,229,255,.18);border-color:rgba(0,229,255,.55);color:var(--cyan2)}
+.vip{flex:none;padding:10px 15px;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:rgba(212,175,55,.12);color:var(--gold2);font:700 12px Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:1279px){.top nav{gap:16px}.back i{display:none}}@media(max-width:1080px){.top nav{display:none}}@media(max-width:760px){.top .vip{display:none}}
+@media(max-width:560px){.top .w{gap:10px}.back i{display:none}.logo{font-size:13px;gap:6px}.logo svg{width:24px}.lang button{min-width:40px}}
+@media(max-width:400px){.top .w{padding-inline:12px;gap:8px}.pro{display:none}.logo{font-size:12px}}
+@media(max-width:340px){.logo svg{display:none}}
+</style>
+<header class="top"><div class="w">
+  <a class="back" href="index.html" aria-label="Peace Audio Labs">←<i style="font-style:normal"> PEACE AUDIO LABS</i></a>
+  <a class="logo" href="#top"><svg viewBox="0 0 36 24" fill="none" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#3aa8ff"/><stop offset="1" stop-color="#00ffa3"/></linearGradient></defs><path d="M2 12Q8 2 14 12T26 12T34 9" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></svg><span>UNITY<span class="grad">SESSION</span> <span class="pro">PRO</span></span></a>
+  <nav><a href="#demo" data-t="n1">Demostración</a><a href="#flujo" data-t="n2">Cómo funciona</a><a href="#tiempo" data-t="n3">Tiempo</a><a href="#ficha" data-t="n4">Especificaciones</a></nav>
+  <div class="lang"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <span class="vip" data-t="vip">Uso interno</span>
+</div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;text-align:center;padding-block:clamp(44px,6vw,72px) 72px}
+.hero>*{position:relative}
+#hilos{position:absolute;inset:0 0 auto;width:100%;height:560px;opacity:.5;-webkit-mask:linear-gradient(90deg,#000 0 14%,transparent 36% 64%,#000 86%);mask:linear-gradient(90deg,#000 0 14%,transparent 36% 64%,#000 86%)}
+.seal{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(212,175,55,.5);border-radius:99px;background:rgba(20,16,6,.85);color:var(--gold2);font:700 14px/1.3 Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.seal svg{width:15px;flex:none}
+h1{font-size:clamp(36px,6.4vw,66px);font-weight:900;letter-spacing:-.02em;line-height:1.06;margin:24px 0 20px}h1 span{display:block}
+.hero .lead{max-width:640px;margin:auto;font-size:clamp(16px,1.6vw,18px)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:30px 0 14px}
+.no{font-size:14px;color:var(--low);margin-bottom:46px}
+.shot{display:block;width:100%;max-width:1060px;margin:auto;padding:clamp(6px,1vw,12px);border:0;border-radius:24px;background:linear-gradient(180deg,rgba(0,229,255,.4),rgba(255,255,255,.1) 50%,rgba(212,175,55,.3));box-shadow:0 30px 90px #000,0 0 90px rgba(0,229,255,.14);cursor:zoom-in}
+.shot img{width:100%;height:auto;border-radius:15px}
+.cap{max-width:1060px;margin:16px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:600 13px Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--low)}.cap b{color:#fff}
+@media(max-width:700px){#hilos{opacity:.16}.cap{justify-content:center;text-align:center}.seal{font-size:13px;letter-spacing:.08em}}
+</style>
+<section class="hero">
+  <svg id="hilos" viewBox="0 0 1400 560" preserveAspectRatio="none" fill="none" aria-hidden="true"></svg>
+  <div class="w">
+    <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-t="seal">Exclusivo de OD Records Studios</span></span>
+    <h1><span data-t="h1a">La sesión se arma sola.</span><span class="grad" data-t="h1b">Tú mezclas.</span></h1>
+    <p class="lead" data-t="lead">Unity Session Pro reconoce cada instrumento, detecta el BPM y el tono, ordena todo según el flujo del estudio y crea la sesión en tu DAW con pistas, carpetas y buses.</p>
+    <div class="acts"><a class="btn" href="#demo" data-t="b2">Ver cómo ordena</a></div>
+    <p class="no" data-t="no">Tecnología de uso reservado. No disponible comercialmente.</p>
+    <button type="button" class="shot" data-zoom="session-pro/interfaz.png" aria-label="Ampliar la interfaz" data-ae="Enlarge the interface"><img src="session-pro/interfaz.png" width="1920" height="1012" alt="Interfaz de Unity Session Pro con 16 stems reconocidos, 93 BPM y tono C# menor" data-ae="Unity Session Pro interface with 16 recognized stems, 93 BPM and key C# minor"></button>
+    <div class="cap"><span data-t="cap">Interfaz real · clic para ampliar</span><span><span data-t="by">Diseñado por</span> <b>Nacho Peace</b> · Peace Audio Labs</span></div>
+  </div>
+</section>
+
+<style>
+.demo{padding:clamp(16px,3vw,32px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.rd{font-size:13px;color:var(--low)}.rd b{display:block;font:600 24px/1.2 "JetBrains Mono",monospace;color:#4b5563;transition:color .4s}.on .rd b{color:#fff}
+.bar .btn{margin-left:auto;background:linear-gradient(135deg,#3aa8ff,#00ffa3);color:#041017;border:0}
+#lista{list-style:none;margin:0;padding:0}
+#lista li{display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:center;height:46px;padding:0 12px;border-radius:9px;border-left:4px solid #334155;background:rgba(255,255,255,.025);margin-bottom:5px;font-size:14px;transition:border-color .4s,background .4s}
+#lista .f{font:13px "JetBrains Mono",monospace;color:var(--mid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lista .n{font:600 13px "JetBrains Mono",monospace;color:var(--low)}
+#lista .i,#lista .b,#lista .n{opacity:0;transition:opacity .4s}#lista .i{font-weight:600}#lista .b{color:var(--low);font-size:13px;text-align:right}
+#lista svg{width:100%;height:26px;color:#475569;transition:color .4s}
+#lista .r{border-color:var(--c)}#lista .r .i{opacity:1}#lista .r svg{color:var(--c)}
+#lista .s .n,#lista .s .b{opacity:1}
+.fold{margin-top:16px;font:13px/1.6 "JetBrains Mono",monospace;color:var(--low);overflow-wrap:anywhere}.fold b{color:var(--mint);font-weight:600}
+@media(max-width:720px){#lista li{grid-template-columns:22px minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:0 8px}#lista svg,#lista .b{display:none}#lista .f{font-size:12px}#lista .i{font-size:13px}.bar .btn{margin:0;width:100%}}
+</style>
+<section class="sec" id="demo"><div class="w">
+  <div class="head"><span class="k" data-t="dk">Demostración</span><h2 data-t="dh">Mira cómo se ordena una canción</h2><p data-t="dp">Así llega una carpeta de stems y así queda: cada instrumento reconocido, numerado y enviado a su bus.</p></div>
+  <div class="card demo" id="caja">
+    <div class="bar"><div class="rd">BPM<b id="bpm">– –</b></div><div class="rd"><span data-t="key">Tono</span><b id="tono">– –</b></div><div class="rd">Camelot<b id="cam">– –</b></div><button type="button" class="btn" id="go">Crear sesión</button></div>
+    <ol id="lista"></ol>
+    <p class="fold"><span data-t="fold">Carpeta de la canción:</span> <b id="dir">…</b></p>
+  </div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.flow article{grid-column:span 2;overflow:hidden;display:flex;flex-direction:column}.flow .g3{grid-column:span 3}
+.pic{height:210px;overflow:hidden;background:#090d14;border-bottom:1px solid var(--line);display:grid;place-items:center}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:0 0}.pic .fit{object-fit:contain;object-position:50% 50%;height:auto;max-height:100%}
+.tx{padding:22px 24px 26px}.tx h3{margin-bottom:8px}.tx h3 i{font:600 15px "JetBrains Mono",monospace;color:var(--cyan);margin-right:10px}.tx p{font-size:15px}
+.drop{width:calc(100% - 40px);height:calc(100% - 40px);border:2px dashed rgba(0,229,255,.4);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:center;justify-content:center;font:600 15px "JetBrains Mono",monospace;color:var(--cyan2)}.drop span{padding:7px 12px;border-radius:8px;background:rgba(0,229,255,.1)}
+.chk{list-style:none;margin:0;padding:0 24px;width:100%;font-size:14px;color:var(--mid)}.chk li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.chk li:last-child{border:0}.chk svg{width:17px;flex:none;color:#fbbf24}
+@media(max-width:980px){.flow article,.flow .g3{grid-column:span 3}}@media(max-width:640px){.flow article,.flow .g3{grid-column:1/-1}}
+</style>
+<section class="sec" id="flujo"><div class="w">
+  <div class="head"><span class="k" data-t="fk">Cómo funciona</span><h2 data-t="fh">Seis pasos, una sola ventana</h2></div>
+  <div class="flow">
+    <article class="card"><div class="pic"><div class="drop"><span>WAV</span><span>AIFF</span><span>FLAC</span><span>MP3</span></div></div><div class="tx"><h3><i>1</i><span data-t="s1">Carga los stems</span></h3><p data-t="s1p">Arrastra archivos o carpetas. Probado con hasta 35 stems a la vez, con acentos, ñ y formatos mezclados.</p></div></article>
+    <article class="card"><div class="pic"><img src="session-pro/stems.png" alt="Lista de stems reconocidos: Reese Bass, 808, Kick, Snare, Hi-Hat" data-ae="List of recognized stems: Reese Bass, 808, Kick, Snare, Hi-Hat" loading="lazy"></div><div class="tx"><h3><i>2</i><span data-t="s2">Reconoce cada instrumento</span></h3><p data-t="s2p">Por el nombre del archivo y por el sonido. Si corriges uno, lo aprende para la próxima.</p></div></article>
+    <article class="card"><div class="pic" style="background:#0e131b"><img class="fit" src="session-pro/tono.png" alt="93 BPM y C# menor, Camelot 12A, detectados con confianza alta" data-ae="93 BPM and C# minor, Camelot 12A, detected with high confidence" loading="lazy"></div><div class="tx"><h3><i>3</i><span data-t="s3">Detecta BPM y tono</span></h3><p data-t="s3p">Incluye el código Camelot. Puedes corregirlo a mano o usar ÷2 y ×2.</p></div></article>
+    <article class="card"><div class="pic"><ul class="chk" id="chk"><li data-t="c1">Stems saturados (clip)</li><li data-t="c2">Frecuencias de muestreo mezcladas</li><li data-t="c3">Duraciones distintas</li><li data-t="c4">Archivos dañados o vacíos</li></ul></div><div class="tx"><h3><i>4</i><span data-t="s4">Revisa antes de abrir</span></h3><p data-t="s4p">Te avisa de los problemas. Los archivos dañados o vacíos quedan fuera de la sesión.</p></div></article>
+    <article class="card"><div class="pic"><img src="session-pro/escucha.png" alt="Reproductor de mezcla y formas de onda de los stems con botones Solo y Mute" data-ae="Mix player and stem waveforms with Solo and Mute buttons" loading="lazy"></div><div class="tx"><h3><i>5</i><span data-t="s5">Escucha todo junto</span></h3><p data-t="s5p">Solo y Mute instantáneos por stem, y clic en la onda para saltar. Todo se deshace con ⌘Z o Ctrl+Z.</p></div></article>
+    <article class="card"><div class="pic" style="background:#06080c"><img class="fit" src="session-pro/crear.png" alt="Botones Drag to DAW, Export folder, selector de DAW y Create session" data-ae="Drag to DAW, Export folder, DAW selector and Create session buttons" loading="lazy"></div><div class="tx"><h3><i>6</i><span data-t="s6">Crea la sesión</span></h3><p data-t="s6p">Copia los stems numerados y renombrados, crea el proyecto del DAW y lo abre.</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:f}
+.fam li{counter-increment:f;background:#111a24;border:1px solid var(--c);padding:16px 18px;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 20%,#0b1017),#0b1017);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-weight:600;font-size:15px;line-height:1.35}
+.fam li::before{content:counter(f);display:block;font:600 22px "JetBrains Mono",monospace;color:var(--c);margin-bottom:6px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 36px;margin-top:32px;font-size:15px}.trio b{display:block;color:#fff;font-family:Montserrat,sans-serif;margin-bottom:4px}
+@media(max-width:900px){.fam{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:1fr;gap:20px}}
+</style>
+<section class="sec" id="orden"><div class="w">
+  <div class="head"><span class="k" data-t="ok">Arma tu sesión</span><h2 data-t="oh">El orden de Nacho Peace, en cada canción</h2><p data-t="op">Las pistas se agrupan por familias y cada familia llega con su propio bus.</p></div>
+  <ol class="fam" id="fam"></ol>
+  <div class="trio"><p data-t="t1"><b>Tres presets</b>Orden Nacho Peace, Clásico y Simple.</p><p data-t="t2"><b>A tu manera</b>Mueve familias, crea grupos y enciende o apaga instrumentos.</p><p data-t="t3"><b>Carpeta por canción</b>Artista - Canción - BPM - Tono, siempre igual.</p></div>
+</div></section>
+
+<style>
+.vs{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.vs>div{padding:clamp(24px,4vw,44px)}.vs .hoy{background:linear-gradient(160deg,rgba(0,229,255,.16),rgba(0,255,163,.1))}
+.vs h3{font-size:22px;margin-bottom:18px}.vs ul{list-style:none;margin:0;padding:0}.vs li{padding:12px 0;border-top:1px solid var(--line);color:var(--low)}.vs .hoy li{color:#fff;border-color:rgba(0,229,255,.22)}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3.4vw,44px);margin-bottom:24px}
+.num{display:block;font:900 clamp(64px,10vw,108px)/1 Montserrat,sans-serif;letter-spacing:-.03em;margin-bottom:8px}.tb h3{font-size:24px;margin-bottom:14px}
+.tb ul{list-style:none;margin:22px 0 0;padding:0}.tb li{padding:11px 0 11px 30px;border-top:1px solid var(--line);position:relative;color:var(--ink)}.tb li::before{content:"✓";position:absolute;left:0;color:var(--mint);font-weight:700}
+.tb figure{margin:0}.tb img{width:100%;height:auto;border-radius:12px;border:1px solid rgba(0,229,255,.25);box-shadow:0 20px 60px #000}.tb figcaption{margin-top:12px;font-size:13px;color:var(--low);text-align:center}
+@media(max-width:860px){.tb{grid-template-columns:1fr}}
+@media(max-width:700px){.vs{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="tiempo"><div class="w">
+  <div class="head"><span class="k" data-t="tk">Tiempo ahorrado</span><h2 data-t="th">Menos preparación, más mezcla</h2></div>
+  <div class="card tb">
+    <div><span class="num grad">~19 min</span><h3 data-t="tl">ahorrados por sesión</h3><p data-t="tp">Es el tiempo aproximado que toma ordenar, nombrar y rutear cada stem a mano. Unity Session Pro lo resuelve en un solo paso.</p>
+      <ul><li data-t="l1">Pistas en orden, por familias, cada una con su bus</li><li data-t="l2">Plantilla del DAW aplicada</li><li data-t="l3">Tempo y tono puestos en la sesión</li></ul></div>
+    <figure><img src="session-pro/sesion-lista.png" width="620" height="622" alt="Pantalla Sesión lista: 16 stems, 93 BPM, C#m y aproximadamente 19 minutos ahorrados" data-ae="Session ready screen: 16 stems, 93 BPM, C#m and approximately 19 minutes saved" loading="lazy"><figcaption data-t="fin">Pantalla «Sesión lista», al terminar cada sesión.</figcaption></figure>
+  </div>
+  <div class="card vs">
+    <div><h3 data-t="va">Preparar a mano</h3><ul><li data-t="a1">Escuchar cada archivo para saber qué es</li><li data-t="a2">Renombrar y numerar uno por uno</li><li data-t="a3">Buscar el BPM y el tono</li><li data-t="a4">Descubrir un clip a mitad de la mezcla</li><li data-t="a5">Crear pistas, carpetas y buses</li></ul></div>
+    <div class="hoy"><h3 data-t="vb">Con Unity Session Pro</h3><ul><li data-t="e1">Instrumentos reconocidos al cargar</li><li data-t="e2">Archivos numerados y renombrados</li><li data-t="e3">BPM, tono y Camelot detectados</li><li data-t="e4">Aviso de clips antes de empezar</li><li data-t="e5">Sesión creada y abierta en el DAW</li></ul></div>
+  </div>
+  
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}.two>div{padding:clamp(24px,3.4vw,40px)}
+dl{margin:22px 0 0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}dt{color:var(--low)}dd{margin:0;font-weight:600}
+.acc{border-color:rgba(212,175,55,.5);background:radial-gradient(circle at 85% 0,rgba(212,175,55,.22),transparent 60%),#0d0e11;display:flex;flex-direction:column}
+.acc .k{color:var(--gold2)}.acc p{margin:14px 0 0}.acc .lock{width:64px;color:var(--gold);margin-bottom:22px}.acc .dec{margin-top:auto;padding-top:22px;color:var(--gold2);font:700 19px/1.35 Montserrat,sans-serif}
+.aut{margin-top:24px;padding:0;overflow:hidden}.aut .pz{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}.aut .pz img{width:100%;height:auto}.aut .ab{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;padding:clamp(24px,3.4vw,40px)}.aut .ab>div{flex:1 1 420px}.aut p{margin-top:10px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--low)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px}footer a{color:var(--cyan2);padding:12px 0}
+dialog{max-width:min(1900px,96vw);width:96vw;padding:0;border:1px solid rgba(0,229,255,.4);border-radius:14px;background:#06090e;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.88)}dialog img{width:100%;min-width:900px}dialog button{position:sticky;left:0;top:0;width:100%;min-height:44px;border:0;background:#101722;font-weight:600}
+</style>
+<section class="sec" id="ficha"><div class="w">
+  <div class="two">
+    <div class="card"><span class="k" data-t="ek">Compatibilidad</span><h2 data-t="eh">Especificaciones</h2><dl>
+      <div><dt data-t="x1">Sistemas</dt><dd>Windows · macOS (Apple Silicon / Intel)</dd></div>
+      <div><dt data-t="x2">Tipo</dt><dd data-t="x2v">Aplicación de escritorio</dd></div>
+      <div><dt data-t="x3">Formatos</dt><dd>WAV · AIFF · FLAC · MP3</dd></div>
+      <div><dt data-t="x4">DAW compatibles</dt><dd data-t="x4v">Pro Tools · Fender Studio Pro · FL Studio · Logic Pro · Ableton Live, entre otros</dd></div>
+      <div><dt data-t="x5">Aprendizaje continuo</dt><dd data-t="x5v">Aprende de tus correcciones de instrumento</dd></div>
+    </dl></div>
+    <div class="card acc" id="acceso"><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg><span class="k" data-t="ak">Acceso reservado</span><h2 data-t="ah">Tecnología propia, de uso exclusivo</h2><p data-t="ap">Unity Session Pro fue desarrollado por Nacho Peace para las producciones de OD Records Studios. No se comercializa ni se distribuye al público.</p><p class="dec" data-t="ap2">El acceso se otorga únicamente por designación de Peace Audio Labs.</p></div>
+  </div>
+  <div class="card aut"><button type="button" class="pz" data-zoom="session-pro/poster.jpg" aria-label="Ampliar el póster" data-ae="Enlarge the poster"><img src="session-pro/poster.jpg" width="1600" height="711" alt="Nacho Peace en su estudio: póster de Unity Session Pro, Peace Audio Labs" data-ae="Nacho Peace in his studio: Unity Session Pro poster, Peace Audio Labs" loading="lazy"></button>
+    <div class="ab"><div><h3 data-t="uh" style="font-size:24px">Creado por quien lo usa en el estudio</h3><p data-t="up">Con 18 años de trayectoria en el audio profesional y más de 800 canciones trabajadas, Nacho Peace diseñó Unity Session Pro para su propio flujo de trabajo.</p></div><a class="btn" href="https://www.nachopeace.com" target="_blank" rel="noopener noreferrer" data-t="ub">Visitar nachopeace.com</a></div></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 Peace Audio Labs · Designed by Nacho Peace</span><a href="index.html" data-t="fb">← Volver al portal principal</a></div></footer>
+<dialog id="zoom"><button type="button" data-t="zc">Cerrar</button><img alt="Interfaz de Unity Session Pro ampliada" data-ae="Unity Session Pro interface enlarged"></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- Textos en inglés (el español está en el HTML) ---------- */
+const EN={n1:'Demo',n2:'How it works',n3:'Time',n4:'Specs',vip:'Internal use',seal:'Exclusive to OD Records Studios',h1a:'The session builds itself.',h1b:'You mix.',lead:'Unity Session Pro recognizes every instrument, detects BPM and key, sorts everything to the studio workflow and builds the session in your DAW with tracks, folders and buses.',b2:'See it sort',no:'Reserved-use technology. Not commercially available.',cap:'Real interface · click to enlarge',by:'Designed by',
+dk:'Demo',dh:'Watch a song fall into order',dp:'This is how a stem folder arrives, and how it ends up: every instrument recognized, numbered and sent to its bus.',key:'Key',fold:'Song folder:',
+fk:'How it works',fh:'Six steps, one window',s1:'Load the stems',s1p:'Drag in files or folders. Tested with up to 35 stems at once, with accents, ñ and mixed formats.',s2:'Recognizes each instrument',s2p:'By file name and by sound. Correct one and it learns for next time.',s3:'Detects BPM and key',s3p:'Camelot code included. Correct it by hand or use ÷2 and ×2.',c1:'Clipped stems',c2:'Mixed sample rates',c3:'Different lengths',c4:'Damaged or empty files',s4:'Checks before you open',s4p:'It warns you about problems. Damaged or empty files stay out of the session.',s5:'Hear it all together',s5p:'Instant Solo and Mute per stem, and click the waveform to jump. Undo everything with ⌘Z or Ctrl+Z.',s6:'Creates the session',s6p:'Copies the stems numbered and renamed, creates the DAW project and opens it.',
+ok:'Build your session',oh:'The Nacho Peace order, on every song',op:'Tracks are grouped by family, and each family arrives with its own bus.',t1:'<b>Three presets</b>Nacho Peace Order, Classic and Simple.',t2:'<b>Your way</b>Move families, create groups and switch instruments on or off.',t3:'<b>One folder per song</b>Artist - Song - BPM - Key, always the same.',
+tk:'Time saved',th:'Less prep, more mixing',va:'Prepping by hand',a1:'Listening to each file to know what it is',a2:'Renaming and numbering one by one',a3:'Finding the BPM and key',a4:'Discovering a clip halfway through the mix',a5:'Creating tracks, folders and buses',vb:'With Unity Session Pro',e1:'Instruments recognized on load',e2:'Files numbered and renamed',e3:'BPM, key and Camelot detected',e4:'Clip warning before you start',e5:'Session created and opened in the DAW',fin:'“Session ready” screen, shown when each session is created.',tl:'saved per session',tp:'The approximate time it takes to sort, name and route every stem by hand. Unity Session Pro does it in a single step.',l1:'Tracks in order, by family, each with its own bus',l2:'DAW template applied',l3:'Tempo and key set in the session',
+ek:'Compatibility',eh:'Specifications',x1:'Systems',x2:'Type',x2v:'Desktop application',x3:'Formats',x4:'Compatible DAWs',x4v:'Pro Tools · Fender Studio Pro · FL Studio · Logic Pro · Ableton Live, among others',x5:'Continuous learning',x5v:'Learns from your instrument corrections',
+ak:'Reserved access',ah:'Proprietary technology, exclusive use',ap:'Unity Session Pro was developed by Nacho Peace for productions at OD Records Studios. It is not sold or distributed to the public.',ap2:'Access is granted solely by designation of Peace Audio Labs.',uh:'Made by the person who uses it in the studio',up:'With 18 years in professional audio and more than 800 songs worked on, Nacho Peace designed Unity Session Pro for his own workflow.',ub:'Visit nachopeace.com',fb:'← Back to the main portal',zc:'Close'};
+const ES={};document.querySelectorAll('[data-t]').forEach(e=>ES[e.dataset.t]=e.innerHTML);
+let L='es';
+
+/* ---------- Familias y stems de la demostración ---------- */
+const FAM=[['Bajos','Bass','#c97b4e'],['Batería','Drums','#e5b53a'],['Melodía','Melody','#4fa8ff'],['Guitarras acústicas','Acoustic guitars','#8bc34a'],['Guitarras eléctricas','Electric guitars','#36c48f'],['Cuerdas','Strings','#b58cff'],['Metales','Brass','#f0935a'],['Vocal chops','Vocal chops','#ff7ac0'],['Voces','Vocals','#ff5f7e'],['Otros','Other','#8fa3b8']];
+const ST=[['coros_final_v2.wav',8,'Coros','Backing vocals'],['808 NUEVO.wav',0,'808','808'],['audio_014.wav',2,'Piano','Piano'],['hihat (14).wav',1,'Hi-Hat','Hi-Hat'],['VOZ PRINCIPAL ok.wav',8,'Voz principal','Lead vocal'],['kick BPM-90.wav',1,'Kick','Kick'],['gtr acústica dbl.mp3',3,'Guitarra acústica','Acoustic guitar'],['snr_top.wav',1,'Snare','Snare'],['strings españa.flac',5,'Cuerdas','Strings']];
+const ORDEN=[1,5,7,3,2,6,8,4,0];
+const lista=$('#lista'),caja=$('#caja'),go=$('#go');let fase=0,vez=0;
+const onda=k=>{let d='';for(let x=0;x<60;x++){const h=2+Math.abs(Math.sin(x*.37*(k%3+1)+k)*Math.sin(x*.11+k*2))*10;d+=`M${x*4+2} ${13-h}V${13+h}`}return `<svg viewBox="0 0 240 26" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="2.4"/></svg>`};
+const filas=ST.map((s,k)=>{const li=document.createElement('li');li.style.setProperty('--c',FAM[s[1]][2]);li.innerHTML=`<span class="n"></span><span class="f">${s[0]}</span><span class="i"></span>${onda(k)}<span class="b"></span>`;lista.append(li);return li});
+const pausa=t=>new Promise(r=>setTimeout(r,quieto?0:t));
+function mover(orden){const a=filas.map(f=>f.getBoundingClientRect().top);orden.forEach(k=>lista.append(filas[k]));if(!quieto)filas.forEach((f,k)=>{const d=a[k]-f.getBoundingClientRect().top;if(d)f.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.16,1,.3,1)'})})}
+function rotulos(){const e=L=='en';filas.forEach((f,k)=>{f.querySelector('.i').textContent=ST[k][e?3:2];f.querySelector('.b').textContent='→ Bus '+FAM[ST[k][1]][e?1:0]});
+  go.textContent=fase==2?(e?'Start over':'Volver a empezar'):fase==1?(e?'Sorting…':'Ordenando…'):(e?'Create session':'Crear sesión');
+  $('#dir').textContent=fase==2?(e?'Artist - Song - 90 - Em':'Artista - Canción - 90 - Em'):'…';
+  $('#fam').innerHTML=FAM.map(f=>`<li style="--c:${f[2]}">${f[e?1:0]}</li>`).join('')}
+function datos(v){caja.classList.toggle('on',v);$('#bpm').textContent=v?'90':'– –';$('#tono').textContent=v?'Em':'– –';$('#cam').textContent=v?'9A':'– –'}
+async function correr(){vez=1;if(fase==1)return;if(fase==2){fase=0;filas.forEach(f=>f.className='');datos(false);mover(ST.map((_,k)=>k));rotulos();return}
+  fase=1;rotulos();for(const f of filas){f.className='r';await pausa(170)}datos(true);await pausa(650);
+  mover(ORDEN);ORDEN.forEach((k,i)=>{filas[k].querySelector('.n').textContent=String(i+1).padStart(2,'0');filas[k].classList.add('s')});await pausa(800);fase=2;rotulos()}
+go.addEventListener('click',correr);
+const vista=new IntersectionObserver(e=>{if(e[0].isIntersecting){vista.disconnect();if(!vez)correr()}},{threshold:.45});vista.observe(caja);
+
+/* ---------- Idioma ---------- */
+const MD=document.querySelector('meta[name=description]'),MES=MD.content,MEN='Unity Session Pro sorts your stems, detects BPM and key and builds the session in your DAW. Exclusive in-house technology of Peace Audio Labs and OD Records Studios.';
+function idioma(l,guardar){L=l;document.documentElement.lang=l;MD.content=l=='en'?MEN:MES;if(guardar)try{localStorage.setItem('usp-lang',l)}catch(e){}
+  document.querySelectorAll('[data-ae]').forEach(e=>{const a=e.tagName=='IMG'?'alt':'aria-label';e.dataset.ao=e.dataset.ao||e.getAttribute(a);e.setAttribute(a,l=='en'?e.dataset.ae:e.dataset.ao)});document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=(l=='en'?EN:ES)[e.dataset.t]);document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==l));
+  document.querySelectorAll('#chk li').forEach(x=>x.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19zM12 10v4M12 17v.1"/></svg>'));
+  rotulos()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>idioma(b.dataset.lang,true)));
+let ini;try{ini=localStorage.getItem('usp-lang')}catch(e){}
+idioma(ini||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'));
+
+/* ---------- Hilos del fondo: enredados a la izquierda, en orden a la derecha ---------- */
+$('#hilos').innerHTML=FAM.map((f,i)=>{let d='';const y=110+i*36;for(let x=0;x<=1400;x+=20){const m=Math.max(0,1-x/900)**1.3;d+=(x?'L':'M')+x+' '+(y+m*(Math.sin(x*.011+i*1.9)*130+Math.sin(x*.023+i*3.1)*50)).toFixed(1)}return `<path d="${d}" stroke="${f[2]}" stroke-width="2"/>`}).join('');
+
+/* ---------- Ampliar captura ---------- */
+const z=$('#zoom');document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{z.querySelector('img').src=b.dataset.zoom;z.showModal()}));z.addEventListener('click',()=>z.close());
+}
+</script>
+</body>
+</html>
