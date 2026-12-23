@@ -114,6 +114,7 @@
   if (R || !('IntersectionObserver' in window)) { rv.forEach(show); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }); }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
   rv.forEach(function (el) { io.observe(el); });
+  var tk = 0; addEventListener('scroll', function () { if (tk) return; tk = requestAnimationFrame(function () { tk = 0; var h = innerHeight * 0.95; document.querySelectorAll('.pm-rv:not(.pm-on)').forEach(function (el) { if (el.getBoundingClientRect().top < h) show(el); }); }); }, { passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
 })();

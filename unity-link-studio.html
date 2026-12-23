@@ -246,5 +246,6 @@ var t=document.getElementById('tilt');if(t&&H&&!R){var p=t.closest('.stage');p.a
 if(H&&!R)document.querySelectorAll('.ad').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform='perspective(900px) rotateY('+((x-.5)*6)+'deg) rotateX('+((.5-y)*5)+'deg) translateY(-3px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})});
 })();
 </script>
+<script>(function(){var t=0;function c(){t=0;var h=innerHeight*0.95;document.querySelectorAll(".rv:not(.on)").forEach(function(e){if(e.getBoundingClientRect().top<h)e.classList.add("on")})}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(c)},{passive:true});addEventListener("load",c)})();</script>
 </body>
 </html>
