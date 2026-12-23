@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UnityLink | Peace Audio Labs</title>
+<meta name="description" content="UnityLink, herramienta exclusiva de OD Records Studios y Peace Audio Labs para transmitir sesiones en vivo desde el DAW con calidad de estudio. Acceso privado.">
+<meta name="theme-color" content="#060b14">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b14;--navy:#0a1424;--card:#0e1a2c;--line:rgba(148,200,255,.10);--cy:#38bdf8;--mint:#2ee6c5;--ink:#eef4fb;--mid:#b3c2d3;--low:#7c8ea3;--gold:#d4af37;--gold2:#f2d27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:inherit;text-decoration:none} img{display:block;max-width:100%;height:auto} p{margin:0} h1,h2,h3{margin:0}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.lbl{font-family:Barlow,sans-serif;font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mint)}
+.grad{background:linear-gradient(90deg,var(--cy),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.t{font-family:Barlow,sans-serif;font-weight:600;font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 18px}
+.lead{color:var(--mid);font-size:17px;line-height:1.75;font-weight:300}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(6,11,20,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .w{height:72px;display:flex;align-items:center;gap:18px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:600 12px Barlow,sans-serif;letter-spacing:.18em;color:var(--mid)}
+.back:hover{color:var(--ink);border-color:rgba(46,230,197,.4)}
+.wm{display:flex;align-items:center;gap:10px;font:500 18px Barlow,sans-serif;letter-spacing:.32em;min-height:44px}
+.wm img{height:26px;width:auto}
+.wm b{font-weight:500}
+.nav{display:flex;gap:26px;margin-left:auto;font:500 14px Barlow,sans-serif;letter-spacing:.06em;color:var(--mid)} .nav a{padding:10px 2px} .nav a:hover{color:var(--ink)}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:#040810;margin-left:8px}
+.lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--low);font:600 12px Barlow,sans-serif;letter-spacing:.14em;cursor:pointer}
+.lang [aria-pressed=true]{background:linear-gradient(90deg,var(--cy),var(--mint));color:#04121a}
+@media(max-width:980px){.nav{display:none}.lang{margin-left:auto}}
+@media(max-width:560px){.back i{display:none}.wm img{height:19px}.top .w{gap:10px}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 100px;background:radial-gradient(70% 60% at 50% 0,#0d2036,transparent 70%),var(--bg)}
+.au{position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen;pointer-events:none;z-index:0;opacity:.6}
+.au.a{width:640px;height:420px;left:calc(50% - 600px);top:-140px;background:radial-gradient(closest-side,rgba(56,189,248,.55),transparent);animation:a1 17s ease-in-out infinite alternate}
+.au.b{width:600px;height:400px;left:calc(50% - 20px);top:-120px;background:radial-gradient(closest-side,rgba(46,230,197,.42),transparent);animation:a2 21s ease-in-out infinite alternate}
+.au.c{width:560px;height:360px;left:calc(50% - 280px);top:220px;background:radial-gradient(closest-side,rgba(37,99,235,.32),transparent);animation:a3 24s ease-in-out infinite alternate}
+@keyframes a1{to{transform:translate(170px,70px) scale(1.2)}}@keyframes a2{to{transform:translate(-190px,50px) scale(.85)}}@keyframes a3{to{transform:translate(80px,-60px) scale(1.25)}}
+.hero .w{text-align:center}
+.excl{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.07);color:var(--gold2);font:600 12px Barlow,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.excl svg{width:14px}
+.brand{margin:34px auto 12px;max-width:min(760px,88%)}.brand img{width:100%;height:auto;filter:drop-shadow(0 10px 40px rgba(46,230,197,.18))}
+.brand svg{width:clamp(64px,8vw,104px)}
+.brand h1{font:400 clamp(44px,8vw,104px)/1 Barlow,sans-serif;letter-spacing:.24em;margin-right:-.24em}
+.brand h1 b{font-weight:400}
+.tag{font:500 clamp(17px,2.1vw,24px) Barlow,sans-serif;letter-spacing:.04em;color:var(--ink);margin-top:14px}
+.hero .lead{max-width:640px;margin:18px auto 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.chips span{padding:7px 13px;border-radius:999px;border:1px solid var(--line);font:600 11px Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);background:rgba(10,20,36,.6)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:15px 28px;border-radius:12px;background:linear-gradient(90deg,var(--cy),var(--mint));color:#04121a;font:700 13px Barlow,sans-serif;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 14px 40px -12px rgba(46,230,197,.55)}
+.cta span{transition:transform .3s}.cta:hover span{transform:translateY(3px)}
+.priv{margin-top:16px;font-size:13px;color:var(--low)}
+.stage{margin:64px auto 0;max-width:1000px;perspective:1400px}
+.frame{position:relative;border-radius:20px;padding:10px;background:linear-gradient(180deg,rgba(56,189,248,.45),rgba(46,230,197,.12) 40%,rgba(255,255,255,.04));box-shadow:0 60px 120px -30px #000,0 0 120px rgba(56,189,248,.14);transition:transform .4s ease-out}
+.frame img{border-radius:12px;width:100%}
+.frame:after{content:"";position:absolute;inset:10px;border-radius:12px;background:linear-gradient(105deg,transparent 40%,rgba(220,250,255,.12) 50%,transparent 60%);background-size:260% 100%;background-position:150% 0;animation:sh 7s ease-in-out 2.5s infinite;pointer-events:none}
+@keyframes sh{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
+.float{animation:fl 8s ease-in-out infinite}@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -10px}}
+/* sections */
+.sec{position:relative;padding:110px 0;border-top:1px solid var(--line);overflow:hidden}
+.what{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,26,44,.9),rgba(9,17,30,.9))}
+.steps b{font:600 24px Barlow,sans-serif;color:var(--mint)}
+.steps strong{display:block;font:600 17px Barlow,sans-serif;letter-spacing:.02em;color:var(--ink)} .steps span{font-size:14px;color:var(--low)}
+.for{background:linear-gradient(180deg,#07101c,#060b14)}
+.for .hd{text-align:center;max-width:760px;margin:0 auto 54px}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.aud div{padding:30px 26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,26,44,.9),rgba(8,15,27,.95));position:relative;overflow:hidden}
+.aud div:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),var(--mint),transparent)}
+.aud i{display:flex;width:46px;height:46px;border-radius:12px;align-items:center;justify-content:center;background:rgba(46,230,197,.08);border:1px solid rgba(46,230,197,.25);margin-bottom:20px}
+.aud i svg{width:22px;color:var(--mint)}
+.aud h3{font:600 20px Barlow,sans-serif;margin-bottom:8px} .aud p{font-size:14.5px;color:var(--mid);line-height:1.7}
+.seal{margin:36px auto 0;max-width:760px;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:16px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.05);color:var(--mid);font-size:14.5px;line-height:1.6}
+.seal svg{width:26px;flex:none;color:var(--gold)}
+.adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ad{padding:30px 26px 28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(14,26,44,.85),rgba(8,15,27,.92));position:relative;overflow:hidden;transition:transform .35s ease-out,border-color .35s}
+.ad:before{content:"";position:absolute;inset:0;border-radius:20px;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(46,230,197,.09),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.ad:hover{border-color:rgba(46,230,197,.35)} .ad:hover:before{opacity:1}
+.ad .ic{display:flex;width:52px;height:52px;border-radius:14px;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(46,230,197,.14),rgba(56,189,248,.06));border:1px solid rgba(46,230,197,.28);box-shadow:0 10px 30px -12px rgba(46,230,197,.45);transition:transform .35s}.ad .ic svg{width:24px;color:var(--mint)}.ad:hover .ic{transform:translateY(-3px) scale(1.05)}
+.ad h3{font:600 21px/1.25 Barlow,sans-serif;margin:14px 0 12px}
+.ad p{font-size:14.5px;line-height:1.75;color:var(--mid)}
+.vis .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.vis .hd p{max-width:440px}
+.shotwrap{position:relative}
+.pin{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(6,11,20,.88);border:1px solid rgba(46,230,197,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:var(--mid);max-width:250px;box-shadow:0 20px 40px -10px #000}
+.pin b{display:block;font:600 12px Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.pin:before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(46,230,197,.18),0 0 14px var(--mint);animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px rgba(46,230,197,.05),0 0 14px var(--mint)}}
+.p1{left:-2%;top:30%}.p2{left:36%;top:5%}.p3{right:-2%;top:18%}.p4{left:4%;bottom:-6%}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:70px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.spec div{padding:22px 22px 20px;border-right:1px solid var(--line);background:rgba(10,20,36,.5)} .spec div:last-child{border:0}
+.spec small{display:block;font:600 11px Barlow,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--low);margin-bottom:6px}
+.spec b{font:600 18px Barlow,sans-serif;color:var(--ink)}
+.eco{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:center}
+.eco .img{border-radius:18px;padding:8px;background:linear-gradient(180deg,rgba(46,230,197,.35),rgba(56,189,248,.08));box-shadow:0 40px 90px -30px #000} .eco .img img{border-radius:12px}
+.lk{display:inline-flex;gap:10px;margin-top:26px;font:600 13px Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);border-bottom:1px solid rgba(46,230,197,.4);padding-bottom:6px}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;text-align:center;background:#04080f}
+.sig small{display:block;font:600 11px Barlow,sans-serif;letter-spacing:.4em;color:var(--low)}
+.sig span{display:block;font:400 54px/1.1 'Great Vibes',cursive;background:linear-gradient(90deg,#f6e7b0,#d4af37 60%,#b8901f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:4px 10px}
+.sig i{display:block;width:180px;height:1px;margin:4px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+footer .web{display:block;width:max-content;margin:6px auto 0;padding:8px 4px} footer .web:hover{color:var(--mint)}
+footer .org{margin-top:22px;font:600 12px Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+footer .bk{display:inline-block;margin-top:14px;padding:12px 4px;font-size:13px;color:var(--low)} footer .bk:hover{color:var(--ink)}
+/* motion */
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.zoom{transform:translateY(50px) scale(.93)}.rv.left{transform:translateX(-60px)}.rv.right{transform:translateX(70px)}
+.rv.on{opacity:1;transform:none}
+
+.pin.rv{transform:scale(.85)}.pin.rv.on{transform:none}
+@media(max-width:1000px){.what,.eco{grid-template-columns:1fr;gap:40px}.aud,.adv{grid-template-columns:1fr 1fr}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(2){border-right:0}.spec div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.pin{position:static;max-width:none;margin-top:10px}.shotwrap{display:flex;flex-direction:column}.shotwrap .frame{order:-1;margin-bottom:8px}}
+@media(max-width:640px){.w{padding:0 18px}.aud,.adv{grid-template-columns:1fr}.sec{padding:80px 0}.hero{padding:60px 0 70px}.sig span{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none}*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="back" href="index.html#unity" aria-label="Peace Audio Labs">←<i style="font-style:normal">&nbsp; PEACE AUDIO LABS</i></a>
+  <a class="wm" href="#top"><img src="unity/unitylink-logo.png" width="1200" height="172" alt="UnityLink"></a>
+  <nav class="nav"><a href="#que-es" data-t="n1">Qué es</a><a href="#para-quien" data-t="n2">Para quién</a><a href="#ventajas" data-t="n3">Ventajas</a><a href="#interfaz" data-t="n4">Interfaz</a></nav>
+  <div class="lang"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="au a"></div><div class="au b"></div><div class="au c"></div>
+  <div class="w">
+    <span class="excl rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-t="excl">Línea Unity · Acceso privado</span></span>
+    <h1 class="brand rv zoom" style="--d:.25s"><img src="unity/unitylink-logo.png" width="1200" height="172" alt="UnityLink"></h1>
+    <p class="tag rv" style="--d:.5s" data-t="tag">Herramienta exclusiva de Nacho Peace y OD Records Studios</p>
+    <p class="lead rv" style="--d:.65s" data-t="lead">La sesión en vivo, directamente desde el DAW, para que cada cliente escuche lo mismo que suena en la sala, esté donde esté.</p>
+    <div class="chips rv" style="--d:.8s"><span>VST3</span><span>AU</span><span>Standalone</span><span>Windows · macOS</span></div>
+    <a class="cta rv" style="--d:.95s" href="#que-es"><span data-t="cta">Conocer UnityLink</span><span>↓</span></a>
+    <p class="priv rv" style="--d:1.05s" data-t="priv">Reservada en exclusiva para los clientes y colaboradores de OD Records Studios.</p>
+    <div class="stage rv zoom" style="--d:.4s"><div class="float"><div class="frame" id="tilt"><img src="unity/link.png" width="1429" height="880" alt="Interfaz de UnityLink: transmisión en vivo, sala privada con código QR y talkback del cliente" data-ae="UnityLink interface: live transmission, private room with QR code and client talkback"></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="que-es"><div class="w what">
+  <div>
+    <span class="lbl rv" data-t="w_l">Qué es</span>
+    <h2 class="t rv" style="--d:.1s" data-t="w_t">Cada sesión, a un clic de distancia.</h2>
+    <p class="lead rv" style="--d:.2s" data-t="w_p">UnityLink se coloca al final del bus master y transmite en tiempo real todo lo que suena en el DAW. El cliente se conecta desde el navegador de su teléfono o computadora, sin instalar nada, y sigue la sesión mientras se trabaja. Sin videollamadas, sin aplicaciones externas y sin pérdida de calidad.</p>
+  </div>
+  <ol class="steps">
+    <li class="rv right" style="--d:.1s"><b>01</b><div><strong data-t="s1">Inserta UnityLink en el master</strong><span data-t="s1p">Como último plugin de la cadena, en VST3, AU o en modo Standalone.</span></div></li>
+    <li class="rv right" style="--d:.22s"><b>02</b><div><strong data-t="s2">Pulsa GO LIVE</strong><span data-t="s2p">La transmisión comienza al instante, sin afectar la sesión.</span></div></li>
+    <li class="rv right" style="--d:.34s"><b>03</b><div><strong data-t="s3">Comparte la sala</strong><span data-t="s3p">El cliente accede con el código de sala o escaneando el QR.</span></div></li>
+    <li class="rv right" style="--d:.46s"><b>04</b><div><strong data-t="s4">Escucha y comenta</strong><span data-t="s4p">Sus notas llegan al plugin con el minuto exacto de la canción.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="sec for" id="para-quien"><div class="w">
+  <div class="hd"><span class="lbl rv" data-t="f_l">Para quién es</span>
+    <h2 class="t rv" style="--d:.1s" data-t="f_t">Para quienes ya trabajan con nosotros.</h2>
+    <p class="lead rv" style="--d:.2s" data-t="f_p">UnityLink no se vende ni se descarga en ningún sitio. Existe para los clientes exclusivos de OD Records Studios, y el acceso se otorga de forma privada a cada uno de ellos.</p></div>
+  <div class="aud">
+    <div class="rv zoom" style="--d:.05s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></i><h3 data-t="a1">Clientes del estudio</h3><p data-t="a1p">Artistas que mezclan o masterizan con nosotros y siguen su sesión en vivo desde cualquier lugar del mundo.</p></div>
+    <div class="rv zoom" style="--d:.2s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 11v4M11 10v6M15 12v2M19 11v4"/></svg></i><h3 data-t="a2">Productores</h3><p data-t="a2p">Productores que colaboran con OD Records Studios y comparten su trabajo con la misma calidad del estudio.</p></div>
+    <div class="rv zoom" style="--d:.35s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></i><h3 data-t="a3">Ingenieros asociados</h3><p data-t="a3p">Ingenieros vinculados al estudio que trabajan con nuestras herramientas y nuestros estándares.</p></div>
+  </div>
+  <div class="seal rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-t="seal">No existe versión pública, prueba abierta ni descarga libre. El acceso a UnityLink se otorga de forma personal, directamente desde Peace Audio Labs.</span></div>
+</div></section>
+
+<section class="sec" id="ventajas"><div class="w">
+  <div style="text-align:center;max-width:760px;margin:0 auto 54px"><span class="lbl rv" data-t="v_l">Ventajas</span><h2 class="t rv" style="--d:.1s" data-t="v_t">Una forma distinta de compartir cada sesión.</h2></div>
+  <div class="adv">
+    <article class="ad rv zoom" style="--d:.05s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span><h3 data-t="v1">Exclusividad real</h3><p data-t="v1p">UnityLink no figura en tiendas ni catálogos. Es una herramienta propia, reservada a quienes trabajan con el estudio, y por eso constituye una ventaja discreta: cada cliente vive una experiencia que no encontrará en otro lugar.</p></article>
+    <article class="ad rv zoom" style="--d:.18s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="14" width="4.5" height="7" rx="1.5"/><rect x="17" y="14" width="4.5" height="7" rx="1.5"/></svg></span><h3 data-t="v2">Fidelidad de estudio en cada transmisión</h3><p data-t="v2p">Las plataformas de videollamada están diseñadas para la voz: comprimen, reducen la dinámica y procesan el sonido. UnityLink transmite en Opus de alta calidad o en PCM de 24 bits sin pérdida, a la misma frecuencia de muestreo de la sesión.</p></article>
+    <article class="ad rv zoom" style="--d:.31s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6M4 11V3M12 21v-8M12 9V3M20 21v-4M20 13V3M1.5 15h5M9.5 9h5M17.5 17h5"/></svg></span><h3 data-t="v3">Una escucha idéntica a la del estudio</h3><p data-t="v3p">Sin normalización ni procesamiento intermedio, el cliente escucha a 0 dB, igual que el master. El plugin y el reproductor muestran el mismo pico en dBFS, lo que garantiza que ambas partes oyen exactamente lo mismo.</p></article>
+    <article class="ad rv zoom" style="--d:.05s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><h3 data-t="v4">Desarrollo y soporte propios</h3><p data-t="v4p">UnityLink se desarrolla y se mantiene dentro de Peace Audio Labs. Cada mejora surge del trabajo diario en el estudio y llega directamente a quienes lo utilizan, sin depender de un fabricante externo.</p></article>
+    <article class="ad rv zoom" style="--d:.18s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3 data-t="v5">Acceso para clientes exclusivos</h3><p data-t="v5p">Como cliente exclusivo, productor o ingeniero asociado, se accede a herramientas que no existen en ningún otro estudio. Es una de las formas en que cuidamos cada proyecto.</p></article>
+    <article class="ad rv zoom" style="--d:.31s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></svg></span><h3 data-t="v6">Diseño con estándar de producción</h3><p data-t="v6p">Cada detalle de la interfaz responde al estándar de producción de OD Records Studios, con la firma de su creador integrada como sello de autenticidad.</p></article>
+  </div>
+</div></section>
+
+<section class="sec for" id="interfaz"><div class="w vis">
+  <div class="hd"><div><span class="lbl rv" data-t="i_l">La interfaz</span><h2 class="t rv" style="--d:.1s" data-t="i_t">Todo en una sola ventana.</h2></div><p class="lead rv" style="--d:.2s" data-t="i_p">Tres paneles claros: la señal que se envía, la sala del cliente y su respuesta.</p></div>
+  <div class="shotwrap">
+    <div class="frame rv zoom" style="--d:.1s"><img src="unity/link.png" width="1429" height="880" alt="Paneles de UnityLink: transmisión, sala privada y talkback" data-ae="UnityLink panels: transmission, private room and talkback" loading="lazy"></div>
+    <div class="pin p1 rv" style="--d:.5s"><div><b data-t="p1">GO LIVE</b><span data-t="p1p">Inicio de la transmisión y medidor de la señal enviada.</span></div></div>
+    <div class="pin p2 rv" style="--d:.65s"><div><b data-t="p2">Sala privada</b><span data-t="p2p">Código de sala y QR para que el cliente se conecte.</span></div></div>
+    <div class="pin p3 rv" style="--d:.8s"><div><b data-t="p3">Talkback</b><span data-t="p3p">La voz del cliente en los monitores del estudio, en tiempo real.</span></div></div>
+    <div class="pin p4 rv" style="--d:.95s"><div><b data-t="p4">Calidad</b><span data-t="p4p">De Opus de alta calidad a PCM de 24 bits sin pérdida.</span></div></div>
+  </div>
+  <div class="spec rv">
+    <div><small data-t="k1">Formatos</small><b>VST3 · AU · Standalone</b></div>
+    <div><small data-t="k2">Calidad</small><b data-t="k2v">Hasta PCM 24 bit</b></div>
+    <div><small data-t="k3">Latencia</small><b data-t="k3v">Desde ~80 ms</b></div>
+    <div><small data-t="k4">Cliente</small><b data-t="k4v">Navegador, sin instalar</b></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w eco">
+  <div class="img rv left"><img src="unity/link-studio.png" width="1920" height="914" alt="UnityLink Studio: proyecto privado de un cliente" data-ae="UnityLink Studio: a client's private project" loading="lazy"></div>
+  <div><span class="lbl rv" data-t="e_l">Ecosistema Unity</span>
+    <h2 class="t rv" style="--d:.1s" data-t="e_t">Junto a UnityLink Studio.</h2>
+    <p class="lead rv" style="--d:.2s" data-t="e_p">UnityLink trabaja con UnityLink Studio, el espacio privado donde cada proyecto vive después de la sesión: escucha, comentarios, aprobación y entregas, con un enlace propio para cada cliente.</p>
+    <a class="lk rv" style="--d:.3s" href="index.html#unity"><span data-t="e_a">Ver la línea Unity</span> →</a></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="sig rv"><small>DESIGNED BY</small><span>Nacho Peace</span><i></i></div>
+  <p class="org">Peace Audio Labs · OD Records Studios</p>
+  <a class="org web" href="https://www.nachopeace.com" target="_blank" rel="noopener noreferrer">www.nachopeace.com</a>
+  <a class="bk" href="index.html" data-t="bk">← Volver a Peace Audio Labs</a>
+</div></footer>
+
+<script>
+(function(){
+var EN={n1:'What it is',n2:'Who it is for',n3:'Advantages',n4:'Interface',excl:'Unity Line · Private access',tag:'An exclusive tool by Nacho Peace and OD Records Studios',lead:'The session live, straight from the DAW, so every client hears exactly what is playing in the room, wherever they are.',cta:'Discover UnityLink',priv:'Reserved exclusively for the clients and collaborators of OD Records Studios.',
+w_l:'What it is',w_t:'Every session, one click away.',w_p:'UnityLink sits at the end of the master bus and streams everything the DAW is playing in real time. The client connects from a phone or computer browser, with nothing to install, and follows the session as the work happens. No video calls, no external apps and no loss of quality.',
+s1:'Insert UnityLink on the master',s1p:'As the last plugin in the chain, in VST3, AU or Standalone mode.',s2:'Press GO LIVE',s2p:'Streaming starts instantly, without affecting the session.',s3:'Share the room',s3p:'The client joins with the room code or by scanning the QR.',s4:'Listen and comment',s4p:'Their notes reach the plugin with the exact minute of the song.',
+f_l:'Who it is for',f_t:'For those who already work with us.',f_p:'UnityLink is not sold or downloadable anywhere. It exists for the exclusive clients of OD Records Studios, and access is granted privately to each of them.',
+a1:'Studio clients',a1p:'Artists who mix or master with us and follow their session live from anywhere in the world.',a2:'Producers',a2p:'Producers who collaborate with OD Records Studios and share their work at studio quality.',a3:'Associated engineers',a3p:'Engineers connected to the studio who work with our tools and our standards.',seal:'There is no public version, open trial or free download. Access to UnityLink is granted personally, directly by Peace Audio Labs.',
+v_l:'Advantages',v_t:'A different way to share every session.',v1:'Real exclusivity',v1p:'UnityLink is not listed in any store or catalog. It is a proprietary tool reserved for those who work with the studio, which makes it a discreet advantage: every client enjoys an experience they will not find anywhere else.',
+v2:'Studio fidelity in every stream',v2p:'Video-call platforms are designed for voice: they compress, reduce dynamics and process the sound. UnityLink streams in high-quality Opus or lossless 24-bit PCM, at the session’s own sample rate.',
+v3:'Listening identical to the studio',v3p:'With no normalization or processing in between, the client listens at 0 dB, just like the master. The plugin and the player show the same peak in dBFS, ensuring both sides hear exactly the same thing.',
+v4:'In-house development and support',v4p:'UnityLink is developed and maintained within Peace Audio Labs. Every improvement comes from daily work in the studio and goes straight to the people who use it, with no dependence on an outside vendor.',
+v5:'Access for exclusive clients',v5p:'As an exclusive client, producer or associated engineer, you gain access to tools that exist in no other studio. It is one of the ways we look after every project.',
+v6:'Design to production standard',v6p:'Every detail of the interface meets the production standard of OD Records Studios, with its creator’s signature built in as a seal of authenticity.',
+i_l:'The interface',i_t:'Everything in one window.',i_p:'Three clear panels: the signal being sent, the client’s room and their response.',p1:'GO LIVE',p1p:'Start of the stream and meter of the signal being sent.',p2:'Private room',p2p:'Room code and QR for your client to connect.',p3:'Talkback',p3p:'The client’s voice in the studio monitors, in real time.',p4:'Quality',p4p:'From high-quality Opus to lossless 24-bit PCM.',
+k1:'Formats',k2:'Quality',k2v:'Up to 24-bit PCM',k3:'Latency',k3v:'From ~80 ms',k4:'Client',k4v:'Browser, nothing to install',
+e_l:'Unity ecosystem',e_t:'Alongside UnityLink Studio.',e_p:'UnityLink works with UnityLink Studio, the private space where each project lives after the session: listening, comments, approval and delivery, with a dedicated link for every client.',e_a:'See the Unity line',bk:'← Back to Peace Audio Labs'};
+var ES={};document.querySelectorAll('[data-t]').forEach(function(e){ES[e.dataset.t]=e.innerHTML});
+var MD=document.querySelector('meta[name=description]'),MES=MD.content,MEN='UnityLink, an exclusive tool by OD Records Studios and Peace Audio Labs for streaming sessions live from the DAW at studio quality. Private access.';
+function lang(l,save){document.documentElement.lang=l;MD.content=l=='en'?MEN:MES;document.querySelectorAll('[data-t]').forEach(function(e){var v=(l=='en'?EN:ES)[e.dataset.t];if(v!=null)e.innerHTML=v});
+document.querySelectorAll('[data-ae]').forEach(function(e){e.dataset.ao=e.dataset.ao||e.alt;e.alt=l=='en'?e.dataset.ae:e.dataset.ao});
+document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang==l)});if(save)try{localStorage.setItem('pal-lang',l)}catch(e){}}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){lang(b.dataset.lang,true)})});
+var ini;try{ini=localStorage.getItem('pal-lang')}catch(e){}lang(ini||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en'));
+var R=matchMedia('(prefers-reduced-motion:reduce)').matches,H=matchMedia('(hover:hover)').matches;
+var q=document.querySelectorAll('.rv');if('IntersectionObserver' in window&&!R){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});q.forEach(function(e){io.observe(e)})}else q.forEach(function(e){e.classList.add('on')});
+var t=document.getElementById('tilt');if(t&&H&&!R){var p=t.closest('.stage');p.addEventListener('mousemove',function(e){var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg)'});p.addEventListener('mouseleave',function(){t.style.transform=''})}
+if(H&&!R)document.querySelectorAll('.ad').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform='perspective(900px) rotateY('+((x-.5)*6)+'deg) rotateX('+((.5-y)*5)+'deg) translateY(-3px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})});
+})();
+</script>
+</body>
+</html>
