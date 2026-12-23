@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
+<script>/* Al recargar, la pagina vuelve siempre arriba del todo */(function(){try{if("scrollRestoration" in history)history.scrollRestoration="manual";var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],rl=n?n.type==="reload":(performance.navigation&&performance.navigation.type===1);if(rl&&location.hash)history.replaceState(null,"",location.pathname+location.search);if(rl){var t=function(){window.scrollTo(0,0)};t();addEventListener("DOMContentLoaded",t);addEventListener("load",function(){t();setTimeout(t,60)})}}catch(e){}})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Peace Audio Labs | Laboratorio privado de I+D en audio profesional</title>
-    <meta name="description" content="Peace Audio Labs, el laboratorio privado de I+D de Nacho Peace. Peace Monitor, abierto a la comunidad, y la línea Unity, herramientas propias para proyectos únicos.">
+    <title>Peace Audio Labs | Laboratorio privado de audio profesional</title>
+    <meta name="description" content="Peace Audio Labs, el laboratorio privado de audio profesional de Nacho Peace. Peace Monitor, abierto a la comunidad, y Unity Series, herramientas propias para proyectos únicos.">
     <!-- Google Fonts: Montserrat, Rajdhani e Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1377,7 +1378,7 @@ if(H&&!R){var sec=document.getElementById('labs');sec.addEventListener('mousemov
             drawStudioWaves();
         };
     </script>
-<script>(function(){var TI={es:'Peace Audio Labs | Laboratorio privado de I+D en audio profesional',en:'Peace Audio Labs | Private audio R&D laboratory'},MD={es:document.querySelector('meta[name=description]').content,en:'Peace Audio Labs, Nacho Peace’s private R&D laboratory. Peace Monitor, open to the community, and the Unity line, proprietary tools for one-of-a-kind projects.'};
+<script>(function(){var TI={es:'Peace Audio Labs | Laboratorio privado de audio profesional',en:'Peace Audio Labs | Private professional audio laboratory'},MD={es:document.querySelector('meta[name=description]').content,en:'Peace Audio Labs, Nacho Peace’s private professional audio laboratory. Peace Monitor, open to the community, and Unity Series, proprietary tools for one-of-a-kind projects.'};
 function slog(l){var el=document.getElementById('slog');if(!el)return;var w=translations[l].u_slog.split(' ');el.innerHTML=w.map(function(x,i){return '<span class="wd" style="transition-delay:'+(.35+i*.12).toFixed(2)+'s">'+x+'</span>'}).join(' ')}
 var orig=setLanguage;setLanguage=function(l){orig(l);slog(l);document.title=TI[l];document.querySelector('meta[name=description]').content=MD[l];try{localStorage.setItem('pal-lang',l)}catch(e){}};
 var ini;try{ini=localStorage.getItem('pal-lang')}catch(e){}ini=ini||((navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en');slog(ini);if(ini!=='es')setLanguage(ini);})();</script>
