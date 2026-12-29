@@ -57,9 +57,17 @@
     var wrap = document.createElement('div'); wrap.className = 'pm-float';
     el.parentNode.insertBefore(wrap, el); wrap.appendChild(el);
     if (!H || R) return;
-    var zone = wrap.parentNode;
-    zone.addEventListener('mousemove', function (e) { var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = 'perspective(1400px) rotateY(' + Math.max(-8, Math.min(8, x * 8)) + 'deg) rotateX(' + Math.max(-6, Math.min(6, -y * 6)) + 'deg)'; });
-    zone.addEventListener('mouseleave', function () { el.style.transform = ''; });
+    var zone = wrap.parentNode, tx = 0, ty = 0, cx = 0, cy = 0, run = false;
+    function tick() {
+      cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+      el.style.transform = 'perspective(1400px) rotateY(' + cx.toFixed(3) + 'deg) rotateX(' + cy.toFixed(3) + 'deg)';
+      if (Math.abs(tx - cx) > .01 || Math.abs(ty - cy) > .01) requestAnimationFrame(tick);
+      else { run = false; if (!tx && !ty) el.style.transform = ''; }
+    }
+    function go() { if (!run) { run = true; requestAnimationFrame(tick); } }
+    el.style.transition = 'none';
+    zone.addEventListener('mousemove', function (e) { var r = zone.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tx = Math.max(-8, Math.min(8, x * 8)); ty = Math.max(-6, Math.min(6, -y * 6)); go(); });
+    zone.addEventListener('mouseleave', function () { tx = 0; ty = 0; go(); });
   });
 
   // Tarjetas con brillo e inclinación
